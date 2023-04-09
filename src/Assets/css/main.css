@@ -1,0 +1,136 @@
+/* FONTS */
+@import url('https://fonts.googleapis.com/css2?family=Glory:wght@400;600&display=swap');
+
+body {
+  margin: 0px;
+  padding: 0px;
+  box-sizing: border-box;
+  font-family: 'Glory', sans-serif;
+  color: #393939;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: 'Glory', sans-serif;
+}
+
+p {
+  font-family: 'Glory', sans-serif;
+}
+
+a {
+  text-decoration: none;
+}
+
+/* VARIABLES */
+:root {
+  --primaryBg: #5BB4D6;
+  --secondaryBg: #5CB491;
+  --tertiaryBg: #F7FBFD;
+  --textWhiteMain: #FFF;
+  --boxShadow: 0px 10px 35px rgba(0, 0, 0, 0.03);
+  --fontNormal: #393939;
+  --fontBold: #000;
+}
+
+.customContainer {
+  width: 86.75%;
+  margin: auto;
+}
+
+.paragraphNormal {
+  font-size: 24px;
+  font-weight: 400;
+  color: var(--fontNormal);
+}
+
+.paragraphBold {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--fontBold);
+}
+
+
+.primaryHeading {
+  font-size: 54px;
+  font-weight: 600;
+  color: var(--fontBold);
+}
+
+.secondaryHeading {
+  font-size: 45px;
+  font-weight: 400;
+  color: var(--fontBold);
+}
+
+.btnBase {
+  border-radius: 12px;
+  padding: 12px 24px;
+  border: none;
+  color: var(--textWhiteMain);
+}
+
+.btnPrimary {
+  background-color: var(--primaryBg);
+}
+
+.btnBlack {
+  background-color: #222;
+}
+
+.ratingStars {
+  background-color: #FCA92C;
+  width: 16px;
+  height: 16px;
+}
+
+.individualLink {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--textWhiteMain);
+}
+
+/* ====================== NAVBAR ====================== */
+
+.selectedNavStyle {
+  padding: 0.25rem 1rem !important;
+  color: var(--textWhiteMain) !important;
+  background-color: var(--primaryBg) !important;
+  border-radius: 12px !important;
+}
+
+.selectedNavStyle::before {
+  font-size: 32px;
+  content: ".";
+  color: var(--primaryBg);
+  position: absolute;
+  top: -32px;
+  transform: translateX(-50%);
+  left: 50%;
+}
+
+.defaultNavStyle {
+  padding: 0.25rem 1rem !important;
+  color: var(--fontNormal) !important;
+}
+
+
+/* ====================== MEDIA QUERIES ====================== */
+
+
+@media screen and (max-width: 1199px) {
+
+  .customContainer {
+    width: 100%;
+    padding: 0 16px;
+  }
+
+  .selectedNavStyle::before {
+    content: none;
+  }
+
+}
