@@ -24,6 +24,7 @@ p {
 
 a {
   text-decoration: none;
+  color: var(--fontNormal);
 }
 
 /* VARIABLES */
@@ -118,6 +119,60 @@ a {
   color: var(--fontNormal) !important;
 }
 
+
+/* ====================== FOOTER ====================== */
+
+.footerText {
+  font-size: 24px;
+}
+
+.footerText.footerNote {
+  line-height: 27px;
+  max-width: 360px;
+}
+
+button.appStore {
+  width: 176px;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 0;
+
+}
+
+.appStore img {
+  width: 35px;
+  height: 35px;
+}
+
+.appStore p {
+  color: var(--textWhiteMain);
+  text-align: start;
+  line-height: 18px;
+  padding-left: 8px;
+  font-size: 16px;
+}
+
+.aboutCompany ul {
+  padding: 0;
+  margin-top: 32px;
+}
+
+.aboutCompany ul li {
+  list-style-type: none;
+  text-decoration: none;
+  line-height: 40px;
+  font-size: 24px;
+  color: var(--fontNormal);
+}
+
+.aboutCompany ul li a {
+  text-decoration: none;
+  color: var(--fontNormal);
+}
+
+.aboutCompany ul li a:hover {
+  color: var(--primaryBg);
+}
 
 /* ====================== MEDIA QUERIES ====================== */
 

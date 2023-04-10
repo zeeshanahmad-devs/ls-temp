@@ -1,0 +1,96 @@
+// REACT
+import React from 'react';
+// REACT ROUTER
+import { Link } from 'react-router-dom';
+// IMAGES
+import brand from '../../Assets/img/brand.svg';
+import appStore from "../../Assets/img/apple-logo-svgrepo-com.svg";
+import googlePlay from "../../Assets/img/google-play-svgrepo-com.svg";
+// ICONS
+import { Telephone, Envelope, GeoAlt, Instagram, Facebook, Linkedin, Twitter } from 'react-bootstrap-icons';
+
+
+const Footer = () => {
+  return (
+    <footer className='customContainer overflow-hidden'>
+      <div className='row g-3 justify-content-center justify-content-xl-between align-items-start'>
+        {/* Footer Note */}
+        <div className='col-12 col-md-6 col-xl-5'>
+          <div className='mb-xl-4 mb-3 text-center text-xl-start'>
+            <img alt='brand logo' src={brand} />
+          </div>
+          <div className='mb-xl-4 mb-3 footerText footerNote text-center text-xl-start mx-auto mx-xl-0'>
+            <p>Capture and share your best memories with LifeStone. Just because they are gone doesn't mean they are forgotten
+            </p>
+          </div>
+          <div className='storeBtn text-center text-xl-start'>
+            <button className='btnBlack appStore mx-1 ms-sm-0 me-sm-1 me-lg-2 mb-2 mb-sm-0'>
+              <div className='row g-0 justify-content-center align-items-center'>
+                <img alt='app store logo' src={appStore} className='col-6' />
+                <div className='col-6'>
+                  <div className='row g-0 justify-content-start align-items-center'>
+                    <p className='paragraphBold col-12 mb-0'>GharSe</p>
+                    <p className='col-12 mb-0 paragraphNormal'>App Store</p>
+                  </div>
+                </div>
+              </div>
+            </button>
+            <button className='btnBlack appStore mx-1 me-sm-0 ms-sm-1 ms-lg-2 mt-2 mt-sm-0'>
+              <div className='row g-0 justify-content-center align-items-center'>
+                <img alt='app store logo' src={googlePlay} className='col-6' />
+                <div className='col-6'>
+                  <div className='row g-0 justify-content-start align-items-center'>
+                    <p className='paragraphBold col-12 mb-0'>GharSe</p>
+                    <p className='col-12 mb-0 paragraphNormal'>Google Play</p>
+                  </div>
+                </div>
+              </div>
+            </button>
+          </div>
+        </div>
+        {/* About Company */}
+        <div className='col-12 col-md-6 col-xl-2 aboutCompany text-center text-xl-start mt-5 mt-md-3'>
+          <h5 className='paragraphBold'>Company</h5>
+          <ul>
+            <li><Link to='/about-us'>About Us</Link></li>
+            <li><Link to='/'>Barbers</Link></li>
+            <li><Link to='/'>Gallery</Link></li>
+            <li><Link to='/'>Shop</Link></li>
+            <li><Link to='/contact-us'>Contact Us</Link></li>
+          </ul>
+        </div>
+        {/* Discover */}
+        <div className='col-12 col-md-6 col-xl-2 aboutCompany text-center text-xl-start mt-5 mt-md-3'>
+          <h5 className='paragraphBold'>Discover</h5>
+          <ul>
+            <li><Link to='/blogs'>Our Blog</Link></li>
+            <li><Link to='/register'>Sign Up</Link></li>
+            <li><Link to='/login'>Sign In</Link></li>
+          </ul>
+        </div>
+        <div className='col-12 col-md-6 col-xl-3 aboutCompany text-center text-xl-start mt-5 mt-md-3'>
+          <h5 className='paragraphBold'>Contact Us</h5>
+          <ul>
+            <li><span className='me-3'><Telephone /></span><Link to='/'>+92 123 4567 890</Link></li>
+            <li><span className='me-3'><Envelope /></span><Link to='/'>Sign Up</Link></li>
+            <li><span className='me-3'><GeoAlt /></span><Link to='/'>Sign In</Link></li>
+          </ul>
+          <ul className='socialLinks d-flex justify-content-center justify-content-xl-start'>
+            <li className='me-3'><a href='https://www.facebook.com' target='_blank' rel="noreferrer"><Facebook /></a></li>
+            <li className='me-3'><a href='https://www.instagram.com/' target='_blank' rel="noreferrer"><Instagram /></a></li>
+            <li className='me-3'><a href='https://www.linkedin.com/' target='_blank' rel="noreferrer"><Linkedin /></a></li>
+            <li className='me-3'><a href='https://www.twitter.com/' target='_blank' rel="noreferrer"><Twitter /></a></li>
+          </ul>
+        </div>
+      </div>
+      <hr />
+      <div className='row g-0 align-items-center justify-content-center'>
+        <div className='col-auto'>
+          <p>&copy; 2023 LifeStone. All Rights Reserved</p>
+        </div>
+      </div>
+    </footer>
+  )
+}
+
+export default Footer
