@@ -46,11 +46,12 @@
   display: flex;
   padding: 0;
   margin-bottom: 0;
-  justify-content: space-around;
+
   transition: all 250ms ease-in-out;
 }
 
 .navigation-menu ul.mainMenu {
+  justify-content: space-around;
   width: 72%;
   padding-left: 2rem;
   margin-left: 2rem;

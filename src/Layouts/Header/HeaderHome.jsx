@@ -74,11 +74,12 @@ const HeaderHome = ({ selectedNav }) => {
             <Link to='/blogs' className={`${selectedStyle.blogs} nav-link`}>Blogs</Link>
           </li>
         </ul>
-        <ul>
+        <ul className='pt-5 pt-xl-0'>
           <li>
-            <button className='helpBtn'>
+            <button className='helpBtn d-none d-xl-inline-block'>
               <img alt='question mark' src={questionMark} />
             </button>
+            <Link to='/' className="nav-link defaultNavStyle d-inline d-xl-none">Need Help?</Link>
           </li>
           <li>
             <Link to='/register' className="nav-link defaultNavStyle">Register</Link>
