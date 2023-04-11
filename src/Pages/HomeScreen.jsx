@@ -14,6 +14,59 @@ const HomeScreen = () => {
       <div className='customContainer'>
         <Navbar selectedNav="home" />
       </div>
+      {/* Contact Us */}
+      <div className='contactUs'>
+        <div className='customeContainer overlay overflow-hidden'>
+          <div className='row g-0 align-items-center justify-content-center my-4 my-xl-5 mx-auto contactFormWrapper'>
+            <div className='col-12 text-center'>
+              <h1 className='primaryHeading text-white'>Contact Us</h1>
+            </div>
+            <div className='col-12 overfolow-hidden'>
+              <form className="row g-3">
+                <div className="col-12">
+                  {/* add name and value feilds when integrating */}
+                  <input type="text" className="subEmail text-white" placeholder="Enter Name" aria-label="name" name='full name' />
+                </div>
+                <div className="col-12">
+                  {/* add name and value feilds when integrating */}
+                  <input type="email" className="subEmail text-white" placeholder="Enter Email" aria-label="email" name='email' required />
+                </div>
+                <div className="col-12">
+                  {/* add name and value feilds when integrating */}
+                  <textarea rows='10' cols='50' placeholder='Enter Your Message' name='contact message' aria-label='contact message' className='contactMessage'>
+                  </textarea>
+                </div>
+                <div className='col-12'>
+                  <label for="newsLettersSub" className='newsFormControl' >
+                    <input name='newsletters' type='checkbox' id='newsLettersSub' className='newsLettersSub' />
+                    Sign up for our email list for updates, promotions, and more.</label>
+                </div>
+              </form>
+              <div className='text-center mt-4 mt-xl-5'>
+                <button className='btnBase btnPrimary msgSendBtn'>
+                  Send Now
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      {/* Subscribe */}
+      <div className='subscribeWrapper mt-3 mt-xl-5'>
+        <div className='customContainer overflow-hidden'>
+          <div className='row g-2 justify-content-center align-items-center '>
+            <div className='col-12 col-lg-3 col-xl-2 text-center text-lg-start'>
+              <h2 className='secondaryHeading fw-bold'>Subscribe</h2>
+            </div>
+            <div className='col-12 col-lg-6 col-xl-8'>
+              <input type='email' placeholder='Enter email here' className='subEmail' />
+            </div>
+            <div className='col-12 col-lg-3 col-xl-2 text-center text-lg-end mt-4 pt-2 pt-lg-0 mt-lg-0'>
+              <button className='subSignUpBtn'>Sign Up</button>
+            </div>
+          </div>
+        </div>
+      </div>
       {/* Footer */}
       <Footer />
     </div>

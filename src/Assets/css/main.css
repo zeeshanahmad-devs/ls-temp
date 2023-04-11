@@ -119,6 +119,144 @@ a {
   color: var(--fontNormal) !important;
 }
 
+/* ====================== CONTACT US ====================== */
+
+.contactUs {
+  background-image: url("../img/petCat.jpg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  position: relative;
+  height: 60em;
+}
+
+.contactUs .overlay {
+  position: absolute;
+  background-color: rgba(0, 0, 0, 0.7);
+  width: 100%;
+  height: 100%;
+}
+
+.contactFormWrapper {
+  width: 50%;
+}
+
+.contactUs input.subEmail {
+  background-color: transparent;
+  border: 1px solid #5b5b5b;
+}
+
+.contactUs input.subEmail::placeholder {
+  color: var(--textWhiteMain);
+}
+
+textarea.contactMessage {
+  width: 100%;
+  background-color: transparent;
+  border-radius: 22px;
+  padding: 12px 44px;
+  font-size: 24px;
+  color: var(--textWhiteMain);
+  border-color: #5b5b5b;
+  resize: none;
+}
+
+textarea.contactMessage:focus-visible {
+  outline: none;
+}
+
+textarea.contactMessage::placeholder {
+  color: var(--textWhiteMain);
+}
+
+.newsFormControl {
+  font-size: 1.125em;
+  line-height: 1.1;
+  display: grid;
+  grid-template-columns: 1em auto;
+  gap: 2em;
+  color: var(--textWhiteMain);
+  cursor: pointer;
+}
+
+input[type=checkbox].newsLettersSub {
+  width: 35px;
+  height: 35px;
+  text-align: center;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  background-color: transparent;
+  margin: 0;
+  font: inherit;
+  border: 0.0625em solid #5b5b5b;
+  border-radius: 0.5em;
+  color: var(--textWhiteMain);
+  transform: translateY(-0.475em);
+  display: grid;
+
+  place-content: center;
+}
+
+input[type="checkbox"].newsLettersSub::before {
+  content: "";
+  width: 1.125em;
+  height: 1.125em;
+  border-radius: 0.25em;
+  transform: scale(0);
+  transition: 200ms transform ease-in-out;
+  box-shadow: inset 1em 1em white;
+  background-color: transparent;
+}
+
+input[type="checkbox"].newsLettersSub:checked::before {
+  transform: scale(1);
+}
+
+
+button.msgSendBtn {
+  font-size: 24px;
+}
+
+
+/* ====================== SUBSCRIBE ====================== */
+
+.subscribeWrapper {
+  background-color: var(--tertiaryBg);
+  /* height: 220px; */
+  padding: 48px 0px;
+  display: flex;
+  align-items: center;
+}
+
+input.subEmail {
+  width: 100%;
+  height: 98px;
+  padding: 12px 44px;
+  border-radius: 98px;
+  outline: none;
+  border: 0;
+  font-size: 24px;
+}
+
+input.subEmail::placeholder {
+  color: #D7D7D7;
+}
+
+button.subSignUpBtn {
+  background-color: var(--primaryBg);
+  border: 0px;
+  color: var(--textWhiteMain);
+  padding: 28px 37px;
+  border-radius: 98px;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+button.subSignUpBtn:hover {
+  background-color: var(--secondaryBg);
+}
+
 
 /* ====================== FOOTER ====================== */
 
@@ -136,7 +274,10 @@ button.appStore {
   border: none;
   border-radius: 12px;
   padding: 12px 0;
+}
 
+button.appStore:hover {
+  background-color: var(--primaryBg);
 }
 
 .appStore img {
@@ -174,6 +315,10 @@ button.appStore {
   color: var(--primaryBg);
 }
 
+ul.socialLinks {
+  max-width: 160px;
+}
+
 /* ====================== MEDIA QUERIES ====================== */
 
 
@@ -187,5 +332,60 @@ button.appStore {
   .selectedNavStyle::before {
     content: none;
   }
+
+  .contactFormWrapper {
+    width: 60%;
+  }
+
+  .contactUs {
+    height: 58em;
+  }
+
+}
+
+
+@media screen and (max-width: 991px) {
+
+  .contactFormWrapper {
+    width: 80%;
+  }
+
+
+}
+
+
+
+@media screen and (max-width: 767px) {
+
+  button.subSignUpBtn {
+    width: 100%;
+    padding: 12px;
+    font-size: 18px;
+  }
+
+  input.subEmail {
+    height: 60px;
+    padding: 12px 18px;
+    font-size: 18px;
+  }
+
+  textarea.contactMessage {
+    padding: 12px 18px;
+    font-size: 18px;
+  }
+
+  .subscribeWrapper h2.secondaryHeading {
+    font-size: 32px;
+  }
+
+  .contactFormWrapper {
+    width: 100%;
+    padding: 1rem;
+  }
+
+  .contactUs {
+    height: 48em;
+  }
+
 
 }

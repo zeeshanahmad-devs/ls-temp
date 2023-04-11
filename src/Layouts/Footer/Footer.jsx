@@ -13,9 +13,9 @@ import { Telephone, Envelope, GeoAlt, Instagram, Facebook, Linkedin, Twitter } f
 const Footer = () => {
   return (
     <footer className='customContainer overflow-hidden'>
-      <div className='row g-3 justify-content-center justify-content-xl-between align-items-start'>
+      <div className='row g-3 justify-content-center justify-content-xl-between align-items-start mt-3 mt-md-4 mt-xl-5'>
         {/* Footer Note */}
-        <div className='col-12 col-md-6 col-xl-5'>
+        <div className='col-12 col-md-6 col-xl-auto'>
           <div className='mb-xl-4 mb-3 text-center text-xl-start'>
             <img alt='brand logo' src={brand} />
           </div>
@@ -49,7 +49,7 @@ const Footer = () => {
           </div>
         </div>
         {/* About Company */}
-        <div className='col-12 col-md-6 col-xl-2 aboutCompany text-center text-xl-start mt-5 mt-md-3'>
+        <div className='col-12 col-md-6 col-xl-auto aboutCompany text-center text-xl-start mt-5 mt-md-3'>
           <h5 className='paragraphBold'>Company</h5>
           <ul>
             <li><Link to='/about-us'>About Us</Link></li>
@@ -60,7 +60,7 @@ const Footer = () => {
           </ul>
         </div>
         {/* Discover */}
-        <div className='col-12 col-md-6 col-xl-2 aboutCompany text-center text-xl-start mt-5 mt-md-3'>
+        <div className='col-12 col-md-6 col-xl-auto aboutCompany text-center text-xl-start mt-5 mt-md-3'>
           <h5 className='paragraphBold'>Discover</h5>
           <ul>
             <li><Link to='/blogs'>Our Blog</Link></li>
@@ -68,18 +68,19 @@ const Footer = () => {
             <li><Link to='/login'>Sign In</Link></li>
           </ul>
         </div>
-        <div className='col-12 col-md-6 col-xl-3 aboutCompany text-center text-xl-start mt-5 mt-md-3'>
+        {/* Contact Us */}
+        <div className='col-12 col-md-6 col-xl-2 aboutCompany text-center text-xl-start mt-5 mt-md-3'>
           <h5 className='paragraphBold'>Contact Us</h5>
           <ul>
             <li><span className='me-3'><Telephone /></span><Link to='/'>+92 123 4567 890</Link></li>
             <li><span className='me-3'><Envelope /></span><Link to='/'>Sign Up</Link></li>
             <li><span className='me-3'><GeoAlt /></span><Link to='/'>Sign In</Link></li>
           </ul>
-          <ul className='socialLinks d-flex justify-content-center justify-content-xl-start'>
-            <li className='me-3'><a href='https://www.facebook.com' target='_blank' rel="noreferrer"><Facebook /></a></li>
-            <li className='me-3'><a href='https://www.instagram.com/' target='_blank' rel="noreferrer"><Instagram /></a></li>
-            <li className='me-3'><a href='https://www.linkedin.com/' target='_blank' rel="noreferrer"><Linkedin /></a></li>
-            <li className='me-3'><a href='https://www.twitter.com/' target='_blank' rel="noreferrer"><Twitter /></a></li>
+          <ul className='socialLinks row g-2 justify-content-center justify-content-xl-start mx-auto mx-xl-0'>
+            <li className='col-3'><a href='https://www.facebook.com' target='_blank' rel="noreferrer"><Facebook /></a></li>
+            <li className='col-3'><a href='https://www.instagram.com/' target='_blank' rel="noreferrer"><Instagram /></a></li>
+            <li className='col-3'><a href='https://www.linkedin.com/' target='_blank' rel="noreferrer"><Linkedin /></a></li>
+            <li className='col-3'><a href='https://www.twitter.com/' target='_blank' rel="noreferrer"><Twitter /></a></li>
           </ul>
         </div>
       </div>

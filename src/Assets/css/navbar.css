@@ -116,6 +116,7 @@ button.helpBtn {
 /* MEDIA QUERIES */
 @media screen and (max-width: 1199px) {
 
+
   .hamburger {
     display: block;
   }
@@ -150,6 +151,8 @@ button.helpBtn {
 
   .navigation-menu.expanded ul {
     top: calc(78vh - 5px);
+    z-index: 10;
+    padding-top: 32px;
   }
 
   .navigation-menu li {
