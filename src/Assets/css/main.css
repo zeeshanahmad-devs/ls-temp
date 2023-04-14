@@ -33,9 +33,12 @@ a {
   --secondaryBg: #5CB491;
   --tertiaryBg: #F7FBFD;
   --textWhiteMain: #FFF;
-  --boxShadow: 0px 10px 35px rgba(0, 0, 0, 0.03);
+  --boxShadow: 2px 5px 4px -6px #777;
+  --boxShadowHover: 0 7px 8px -4px #777;
   --fontNormal: #393939;
   --fontBold: #000;
+  --ratedStar: #ffc400;
+  --hoveredStar: #fde22f;
 }
 
 .customContainer {
@@ -118,6 +121,70 @@ a {
   padding: 0.25rem 1rem !important;
   color: var(--fontNormal) !important;
 }
+
+/* ====================== RECOMMENDATIONS ====================== */
+
+.RecomCard {
+  min-width: 300px;
+  max-width: 400px;
+  padding: 20px 30px;
+  border: 1px solid #eeeeee86;
+  border-radius: 22px;
+  box-shadow: var(--boxShadow);
+  transition: box-shadow 200ms ease-in;
+}
+
+.RecomCard:hover {
+  box-shadow: var(--boxShadowHover);
+}
+
+.headerQuote {
+  height: 95px;
+  border: 2px solid transparent;
+  transition: border 200ms ease-in;
+}
+
+.headerQuote:hover {
+  border-bottom: 2px solid var(--primaryBg);
+}
+
+
+.headerQuote img {
+  width: 50px;
+  height: 50px;
+  color: var(--primaryBg);
+  font-size: 4em;
+  font-weight: bold;
+}
+
+.starRating {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0px;
+  color: var(--ratedStar);
+}
+
+.cardBodyText {
+  margin-top: 24px;
+  text-align: justify;
+  line-height: 27px;
+}
+
+img.profileAvatar {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+}
+
+.profileHeading {
+  font-size: 16px;
+  color: var(--secondaryBg);
+  margin-bottom: 0;
+}
+
+
+
 
 /* ====================== CONTACT US ====================== */
 
@@ -387,5 +454,15 @@ ul.socialLinks {
     height: 48em;
   }
 
+  .RecomCard {
+    max-width: 360px;
+  }
 
+
+}
+
+@media screen and (max-width: 575px) {
+  .RecomCard {
+    max-width: 520px;
+  }
 }

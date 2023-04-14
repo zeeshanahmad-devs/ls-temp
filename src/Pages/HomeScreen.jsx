@@ -2,6 +2,7 @@
 import React from 'react';
 // COMPONENTS
 import Navbar from '../Layouts/Header/HeaderHome';
+import Recommendations from '../Components/Cards/Recommendations';
 import Footer from '../Layouts/Footer/Footer';
 
 // COMPONENT FUNCTION
@@ -14,8 +15,25 @@ const HomeScreen = () => {
       <div className='customContainer'>
         <Navbar selectedNav="home" />
       </div>
+      {/* Recommendations */}
+      <div className="customContainer">
+        <div className='row g-3 justify-content-center align-items-center'>
+          <div className='col-auto col-sm-6 col-md-auto col-lg-4 col-xl' key="001">
+            <Recommendations />
+          </div>
+          <div className='col-auto col-sm-6 col-md-auto col-lg-4 col-xl' key="002">
+            <Recommendations />
+          </div>
+          <div className='col-auto col-sm-6 col-md-auto col-lg-4 col-xl' key="003">
+            <Recommendations />
+          </div>
+          <div className='col-auto col-sm-6 col-md-auto col-lg-4 col-xl' key="004">
+            <Recommendations />
+          </div>
+        </div>
+      </div>
       {/* Contact Us */}
-      <div className='contactUs'>
+      <div className='contactUs mt-3 mt-xl-5'>
         <div className='customeContainer overlay overflow-hidden'>
           <div className='row g-0 align-items-center justify-content-center my-4 my-xl-5 mx-auto contactFormWrapper'>
             <div className='col-12 text-center'>
