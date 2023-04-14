@@ -15,8 +15,22 @@ const HomeScreen = () => {
       <div className='customContainer'>
         <Navbar selectedNav="home" />
       </div>
+      <div className='customMarginBottom'></div>
+      {/* Story Behind LifeStone */}
+      <div className='customContainer customMarginBottom'>
+        <div className='row g-0 justify-content-center align-items-center'>
+          <section className='col-12 text-center'>
+            <h1 className='primaryHeading text-center storyHeading'>The Story Behind LifeStone
+            </h1>
+            <p className='paragraphNormal text-center storyText'>
+              I first met Hazel when my parents brought her home as a puppy. Over the next 15 years, we created a lifetime of memories together. When she sadly crossed the rainbow bridge, my sister sent me a photo of Hazel's urn. Looking at this monument that was supposed to represent Hazel's life, it dawned on me that her lasting monument couldn't show me what she looked like or what her bark sounded like. So many of those memories were scattered across phones and cumbersome to interact with. Moving forward, I wanted her monument to truly express her spirit through the lens of all the people she touched.
+            </p>
+            <a href='/' className='storyLink'>Find Out More About Our Team</a>
+          </section>
+        </div>
+      </div>
       {/* Recommendations */}
-      <div className="customContainer">
+      <div className="customContainer customMarginBottom">
         <div className='row g-3 justify-content-center align-items-center'>
           <div className='col-auto col-sm-6 col-md-auto col-lg-4 col-xl' key="001">
             <Recommendations />
@@ -33,7 +47,7 @@ const HomeScreen = () => {
         </div>
       </div>
       {/* Contact Us */}
-      <div className='contactUs mt-3 mt-xl-5'>
+      <div className='contactUs customMarginBottom'>
         <div className='customeContainer overlay overflow-hidden'>
           <div className='row g-0 align-items-center justify-content-center my-4 my-xl-5 mx-auto contactFormWrapper'>
             <div className='col-12 text-center'>
@@ -70,7 +84,7 @@ const HomeScreen = () => {
         </div>
       </div>
       {/* Subscribe */}
-      <div className='subscribeWrapper mt-3 mt-xl-5'>
+      <div className='subscribeWrapper'>
         <div className='customContainer overflow-hidden'>
           <div className='row g-2 justify-content-center align-items-center '>
             <div className='col-12 col-lg-3 col-xl-2 text-center text-lg-start'>
