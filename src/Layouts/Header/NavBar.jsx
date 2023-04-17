@@ -12,7 +12,7 @@ import questionMark from "../../Assets/img/question-mark-circled-svgrepo-com.svg
 
 
 // COMPONENT FUNCTION
-const HeaderHome = ({ selectedNav }) => {
+const NavBar = ({ selectedNav }) => {
   // States
   const [isNavExpanded, setIsNavExpanded] = useState(false)
 
@@ -96,4 +96,4 @@ const HeaderHome = ({ selectedNav }) => {
   )
 }
 
-export default HeaderHome
+export default NavBar

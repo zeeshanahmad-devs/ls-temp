@@ -23,6 +23,7 @@ const Footer = () => {
             <p>Capture and share your best memories with LifeStone. Just because they are gone doesn't mean they are forgotten
             </p>
           </div>
+          {/* buttons */}
           <div className='storeBtn text-center text-xl-start'>
             <button className='btnBlack appStore mx-1 ms-sm-0 me-sm-1 me-lg-2 mb-2 mb-sm-0'>
               <div className='row g-0 justify-content-center align-items-center'>

@@ -137,6 +137,135 @@ a.storyLink {
   font-size: 24px;
 }
 
+.chooseUsWrapper section h1 span {
+  color: var(--secondaryBg);
+}
+
+.chooseUsWrapper section p {
+  font-size: 24px;
+  line-height: 30px;
+}
+
+/* ====================== FEATURES ====================== */
+
+.domImageWrapper {
+  overflow: hidden;
+  border-radius: 50% 50% 0 0;
+  max-width: 560px;
+  max-height: 650px;
+}
+
+.domImageWrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.featuresWrapper ul {
+  padding-left: 1.5rem;
+}
+
+.featuresWrapper ul li {
+  font-size: 20px;
+  margin-bottom: 24px;
+  color: var(--fontNormal);
+}
+
+/* ====================== Why Choose Us ====================== */
+
+
+.chooseUsWrapper {
+  width: 100%;
+  background-color: rgba(91, 180, 214, 0.15);
+  padding: 6em 0px;
+}
+
+.videoIntroWrapper {
+  position: relative;
+  width: fit-content;
+}
+
+.videoWrapper {
+  position: absolute;
+  transform: translateX(20%);
+  top: 20%;
+  width: 295px;
+  height: 180px;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.videoWrapper video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.bgBlock {
+  width: 180px;
+  height: 295px;
+  background-color: var(--secondaryBg);
+  border-radius: 12px;
+}
+
+.playBtn {
+  background-color: var(--primaryBg);
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: 3px solid white;
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transform: translate(-50%, -50%);
+  top: 50%;
+  right: -140%;
+  cursor: pointer;
+}
+
+.playBtn img {
+  color: white;
+  width: 20px;
+  height: 20px;
+}
+
+
+
+/* ====================== OUR APP ====================== */
+
+img.phoneImg {
+  position: relative;
+  width: 90%;
+  height: auto;
+  float: right;
+  top: 48px;
+  z-index: 5;
+}
+
+.appPhoneWrapper {
+  position: relative;
+}
+
+.appFlow img {
+  width: 90%;
+  height: auto;
+}
+
+.appComingSoon {
+  background-color: black;
+}
+
+.appComingSoon span {
+  /* height: 60px; */
+}
+
+.appComingSoon button.appStore {
+  width: 200px;
+}
+
 
 /* ====================== RECOMMENDATIONS ====================== */
 
@@ -424,6 +553,10 @@ ul.socialLinks {
     height: 58em;
   }
 
+  .featuresWrapper h1 {
+    font-size: 48px;
+  }
+
 }
 
 
@@ -442,6 +575,13 @@ ul.socialLinks {
     font-size: 48px;
   }
 
+  .featuresWrapper h1 {
+    font-size: 40px;
+  }
+
+  .featuresWrapper ul li {
+    font-size: 18px;
+  }
 
 }
 
@@ -485,6 +625,29 @@ ul.socialLinks {
 
   .storyHeading {
     font-size: 44px;
+  }
+
+  .appFlow img {
+    width: 100%;
+    object-fit: cover;
+  }
+
+  h4.ourAppHeading {
+    font-size: 40px;
+  }
+
+  .appComingSoon button.appStore {
+    width: 175px;
+    padding: 8px 0px;
+  }
+
+  .appComingSoon button.appStore p {
+    font-size: 14px;
+  }
+
+  .appComingSoon button.appStore img {
+    width: 25px;
+    height: 25px;
   }
 
 }
