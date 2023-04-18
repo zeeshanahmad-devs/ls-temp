@@ -37,7 +37,7 @@ const Recommendations = ({ starID }) => {
         </div>
         <div className='col-auto align-self-center'>
           <p className='profileHeading'>Andy Grahshon</p>
-          <figcaption class="figure-caption">Lahore Pakistan.</figcaption>
+          <figcaption className="figure-caption">Lahore Pakistan.</figcaption>
         </div>
       </div>
     </div>

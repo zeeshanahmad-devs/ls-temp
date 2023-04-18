@@ -58,9 +58,9 @@ const NavBar = ({ selectedNav }) => {
           <li>
             <Link to='/' className={`${selectedStyle.home} nav-link`}>Home</Link>
           </li>
-          <li>
+          {/* <li>
             <Link to='/how-it-works' className={`${selectedStyle.howItWorks} nav-link`}>How It Works</Link>
-          </li>
+          </li> */}
           <li>
             <Link to='/comming-soon' className={`${selectedStyle.commingSoon} nav-link`}>Comming Soon</Link>
           </li>

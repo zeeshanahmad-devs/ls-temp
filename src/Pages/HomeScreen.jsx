@@ -1,24 +1,68 @@
 // REACT
-import React from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 // COMPONENTS
 import Navbar from '../Layouts/Header/NavBar';
 import DomImages from '../Components/UI/DomImages';
+import WhyChooseUs from '../Components/Cards/WhyChooseUs';
 import OurApp from '../Layouts/UI/OurApp';
 import Recommendations from '../Components/Cards/Recommendations';
 import Footer from '../Layouts/Footer/Footer';
 // IMAGES
-import petDog from "../Assets/img/domImage3.jpg";
 import playBtn from "../Assets/img/play-svgrepo-com.svg";
 import videoIntro from "../Assets/videos/whyChooseUsVideo.mp4";
 // ICONS
+import { ImageFill } from 'react-bootstrap-icons';
 
 // COMPONENT FUNCTION
 const HomeScreen = () => {
 
+  const videoRef = useRef();
+  const videoGuideRef = useRef();
+  console.log("The ref: ", videoRef)
+
   // Handlers
-  const handleClickPlayBtn = () => {
-    console.log('Clicked!')
+  const [hideBtn, setHideBtn] = useState(false);
+
+  const handleClickVideoGuide = () => {
+    if (videoGuideRef.current.paused === true) {
+      videoGuideRef.current.play();
+      setHideBtn(true);
+    } else {
+      videoGuideRef.current.pause();
+      setHideBtn(false);
+    }
   }
+
+  const handleClickPlayBtn = () => {
+    if (videoRef.current.paused === true) {
+      videoRef.current.play();
+    } else videoRef.current.pause();
+  }
+
+  const getWindowWidth = () => {
+    return {
+      width: window.innerWidth,
+      height: window.innerHeight
+    }
+  }
+
+  const [screenSize, setScreenSize] = useState(getWindowWidth());
+
+  useEffect(() => {
+    const updateDimension = () => {
+      setScreenSize(getWindowWidth())
+    }
+    window.addEventListener('resize', updateDimension);
+
+    return (() => {
+      window.removeEventListener('resize', updateDimension);
+    })
+  }, [])
+
+  let control = true;
+  if (screenSize.width >= 991) {
+    control = false;
+  } else control = true;
 
   // Jsx
   return (
@@ -28,34 +72,21 @@ const HomeScreen = () => {
         <Navbar selectedNav="home" />
       </div>
       <div className='customMarginBottom'></div>
-      {/* Story Behind LifeStone */}
-      <div className='customContainer customMarginBottom'>
-        <div className='row g-0 justify-content-center align-items-center'>
-          <section className='col-12 text-center'>
-            <h1 className='primaryHeading text-center storyHeading'>The Story Behind LifeStone
-            </h1>
-            <p className='paragraphNormal text-center storyText'>
-              I first met Hazel when my parents brought her home as a puppy. Over the next 15 years, we created a lifetime of memories together. When she sadly crossed the rainbow bridge, my sister sent me a photo of Hazel's urn. Looking at this monument that was supposed to represent Hazel's life, it dawned on me that her lasting monument couldn't show me what she looked like or what her bark sounded like. So many of those memories were scattered across phones and cumbersome to interact with. Moving forward, I wanted her monument to truly express her spirit through the lens of all the people she touched.
-            </p>
-            <a href='/' className='storyLink'>Find Out More About Our Team</a>
-          </section>
-        </div>
-      </div>
-      {/* Features */}
-      <div className='customContainer customMarginBottom'>
-        <div className='row g-3 justify-content-center align-items-center'>
-          <div className='col-md-5 align-self-start align-self-lg-center mb-4 mb-md-0'>
-
-            <DomImages imageUrl={petDog} imgAlt="A pet dog with owner" />
-          </div>
-          <div className='col-md-7 featuresWrapper'>
-            <h1 className='primaryHeading mb-3 mb-md-4 mb-xl-5'>Features</h1>
-            <ul>
-              <li>Mobile web application available on your phone anywhere, anytime. Coming soon to AppStore and Google Play</li>
-              <li>No need to deface your loved one's monument with a QR code. Simply access their virtual legacy by using the power of image recognition technology to take a picture of their headstone, urn, military cross, or other final resting place. Can't visit in person? Don't sweat it. Just search our database and remember with others around the world.</li>
-              <li>Bring together all the pictures and videos scattered across family, friends, and devices into one seamless life story.</li>
-              <li>Built-in admin control over public content to give you the ease of mind that your loved one's memory will be safe in your hands.</li>
-            </ul>
+      {/* Video Guide */}
+      <div className='videoGuideWrapper customMarginBottom'>
+        <div className='customContainer'>
+          <div className='row g-0 justify-content-center align-items-center'>
+            <div className='col-12 videoGuideVideo align-self-center'>
+              <div className='guideVideoInnerWrapper'>
+                <video controls={false} ref={videoGuideRef} onClick={handleClickVideoGuide}>
+                  <source src={videoIntro} type='video/mp4' />
+                </video>
+                {!hideBtn ? (<div className='videoGuideOverlay'></div>) : null}
+                <div className={hideBtn ? "d-none playBtn" : "playBtn"} onClick={handleClickVideoGuide} >
+                  <img src={playBtn} alt='video play button' />
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -63,15 +94,15 @@ const HomeScreen = () => {
       <div className='chooseUsWrapper customMarginBottom'>
         <div className='customContainer'>
           <div className='row g-3 justify-content-center align-items-center'>
-            <div className='col-6'>
+            <div className='col-12 col-lg-5 col-xxl-6'>
               <section>
                 <h1 className='primaryHeading'>Why <br /><span className=''>Choose Us?</span></h1>
                 <p>Empathy and compassion is at the <br />core of what we do.</p>
               </section>
-              <div className='videoIntroWrapper mt-5 border'>
+              <div className='videoIntroWrapper mt-5'>
                 <div className='bgBlock'></div>
                 <div className='videoWrapper'>
-                  <video width="295" height="180" controls>
+                  <video controls={control} ref={videoRef} >
                     <source src={videoIntro} type='video/mp4' />
                   </video>
                 </div>
@@ -80,7 +111,30 @@ const HomeScreen = () => {
                 </div>
               </div>
             </div>
-            <div className='col-6'></div>
+            <div className='col-lg-7 col-xxl-6 overflow-hidden'>
+              <div className='row g-4 justify-content-center align-items-center'>
+                <div className='col-12 col-sm-6'>
+                  <div>
+                    <WhyChooseUs icon={<ImageFill />} heading="Image Recognition" bodyTxt="LifeStone is the first application to use the power of image recognition to enable any user to scan a final resting place, monument, or other commemorative object to engage with the memories of departed loved ones. No need for QR codes that deface your loved one's resting place." />
+                  </div>
+                </div>
+                <div className='col-12 col-sm-6'>
+                  <div>
+                    <WhyChooseUs icon={<ImageFill />} heading="Collaboration & Community" bodyTxt="We eliminate the problem of having memories scattered across phones, photo albums, and other devices. Communally upload your stories and media into their LifeStone and tell their story together." />
+                  </div>
+                </div>
+                <div className='col-12 col-sm-6'>
+                  <div>
+                    <WhyChooseUs icon={<ImageFill />} heading="We're Free!" bodyTxt="We know losing a loved one can be costly. We don't want their legacy preservation to burden you, which is why we've worked hard to bring you a free app while maintaining a dedicated and respectful platform to remembering those who have passed." />
+                  </div>
+                </div>
+                <div className='col-12 col-sm-6'>
+                  <div>
+                    <WhyChooseUs icon={<ImageFill />} heading="Built-in admin controls" bodyTxt="We know your loved ones legacy means everything to you. We've built in the ability for you to approve content from other users before it gets posted to their LifeStone." />
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -130,7 +184,7 @@ const HomeScreen = () => {
                   </textarea>
                 </div>
                 <div className='col-12'>
-                  <label for="newsLettersSub" className='newsFormControl' >
+                  <label htmlFor="newsLettersSub" className='newsFormControl' >
                     <input name='newsletters' type='checkbox' id='newsLettersSub' className='newsLettersSub' />
                     Sign up for our email list for updates, promotions, and more.</label>
                 </div>

@@ -171,6 +171,66 @@ a.storyLink {
   color: var(--fontNormal);
 }
 
+/* ====================== Video Guide ====================== */
+
+.videoGuideWrapper {
+  background-color: var(--secondaryBg);
+}
+
+
+.videoGuideVideo {
+  position: relative;
+  width: 100%;
+  /* height: 100vh; */
+  padding: 56px 0px;
+  object-fit: scale-down;
+}
+
+.guideVideoInnerWrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 22px;
+}
+
+.videoGuideOverlay {
+  position: absolute;
+  background-color: rgba(0, 0, 0, 0.7);
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  border-radius: 22px;
+  /* margin: 56px 0px; */
+}
+
+.videoGuideVideo video {
+  width: 100%;
+  max-height: 720px;
+  object-fit: fill;
+  cursor: pointer;
+  border-radius: 22px;
+}
+
+.videoGuideVideo .playBtn {
+  background-color: var(--primaryBg);
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: 3px solid white;
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transform: translate(-50%, -50%);
+  top: 50%;
+  left: 50%;
+  cursor: pointer;
+}
+
+
+
+
 /* ====================== Why Choose Us ====================== */
 
 
@@ -230,6 +290,42 @@ a.storyLink {
   color: white;
   width: 20px;
   height: 20px;
+}
+
+.chooseCardWrapper {
+  height: 400px;
+  overflow: hidden;
+  border-radius: 22px;
+  cursor: pointer;
+  background-color: var(--tertiaryBg);
+  transition: all 250ms ease-in;
+}
+
+.chooseCardWrapper:hover {
+  background-color: var(--primaryBg);
+  color: var(--textWhiteMain);
+}
+
+.chooseCardHeader {
+  display: grid;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  background-color: white;
+  border-radius: 50%;
+  color: var(--primaryBg);
+  box-shadow: var(--boxShadow);
+}
+
+.chooseCardBody h3 {
+  font-weight: bold;
+  margin-bottom: 16px;
+}
+
+.chooseCardBody section p {
+  font-size: 16px;
+  line-height: 20px;
 }
 
 
@@ -583,6 +679,20 @@ ul.socialLinks {
     font-size: 18px;
   }
 
+  .bgBlock,
+  .playBtn {
+    display: none;
+  }
+
+  .videoWrapper {
+    position: unset;
+    transform: none;
+    top: unset;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
 }
 
 
@@ -650,6 +760,16 @@ ul.socialLinks {
     height: 25px;
   }
 
+  .primaryHeading {
+    font-size: 44px;
+  }
+
+  .chooseCardWrapper {}
+
+  .chooseUsWrapper section p {
+    font-size: 20px;
+  }
+
 }
 
 @media screen and (max-width: 575px) {
@@ -657,8 +777,10 @@ ul.socialLinks {
     max-width: 520px;
   }
 
-  .storyHeading {
+  .storyHeading,
+  .primaryHeading {
     font-size: 40px;
   }
+
 
 }
