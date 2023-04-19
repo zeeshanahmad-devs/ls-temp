@@ -2,7 +2,6 @@
 import React, { useEffect, useState, useRef } from 'react';
 // COMPONENTS
 import Navbar from '../Layouts/Header/NavBar';
-import DomImages from '../Components/UI/DomImages';
 import WhyChooseUs from '../Components/Cards/WhyChooseUs';
 import OurApp from '../Layouts/UI/OurApp';
 import Recommendations from '../Components/Cards/Recommendations';
@@ -10,11 +9,21 @@ import Footer from '../Layouts/Footer/Footer';
 // IMAGES
 import playBtn from "../Assets/img/play-svgrepo-com.svg";
 import videoIntro from "../Assets/videos/whyChooseUsVideo.mp4";
+import heroImage from "../Assets/img/image4.png";
+import lifeStoneIcon from "../Assets/img/logo.svg";
 // ICONS
-import { ImageFill } from 'react-bootstrap-icons';
+import { ImageFill, ArrowDownShort, ArrowRight, CameraFill } from 'react-bootstrap-icons';
+import { Link } from 'react-router-dom';
 
 // COMPONENT FUNCTION
 const HomeScreen = () => {
+  // States
+  const [fadeClass, setFadeClass] = useState({ fade: 'fade-in' });
+  const [wordOrder, setWordOrder] = useState(0);
+
+  const FADE_INTERVAL_MS = 1500;
+  const WORD_CHANGE_INTERVAL_MS = FADE_INTERVAL_MS * 2;
+  const WORDS_TO_ANIMATE = ["Monuments", "Headstones", "URN", "Military ID Tags", "Dog Collars", "Picture Frames"]
 
   const videoRef = useRef();
   const videoGuideRef = useRef();
@@ -64,14 +73,94 @@ const HomeScreen = () => {
     control = false;
   } else control = true;
 
+  useEffect(() => {
+    const fadeTimeout = setInterval(() => {
+      fadeClass.fade === "fade-in" ? setFadeClass({ fade: "fade-out" }) : setFadeClass({ fade: "fade-in" })
+    }, FADE_INTERVAL_MS)
+
+    return () => clearInterval(fadeTimeout);
+
+  }, [fadeClass])
+
+  useEffect(() => {
+    const wordTimeout = setInterval(() => {
+      setWordOrder((prevWordOrder) => (prevWordOrder + 1) % WORDS_TO_ANIMATE.length)
+    }, WORD_CHANGE_INTERVAL_MS)
+
+    return () => clearInterval(wordTimeout)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
   // Jsx
   return (
     <div>
       {/* Header */}
-      <div className='customContainer'>
+      <div className=''>
         <Navbar selectedNav="home" />
       </div>
-      <div className='customMarginBottom'></div>
+      <div className='customMarginBottom heroSectionHome'>
+        <div className='heroSectionWrapper' style={{ backgroundImage: `url(${heroImage})` }}>
+          <div className='customContainer'>
+            <div className='heroIconWrapper mb-3 mb-md-4 mb-lg-5'>
+              <img src={lifeStoneIcon} alt='life stone icon' />
+            </div>
+            <section className='mb-3 mb-md-4 mb-lg-5 sequenceTextContainer'>
+              <p>Help preserve memories with us</p>
+              <h1 className='sequencePhrases'>
+                Digitizing
+                <span className={fadeClass.fade}> {WORDS_TO_ANIMATE[wordOrder]} </span>
+                {/* <span id='seqWord2'> Headstones </span> */}
+                {/* <span id='seqWord3'> URN </span> */}
+                {/* <span id='seqWord4'> Military ID Tags </span>
+                <span id='seqWord5'> Dog Collars </span>
+                <span id='seqWord6'> Picture Frames </span> */}
+                Into a <br /> Virtual Experience
+              </h1>
+            </section>
+            <div className='heroSectionBtnWrapper'>
+              <button className='btnBase btnPrimary heroBtn'>Get Started</button>
+            </div>
+          </div>
+        </div>
+        {/* Ribbon */}
+        <div className='heroRibbon'>
+          <div className='customContainer heroRibbonContent'>
+            <div className='uploadImageBtn'>
+              <div className='ribbonUploadBtn'>
+                <CameraFill />
+              </div>
+            </div>
+            {/* <div className='uploadImageBtnHelper'></div> */}
+            <div className='row g-3 justify-content-between align-items-center'>
+              {/* Quote */}
+              <div className='col-sm-4 col-lg-3 heroRibbonQuote'>
+                <q>Just because they&apos;re gone, doesn&apos;t mean they&apos;re forgotten</q>
+              </div>
+              {/* Scroll Down */}
+              <div className='d-sm-block d-none col-auto col-lg-3 text-center '>
+                <div className='scrollDown'>
+                  <div className='row g-0 justify-content-center align-items-center'>
+                    <div className='col-12'>
+                      <p className='mb-0 text-center'>Scrol <br />Down</p>
+                    </div>
+                    <div className='col-12 scrollDownArrow'>
+                      <ArrowDownShort />
+                    </div>
+                  </div>
+                </div>
+              </div>
+              {/* Link */}
+              <div className='d-sm-block d-none col-4 col-lg-3 heroRibbonAbout'>
+                <p>Lifestone gives you the platform to collaboratively create a lasting legacy for your loved ones</p>
+                <Link to='/about-us' className='heroRibbonLink'>find out more <span>
+                  <ArrowRight />
+                </span>
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
       {/* Video Guide */}
       <div className='videoGuideWrapper customMarginBottom'>
         <div className='customContainer'>
