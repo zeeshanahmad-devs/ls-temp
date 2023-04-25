@@ -4,6 +4,7 @@ import React, { useEffect, useState, useRef } from 'react';
 import Navbar from '../Layouts/Header/NavBar';
 import WhyChooseUs from '../Components/Cards/WhyChooseUs';
 import OurApp from '../Layouts/UI/OurApp';
+import RecomSlider from '../Layouts/Sliders/RecomSlider';
 import Recommendations from '../Components/Cards/Recommendations';
 import Footer from '../Layouts/Footer/Footer';
 // IMAGES
@@ -235,7 +236,14 @@ const HomeScreen = () => {
       <div className="customContainer customMarginBottom">
         <h1 className='primaryHeading text-center storyHeading mb-3 mb-xl-4'>What Our Users Say
         </h1>
-        <div className='row g-3 justify-content-center align-items-center'>
+        <div className='overflow-hidden'>
+          <div className='row g-3 justify-content-center align-items-center'>
+            <div className='col-12'>
+              <RecomSlider />
+            </div>
+          </div>
+        </div>
+        {/* <div className='row g-3 justify-content-center align-items-center'>
           <div className='col-auto col-sm-6 col-md-auto col-lg-4 col-xl' key="001">
             <Recommendations />
           </div>
@@ -248,7 +256,7 @@ const HomeScreen = () => {
           <div className='col-auto col-sm-6 col-md-auto col-lg-4 col-xl' key="004">
             <Recommendations />
           </div>
-        </div>
+        </div> */}
       </div>
       {/* Contact Us */}
       <div className='contactUs customMarginBottom'>

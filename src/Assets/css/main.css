@@ -1020,6 +1020,16 @@ ul.socialLinks {
   transform: scale(1.6);
 }
 
+.recomSliderWrapper .splide__track {
+  min-height: 460px;
+}
+
+.recomSliderWrapper li.splide__slide.is-visible.is-active .RecomCard {
+  box-shadow: var(--boxShadowHover);
+  background-color: whitesmoke;
+  transition: all 0.25s ease-in-out;
+}
+
 
 /* ====================== MEDIA QUERIES ====================== */
 

@@ -3,7 +3,7 @@ import React from 'react';
 // COMPONENTS
 import DomImages from '../../Components/UI/DomImages';
 // SPLIDE SLIDER
-import { Splide, SplideTrack, SplideSlide } from '@splidejs/react-splide';
+import { Splide, SplideSlide } from '@splidejs/react-splide';
 import '@splidejs/react-splide/css';
 // IMAGES
 import professional from "../../Assets/img/professionalGuy.jpg";
