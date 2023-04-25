@@ -22,8 +22,8 @@ const OurTeam = () => {
       <div className='teamSliderWrapper'>
         <Splide aria-label="our team" tag='section' options={{
           rewind: true,
-          // autoplay: true,
-          // type: 'loop',
+          autoplay: true,
+          type: 'loop',
           arrows: false,
           easing: "linear",
           gap: "1rem"
