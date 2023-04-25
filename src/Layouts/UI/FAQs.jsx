@@ -93,7 +93,7 @@ const FAQs = ({ data }) => {
         <p className='paragraphNormal'>Let's see if we can help clarify some things for you</p>
       </section>
       <div className='customMarginBottom'>
-        {data.map((e, index) =>
+        {data !== undefined ? data.map((e, index) =>
         (
           <ThemeProvider theme={customAccordionSummary}>
             <Accordion key={e.id}>
@@ -117,6 +117,10 @@ const FAQs = ({ data }) => {
           </ThemeProvider>
 
         )
+        ) : (
+          <div>
+            <h1 className='primaryHeading text-danger text-center'>Data not found!</h1>
+          </div>
         )}
       </div>
     </div>
