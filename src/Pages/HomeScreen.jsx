@@ -5,7 +5,6 @@ import Navbar from '../Layouts/Header/NavBar';
 import WhyChooseUs from '../Components/Cards/WhyChooseUs';
 import OurApp from '../Layouts/UI/OurApp';
 import RecomSlider from '../Layouts/Sliders/RecomSlider';
-import Recommendations from '../Components/Cards/Recommendations';
 import Footer from '../Layouts/Footer/Footer';
 // IMAGES
 import playBtn from "../Assets/img/play-svgrepo-com.svg";
@@ -110,11 +109,6 @@ const HomeScreen = () => {
               <h1 className='sequencePhrases'>
                 Digitizing
                 <span className={fadeClass.fade}> {WORDS_TO_ANIMATE[wordOrder]} </span>
-                {/* <span id='seqWord2'> Headstones </span> */}
-                {/* <span id='seqWord3'> URN </span> */}
-                {/* <span id='seqWord4'> Military ID Tags </span>
-                <span id='seqWord5'> Dog Collars </span>
-                <span id='seqWord6'> Picture Frames </span> */}
                 Into a <br /> Virtual Experience
               </h1>
             </section>
@@ -243,20 +237,6 @@ const HomeScreen = () => {
             </div>
           </div>
         </div>
-        {/* <div className='row g-3 justify-content-center align-items-center'>
-          <div className='col-auto col-sm-6 col-md-auto col-lg-4 col-xl' key="001">
-            <Recommendations />
-          </div>
-          <div className='col-auto col-sm-6 col-md-auto col-lg-4 col-xl' key="002">
-            <Recommendations />
-          </div>
-          <div className='col-auto col-sm-6 col-md-auto col-lg-4 col-xl' key="003">
-            <Recommendations />
-          </div>
-          <div className='col-auto col-sm-6 col-md-auto col-lg-4 col-xl' key="004">
-            <Recommendations />
-          </div>
-        </div> */}
       </div>
       {/* Contact Us */}
       <div className='contactUs customMarginBottom'>

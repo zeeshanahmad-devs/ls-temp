@@ -529,7 +529,7 @@ img.phoneImg {
 }
 
 .RecomCard:hover {
-  box-shadow: var(--boxShadowHover);
+  /* box-shadow: var(--boxShadowHover); */
 }
 
 .headerQuote {
@@ -1020,6 +1020,10 @@ ul.socialLinks {
   transform: scale(1.6);
 }
 
+.recomSliderWrapper.commingSoonSliderWrapper .splide__track {
+  min-height: 360px;
+}
+
 .recomSliderWrapper .splide__track {
   min-height: 460px;
 }
@@ -1031,7 +1035,317 @@ ul.socialLinks {
 }
 
 
+/* =========================================================== */
+/* ====================== COMMING SOON ====================== */
+/* =========================================================== */
+
+
+.commingSoonHeaderWrapper {
+  position: relative;
+  margin-bottom: 300px;
+}
+
+.commingSoonInfoWrapper {
+  position: absolute;
+  top: 80%;
+  left: 50%;
+  background-color: white;
+  border-radius: 22px;
+  transform: translateX(-50%);
+  padding: 3rem 2rem 0rem !important;
+}
+
+.csCardWrapper {
+  min-width: 300px;
+  /* max-width: 350px; */
+  height: 340px;
+  border: 1px solid #bfbfbf;
+  border-radius: 22px;
+  cursor: pointer;
+  transition: all 250ms ease-in-out;
+  background-color: var(--tertiaryBg);
+}
+
+.csCardWrapper:hover {
+  background-color: var(--primaryBg);
+  color: var(--textWhiteMain);
+}
+
+.csCardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  background-color: white;
+  border-radius: 50%;
+  color: var(--primaryBg);
+  box-shadow: var(--boxShadow);
+}
+
+.csCardBody section h3 {
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.csCardBody section p {
+  font-size: 20px;
+}
+
+.csDomImgWrapper h1.primaryHeading span {
+  color: var(--secondaryBg);
+}
+
+ul.lifeStoneFeatures li {
+  color: var(--fontNormal);
+  font-size: 22px;
+  list-style-type: none;
+  margin-bottom: 1em;
+  padding: 0.25em 0 0 0.25em;
+  position: relative;
+  font-weight: normal;
+  /* line-height: 1.8; */
+}
+
+ul.lifeStoneFeatures li::before {
+  content: "\2713";
+  color: white;
+  display: inline-flex;
+  border: solid 1px var(--secondaryBg);
+  background-color: var(--secondaryBg);
+  border-radius: 50%;
+  height: 25px;
+  width: 25px;
+  margin-right: -25px;
+  align-content: center;
+  justify-content: center;
+  align-items: center;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  left: -35px;
+  position: relative;
+}
+
+.registerNowWrapper {
+  background-color: #88BFA9;
+  border-radius: 22px;
+}
+
+
+/* =========================================================== */
+/* ====================== BLOG ====================== */
+/* =========================================================== */
+
+
+.popularArticlesWrapper p.blogArticles,
+.recentArticlesWrapper p.blogArticles {
+  width: 50%;
+}
+
+
+.blogCardContainer {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-color: var(--secondaryBg);
+  border-radius: 22px;
+  position: relative;
+  transition: all 0.25s ease-in-out;
+  cursor: pointer;
+}
+
+.blogCardWrapper {
+  position: relative;
+  width: 100%;
+  min-height: 500px;
+  padding: 3em 2em;
+  border-radius: 22px;
+  align-content: space-between;
+  justify-content: space-between;
+}
+
+.blogCardBackdrop {
+  position: absolute;
+  width: 100%;
+  height: 50%;
+  border-radius: 22px;
+  bottom: 0%;
+  background-image: linear-gradient(to top, rgba(14, 13, 22, 0.8), rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0));
+}
+
+.blogCardContainer:hover {
+  transform: scale(1.01);
+  box-shadow: var(--boxShadowHover);
+}
+
+.blogCardHeader h6 {
+  font-weight: bold;
+  text-transform: uppercase;
+  color: var(--secondaryBg);
+  background-color: white;
+  padding: 0.5em 1.25em;
+  margin: 0;
+  width: fit-content;
+  border-radius: 16px;
+}
+
+.blogCardBody h3 {
+  color: white;
+  font-weight: bold;
+}
+
+.blogCardBody p {
+  font-size: 20px;
+  color: white;
+}
+
+.blogCardFooter {
+  width: 100%;
+}
+
+.blogCardFooter .profileHeading {
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.blogCardFooter figcaption {
+  color: white;
+}
+
+.blogCardFooterDate h5 {
+  color: #959EAD;
+  margin: 0;
+  font-weight: bold;
+}
+
+.featuredArticleCover {
+  min-height: 410px;
+  max-height: 410px;
+  transition: all 1s ease-in-out;
+}
+
+img.featuredArticleCover {
+  width: 100%;
+  /* height: 100%; */
+  border-radius: 22px 0px 0px 22px;
+  border: 3px solid white;
+  border-right: none;
+  object-fit: cover;
+  transition: all 1s ease-in-out;
+}
+
+.featuredArticleWrapper {
+  border-radius: 0px 22px 22px 0px;
+  padding: 32px;
+  width: 100%;
+  min-height: 410px;
+  max-height: 410px;
+  border: 3px solid white;
+  border-left: none;
+  background-color: var(--tertiaryBg);
+  transition: all 1s ease-in-out;
+  cursor: pointer;
+}
+
+.featuredArticleWrapper h1 {
+  font-size: 36px;
+  margin-top: 24px;
+  line-height: 48px;
+  font-weight: bold;
+}
+
+.featuredArticleWrapper p {
+  line-height: 32px;
+  font-size: 18px;
+}
+
+.blogHeaderContent {
+  position: relative;
+  /* max-height: 380px; */
+}
+
+.featuredArticleContainer {
+  position: absolute;
+  top: 75%;
+  min-height: 380px;
+  width: 100%;
+}
+
+.blogsSpecialMarginTop {
+  padding-top: 250px !important;
+}
+
+
+
+/* =========================================================== */
+/* ====================== Login/Register ====================== */
+/* =========================================================== */
+
+
+.registerLoginWrapper {
+  position: relative;
+  width: 100%;
+  height: 450px;
+}
+
+.registerLoginOverlay {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  bottom: 0%;
+  background-color: rgba(0, 0, 0, 0.4);
+}
+
+.registerLoginBgImg {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-color: var(--secondaryBg);
+  background-image: url("../img/family.jpg");
+  width: 100%;
+  height: 100%;
+}
+
+.formContainer {
+  max-width: 520px;
+  margin: auto;
+  padding: 3em 3.5em;
+}
+
+.formHeader {
+  text-align: center;
+  margin-bottom: 3em;
+}
+
+.formHeader h1 {
+  font-size: 32px;
+  font-weight: bold;
+  margin-bottom: 18px;
+}
+
+.formHeader p {
+  font-size: 16px;
+}
+
+
+
+
 /* ====================== MEDIA QUERIES ====================== */
+
+
+@media screen and (max-width: 1399px) {
+
+  .csCardWrapper {
+    height: 380px;
+  }
+
+  .featuredArticleCover,
+  .featuredArticleWrapper {
+    min-height: 410px;
+  }
+
+}
 
 
 @media screen and (max-width: 1199px) {
@@ -1074,6 +1388,24 @@ ul.socialLinks {
   .domImageWrapper {
     max-width: 520px;
     max-height: 590px;
+  }
+
+  .csCardWrapper {
+    height: 410px;
+  }
+
+  .popularArticlesWrapper p.blogArticles,
+  .recentArticlesWrapper p.blogArticles {
+    width: 100%;
+  }
+
+  .blogCardWrapper {
+    padding: 2em 1em;
+  }
+
+  .featuredArticleCover,
+  .featuredArticleWrapper {
+    min-height: 380px;
   }
 
 }
@@ -1130,6 +1462,30 @@ ul.socialLinks {
     max-width: 420px;
     max-height: 480px;
     margin-bottom: 0px;
+  }
+
+  .csCardWrapper {
+    height: 320px;
+  }
+
+  .featuredArticleWrapper h1 {
+    font-size: 24px;
+    line-height: 28px;
+    margin-top: 16px;
+  }
+
+  .featuredArticleWrapper p {
+    line-height: 28px;
+    font-size: 16px;
+  }
+
+  .featuredArticleCover,
+  .featuredArticleWrapper {
+    min-height: 310px;
+  }
+
+  .blogsSpecialMarginTop {
+    padding-top: 170px !important;
   }
 
 }
@@ -1295,6 +1651,9 @@ ul.socialLinks {
     margin-bottom: 60px;
   }
 
+  .csDomImgWrapper p,
+  .csDomImgWrapper .btnWatcher,
+  .csDomImgWrapper h1.primaryHeading,
   .storyAsHistory p,
   .storyAsHistory .btnWatcher,
   .storyAsHistory h1.primaryHeading {
@@ -1306,6 +1665,31 @@ ul.socialLinks {
   .domBubbleImg {
     width: 120px;
     height: 120px;
+  }
+
+  .csCardWrapper {
+    height: 300px;
+  }
+
+  img.featuredArticleCover {
+    border-radius: 22px 22px 0px 0px;
+    border: 3px solid white;
+    border-bottom: none;
+  }
+
+  .featuredArticleWrapper {
+    border-radius: 0px 0px 22px 22px;
+    border: 3px solid white;
+    border-top: none;
+  }
+
+  .featuredArticleCover,
+  .featuredArticleWrapper {
+    min-height: 250px;
+  }
+
+  .blogsSpecialMarginTop {
+    padding-top: 470px !important;
   }
 
 }
@@ -1361,6 +1745,37 @@ ul.socialLinks {
   .domBubbleImg {
     width: 80px;
     height: 80px;
+  }
+
+  .csCardWrapper {
+    max-width: unset;
+  }
+
+  .csCardWrapper {
+    height: 360px;
+  }
+
+  .blogCardWrapper {
+    padding: 1.75em 0.875em;
+  }
+
+  .featuredArticleWrapper {
+    padding: 16px 18px;
+  }
+
+  .featuredArticleWrapper h1 {
+    font-size: 20px;
+    line-height: 24px;
+    margin-top: 16px;
+  }
+
+  .featuredArticleWrapper p {
+    line-height: 24px;
+    font-size: 16px;
+  }
+
+  .blogsSpecialMarginTop {
+    padding-top: 360px !important;
   }
 
 }

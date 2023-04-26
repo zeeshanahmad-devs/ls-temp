@@ -73,7 +73,7 @@ const Footer = () => {
         <div className='col-12 col-md-6 col-xl-2 aboutCompany text-center text-xl-start mt-5 mt-md-3'>
           <h5 className='paragraphBold'>Contact Us</h5>
           <ul>
-            <li><span className='me-3'><Telephone /></span><Link to='/'>+92 123 4567 890</Link></li>
+            <li><span className='me-3'><Telephone /></span><Link to='/'>+1 123 4567 890</Link></li>
             <li><span className='me-3'><Envelope /></span><Link to='/'>Sign Up</Link></li>
             <li><span className='me-3'><GeoAlt /></span><Link to='/'>Sign In</Link></li>
           </ul>

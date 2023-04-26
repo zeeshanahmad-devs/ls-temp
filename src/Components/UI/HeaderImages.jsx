@@ -16,7 +16,7 @@ const HeaderImages = ({ imgSrc, headerText, btnText, headerDescription }) => {
             {
               headerDescription !== undefined ?
                 <p>
-                  Sample text in the header image
+                  {headerDescription}
                 </p> : null
             }
           </div>

@@ -1,7 +1,7 @@
 // REACT
 import React, { useState } from 'react';
 // REACT ROUTER
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 // STYLESHEET
 import "../../Assets/css/navbar.css";
 // IMAGES
@@ -14,12 +14,15 @@ import questionMark from "../../Assets/img/question-mark-circled-svgrepo-com.svg
 // COMPONENT FUNCTION
 const NavBar = ({ selectedNav }) => {
   // States
-  const [isNavExpanded, setIsNavExpanded] = useState(false)
+  const [isNavExpanded, setIsNavExpanded] = useState(false);
+  const navigate = useNavigate();
 
   // Handlers
   const handleClickHamburger = () => {
     setIsNavExpanded(!isNavExpanded);
   }
+
+  const handleClickLogin = () => navigate('/login')
 
   const selectedStyle = {
     home: selectedNav === "home" ? "selectedNavStyle" : "defaultNavStyle",
@@ -86,7 +89,7 @@ const NavBar = ({ selectedNav }) => {
               <Link to='/register' className="nav-link defaultNavStyle">Register</Link>
             </li>
             <li>
-              <button className='btnBase btnPrimary d-none d-xl-inline-block'>
+              <button className='btnBase btnPrimary d-none d-xl-inline-block' onClick={handleClickLogin}>
                 Login
               </button>
               <Link to='/login' className="nav-link defaultNavStyle d-inline d-xl-none">Login</Link>
