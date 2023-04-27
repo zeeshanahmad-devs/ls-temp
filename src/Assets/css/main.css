@@ -1309,8 +1309,19 @@ img.featuredArticleCover {
 
 .formContainer {
   max-width: 520px;
-  margin: auto;
+  margin: 0px auto;
   padding: 3em 3.5em;
+  border-radius: 22px;
+  background-color: var(--tertiaryBg);
+  box-shadow: var(--boxShadow);
+}
+
+.formWrapper {
+  position: absolute;
+  transform: translate(-50%, -40%);
+  left: 50%;
+  width: 100%;
+  padding-bottom: 52px;
 }
 
 .formHeader {
@@ -1326,6 +1337,91 @@ img.featuredArticleCover {
 
 .formHeader p {
   font-size: 16px;
+}
+
+.formFields .forgotPassword {
+  text-decoration: none;
+}
+
+.formFields input.form-control {
+  border: none !important;
+}
+
+.formFields input.form-control:focus {
+  border-color: #ced4da !important;
+  box-shadow: var(--boxShadow) !important;
+}
+
+button.loginSubmitBtn {
+  font-size: 16px;
+  padding: 12px 0px;
+}
+
+button.loginSubmitBtn:hover {
+  box-shadow: var(--boxShadowHover);
+}
+
+.formOr {
+  color: #84818A;
+  text-align: center;
+  position: relative;
+  margin: 1.5rem 0;
+}
+
+.formOr p {
+  margin-bottom: 0px;
+}
+
+.formOr::before {
+  right: 0;
+}
+
+.formOr::after {
+  left: 0;
+}
+
+
+.formOr::after,
+.formOr::before {
+  content: " ";
+  height: 1px;
+  width: 180px;
+  background-color: #dcdbdd;
+  display: inline-block;
+  position: absolute;
+  bottom: 10px;
+}
+
+.ssoBtn button {
+  color: var(--fontNormal);
+  padding: 12px 24px;
+  width: 100%;
+  transition: all 0.25s ease-in-out;
+}
+
+.ssoBtn button:hover {
+  background-color: var(--primaryBg);
+  color: white;
+  box-shadow: var(--boxShadowHover);
+}
+
+
+.ssoBtn img {
+  width: 20px;
+  height: 20px;
+  margin-right: 12px;
+}
+
+.ssoBtn .row .col-6:last-child img {
+  width: 28px;
+  height: 28px;
+}
+
+.formFields p.paragraphNormal {
+  font-size: 16px;
+  letter-spacing: 0.444px;
+  margin-top: 12px;
+  margin-bottom: 0px;
 }
 
 
