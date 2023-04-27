@@ -4,10 +4,11 @@ import logo from "../Assets/img/brand.svg";
 import { Link } from 'react-router-dom';
 import google from "../Assets/img/google.svg";
 import facebook from "../Assets/img/facebook.svg";
+import SignInUpFooter from '../Layouts/Footer/SignInUpFooter';
 
 const SignIn = () => {
   return (
-    <div>
+    <div className='formsTopWrapper' style={{ height: "145vh" }}>
       {/* Navbar */}
       <div>
         <NavBar />
@@ -69,6 +70,10 @@ const SignIn = () => {
             </div>
           </div>
         </div>
+      </div>
+      {/* Footer */}
+      <div className='signInUpFooterWrapper'>
+        <SignInUpFooter />
       </div>
     </div>
   )

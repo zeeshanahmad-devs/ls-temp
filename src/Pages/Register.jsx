@@ -3,11 +3,12 @@ import NavBar from '../Layouts/Header/NavBar';
 import logo from "../Assets/img/brand.svg";
 import google from "../Assets/img/google.svg";
 import facebook from "../Assets/img/facebook.svg";
+import SignInUpFooter from '../Layouts/Footer/SignInUpFooter';
 
 
 const Register = () => {
   return (
-    <div>
+    <div className='formsTopWrapper' style={{ height: "165vh" }}>
       {/* Navbar */}
       <div>
         <NavBar />
@@ -78,6 +79,10 @@ const Register = () => {
             </div>
           </div>
         </div>
+      </div>
+      {/* Footer */}
+      <div className='signInUpFooterWrapper'>
+        <SignInUpFooter />
       </div>
     </div>
   )

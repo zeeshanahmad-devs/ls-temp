@@ -1425,6 +1425,48 @@ button.loginSubmitBtn:hover {
 }
 
 
+/* ====================== SIGN IN UP FOOTER ====================== */
+
+.signInUpFooterContainer {
+  background-color: var(--secondaryBg);
+  padding: 12px;
+}
+
+.signInUpFooterLink {
+  text-decoration: none;
+  color: white;
+}
+
+.signInUpFooterLink:hover {
+  color: var(--fontNormal);
+}
+
+.signInUpFooterContainer ul {
+  display: flex;
+  justify-content: center;
+  padding: 0;
+  margin: 0;
+}
+
+.signInUpFooterContainer ul li {
+  list-style-type: none;
+  margin: 0px 16px;
+  text-align: center;
+  color: white;
+}
+
+.formsTopWrapper {
+  position: relative;
+}
+
+
+.signInUpFooterWrapper {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+}
+
+
 
 
 /* ====================== MEDIA QUERIES ====================== */

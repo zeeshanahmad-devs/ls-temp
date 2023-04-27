@@ -2,6 +2,7 @@ import React from 'react';
 import NavBar from '../Layouts/Header/NavBar';
 import logo from "../Assets/img/brand.svg";
 import { useNavigate } from 'react-router-dom';
+import SignInUpFooter from '../Layouts/Footer/SignInUpFooter';
 
 const NewPassword = () => {
   // States
@@ -14,7 +15,7 @@ const NewPassword = () => {
 
   // Jsx
   return (
-    <div>
+    <div className='formsTopWrapper' style={{ height: "135vh" }}>
       {/* Navbar */}
       <div>
         <NavBar />
@@ -52,6 +53,10 @@ const NewPassword = () => {
             </div>
           </div>
         </div>
+      </div>
+      {/* Footer */}
+      <div className='signInUpFooterWrapper'>
+        <SignInUpFooter />
       </div>
     </div>
   )
