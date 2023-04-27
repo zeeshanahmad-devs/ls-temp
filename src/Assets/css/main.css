@@ -297,7 +297,6 @@ a.storyLink {
 
 /* ====================== FEATURES ====================== */
 
-.domOuterWrapper {}
 
 .domImageWrapper {
   /* overflow: hidden; */
@@ -507,9 +506,6 @@ img.phoneImg {
   background-color: black;
 }
 
-.appComingSoon span {
-  /* height: 60px; */
-}
 
 .appComingSoon button.appStore {
   width: 200px;
@@ -528,9 +524,6 @@ img.phoneImg {
   transition: box-shadow 200ms ease-in;
 }
 
-.RecomCard:hover {
-  /* box-shadow: var(--boxShadowHover); */
-}
 
 .headerQuote {
   height: 95px;
@@ -1701,7 +1694,6 @@ button.loginSubmitBtn:hover {
     font-size: 20px;
   }
 
-  .chooseCardWrapper {}
 
   .chooseUsWrapper section p {
     font-size: 20px;
@@ -1780,6 +1772,10 @@ button.loginSubmitBtn:hover {
 
   .valuesText p.paragraphNormal {
     font-size: 16px;
+  }
+
+  .domImageWrapper {
+    margin-bottom: 95px;
   }
 
   .domImgBubbles,
@@ -1871,6 +1867,10 @@ button.loginSubmitBtn:hover {
 
   .valuesText {
     text-align: center;
+  }
+
+  .domImageWrapper {
+    margin-bottom: 65px;
   }
 
   .domImgBubbles,
