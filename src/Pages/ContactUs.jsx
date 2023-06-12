@@ -61,10 +61,10 @@ const ContactUs = () => {
                       </div>
                     </div>
                   </div>
-                  <div className='col-12 col-md-6 col-xl-5 col-xxl-6 contactUsDetails ps-xl-4 ps-xxl-5'>
+                  <div className='col-12 col-md-6 col-xl-5 col-xxl-6 contactUsDetails ps-md-5 ps-xxl-5'>
                     <section>
                       <h3 className=''><span>Need a Consultation? </span> Contact us</h3>
-                      <p className='text-white'>The platform allows for an unlimited number of stakeholders or users to be added, enabling effective communication and collaboration across teams and projects.</p>
+                      {/* <p className='text-white'>The platform allows for an unlimited number of stakeholders or users to be added, enabling effective communication and collaboration across teams and projects.</p> */}
                     </section>
                     <div className='contactSocialLinks'>
                       <ul className='socialLinks row g-2 justify-content-center justify-content-xl-start mx-auto mx-md-0'>

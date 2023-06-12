@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 // SPLIDE SLIDER
 import { Splide, SplideSlide } from '@splidejs/react-splide';
@@ -10,6 +10,7 @@ import ComingSoonCards from '../Components/Cards/ComingSoonCards';
 import DomImages from '../Components/UI/DomImages';
 import RecomSlider from '../Layouts/Sliders/RecomSlider';
 import Footer from '../Layouts/Footer/Footer';
+import CommingSoonCardDetails from '../Components/Modals/CommingSoonCardDetails';
 // ICONS
 import { BookmarkHeartFill, ChatSquareDots, Grid } from 'react-bootstrap-icons';
 // IMAGES
@@ -18,13 +19,27 @@ import petCat from "../Assets/img/petCat.jpg";
 import aboutUs from "../Assets/img/aboutUsBg.jpg";
 import familyDinner from "../Assets/img/familyDinner.jpg";
 import domImage1 from "../Assets/img/domImage1.jpg";
-import domImage2 from "../Assets/img/domImage2.jpg";
+import domImage2 from "../Assets/img/oldPerson.jpg";
 import domImage3 from "../Assets/img/domImage3.jpg";
 
 
 const CommingSoon = () => {
+  const [overlay, setOverlay] = useState(false);
+  const [modal, setModal] = useState(false);
+
+  // Handlers
+  const handleClickCard = () => {
+    console.log("clicked!")
+    setOverlay(!overlay);
+    setModal(!modal);
+  }
+
+  if (overlay) console.log("overlay:", overlay)
+
+  // Jsx
   return (
-    <div>
+    <div className='commingSoonContainer'>
+      <div className={overlay ? "commingSoonBackdrop" : "d-none"} onClick={handleClickCard}></div>
       <div>
         <NavBar selectedNav="commingSoon" />
       </div>
@@ -72,7 +87,7 @@ const CommingSoon = () => {
                     }}>
                       <SplideSlide>
                         <div className='sliderSlideCard'>
-                          <ComingSoonCards icon={<BookmarkHeartFill />} heading="SelfStone" bodyTxt="We're excited to tell you what's next! LifeStone is bringing you the ability to shape your digital legacy by creating your very own SelfStone." />
+                          <ComingSoonCards icon={<BookmarkHeartFill />} heading="SelfStone" bodyTxt="We're excited to tell you what's next! LifeStone is bringing you the ability to shape your digital legacy by creating your very own SelfStone." handleClickCard={handleClickCard} />
                         </div>
                       </SplideSlide>
                       <SplideSlide>
@@ -101,7 +116,7 @@ const CommingSoon = () => {
             <div className='col-12 col-md-auto'>
               <DomImages imageUrl={domImage2} bubbleImg1={petCat} bubbleImg2={tanDog} bImg2Top="8%" bImg2left="70%" imgAlt="memories" bImg1Top="90%" bImg1left="7%" />
             </div>
-            <div className='col-12 col-md-5 col-xl-4 btnWatcher'>
+            <div className='col-12 col-md-5 col-xl-4 btnWatcher my-5 my-md-3 pt-4 pt-sm-0'>
               <h1 className='primaryHeading'>
                 Start building your <span>personal LifeStone</span>
               </h1>
@@ -113,7 +128,7 @@ const CommingSoon = () => {
           </div>
           {/* family pond */}
           <div className='row g-3 justify-content-md-between justify-content-center justify-content-center align-items-center  mt-md-5 pt-2 pt-md-5 customMarginBottom'>
-            <div className='col-12 col-md-5 col-xl-4 order-last order-md-first btnWatcher'>
+            <div className='col-12 col-md-5 col-xl-4 order-last order-md-first btnWatcher my-4 my-md-3 pt-4 pt-sm-0'>
               <h1 className='primaryHeading'>
                 Family Pond
               </h1>
@@ -137,7 +152,7 @@ const CommingSoon = () => {
             <div className='col-12 col-md-auto'>
               <DomImages imageUrl={domImage3} bubbleImg2={familyDinner} bImg2Top="8%" bImg2left="70%" imgAlt="memories" />
             </div>
-            <div className='col-12 col-md-5 col-xl-4 btnWatcher'>
+            <div className='col-12 col-md-5 col-xl-4 btnWatcher my-4 my-md-3 pt-4 pt-sm-0'>
               <h1 className='primaryHeading'>
                 Other LifeStone Features <span>Coming Soon</span>
               </h1>
@@ -212,6 +227,10 @@ const CommingSoon = () => {
       <div>
         <Footer />
       </div>
+      {/* Modal */}
+      {
+        modal ? (<CommingSoonCardDetails />) : null
+      }
     </div>
   )
 }

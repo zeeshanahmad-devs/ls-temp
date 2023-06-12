@@ -54,7 +54,6 @@ const Footer = () => {
           <h5 className='paragraphBold'>Company</h5>
           <ul>
             <li><Link to='/about-us'>About Us</Link></li>
-            <li><Link to='/'>Barbers</Link></li>
             <li><Link to='/'>Gallery</Link></li>
             <li><Link to='/'>Shop</Link></li>
             <li><Link to='/contact-us'>Contact Us</Link></li>
@@ -78,10 +77,26 @@ const Footer = () => {
             <li><span className='me-3'><GeoAlt /></span><Link to='/'>Sign In</Link></li>
           </ul>
           <ul className='socialLinks row g-2 justify-content-center justify-content-xl-start mx-auto mx-xl-0'>
-            <li className='col-3'><a href='https://www.facebook.com' target='_blank' rel="noreferrer"><Facebook /></a></li>
-            <li className='col-3'><a href='https://www.instagram.com/' target='_blank' rel="noreferrer"><Instagram /></a></li>
-            <li className='col-3'><a href='https://www.linkedin.com/' target='_blank' rel="noreferrer"><Linkedin /></a></li>
-            <li className='col-3'><a href='https://www.twitter.com/' target='_blank' rel="noreferrer"><Twitter /></a></li>
+            <li className='col-3'>
+              <a href='https://www.facebook.com' target='_blank' rel="noreferrer" className='footerSocialMedia'>
+                <Facebook />
+              </a>
+            </li>
+            <li className='col-3'>
+              <a href='https://www.instagram.com/' target='_blank' rel="noreferrer" className='footerSocialMedia'>
+                <Instagram />
+              </a>
+            </li>
+            <li className='col-3'>
+              <a href='https://www.linkedin.com/' target='_blank' rel="noreferrer" className='footerSocialMedia'>
+                <Linkedin />
+              </a>
+            </li>
+            <li className='col-3'>
+              <a href='https://www.twitter.com/' target='_blank' rel="noreferrer" className='footerSocialMedia'>
+                <Twitter />
+              </a>
+            </li>
           </ul>
         </div>
       </div>

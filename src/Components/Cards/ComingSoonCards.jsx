@@ -1,8 +1,10 @@
 import React from 'react'
 
-const ComingSoonCards = ({ icon, heading, bodyTxt }) => {
+const ComingSoonCards = ({ icon, heading, bodyTxt, handleClickCard }) => {
+
+
   return (
-    <div className='csCardWrapper px-4 py-4 py-lg-5'>
+    <div className='csCardWrapper px-4 py-4 py-lg-5' onClick={handleClickCard}>
       <div className='row g-0 justiyf-cotent-center align-items-center'>
         <div className='co-12'>
           <div className='csCardHeader mb-4'>{icon}</div>

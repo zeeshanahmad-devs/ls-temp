@@ -13,6 +13,12 @@ import Register from "./Pages/Register";
 import PasswordRecovery from "./Pages/PasswordRecovery";
 import EnterCode from "./Pages/EnterCode";
 import NewPassword from "./Pages/NewPassword";
+// DASHBOARD
+import GeneralProfile from "./Pages/Dashboard/Users/GeneralProfile";
+import LifeStones from "./Pages/Dashboard/Users/LifeStones";
+import PetLIfestone from "./Pages/Dashboard/Users/PetLIfestone";
+import UnderReviewScreen from "./Pages/Dashboard/DashboardComponents/UnderReviewScreen";
+import PersonLifestone from "./Pages/Dashboard/Users/PersonLifestone";
 
 function App() {
   return (
@@ -27,6 +33,12 @@ function App() {
       <Route path="/recover-password" exact element={<PasswordRecovery />} />
       <Route path="/enter-code" exact element={<EnterCode />} />
       <Route path="/enter-password" exact element={<NewPassword />} />
+      {/* DASHBOARD */}
+      <Route path="/general-profile" exact element={<GeneralProfile />} />
+      <Route path="/lifestones" exact element={<LifeStones />} />
+      <Route path="/pet-lifestone" exact element={<PetLIfestone />} />
+      <Route path="/under-review" exact element={<UnderReviewScreen />} />
+      <Route path="/person-lifestone" exact element={<PersonLifestone />} />
     </Routes>
   )
 }

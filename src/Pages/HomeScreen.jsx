@@ -23,7 +23,7 @@ const HomeScreen = () => {
 
   const FADE_INTERVAL_MS = 1500;
   const WORD_CHANGE_INTERVAL_MS = FADE_INTERVAL_MS * 2;
-  const WORDS_TO_ANIMATE = ["Monuments", "Headstones", "URN", "Military ID Tags", "Dog Collars", "Picture Frames"]
+  const WORDS_TO_ANIMATE = ["Monuments", "Headstones", "Urns", "Military Crosses"]
 
   const videoRef = useRef();
   const videoGuideRef = useRef();
@@ -129,7 +129,7 @@ const HomeScreen = () => {
             <div className='row g-3 justify-content-between align-items-center'>
               {/* Quote */}
               <div className='col-sm-4 col-lg-3 heroRibbonQuote'>
-                <q>Just because they&apos;re gone, doesn&apos;t mean they&apos;re forgotten</q>
+                <p>Just because they&apos;re gone, doesn&apos;t mean they&apos;re forgotten</p>
               </div>
               {/* Scroll Down */}
               <div className='d-sm-block d-none col-auto col-lg-3 text-center '>
