@@ -19,6 +19,8 @@ import LifeStones from "./Pages/Dashboard/Users/LifeStones";
 import PetLIfestone from "./Pages/Dashboard/Users/PetLIfestone";
 import UnderReviewScreen from "./Pages/Dashboard/DashboardComponents/UnderReviewScreen";
 import PersonLifestone from "./Pages/Dashboard/Users/PersonLifestone";
+import ExploreLifestones from "./Pages/Dashboard/Users/ExploreLifestones";
+import SuggestedLifestones from "./Pages/Dashboard/Users/SuggestedLifestones";
 
 function App() {
   return (
@@ -39,6 +41,8 @@ function App() {
       <Route path="/pet-lifestone" exact element={<PetLIfestone />} />
       <Route path="/under-review" exact element={<UnderReviewScreen />} />
       <Route path="/person-lifestone" exact element={<PersonLifestone />} />
+      <Route path="/explore-lifestones" exact element={<ExploreLifestones />} />
+      <Route path="/suggested-lifestones" exact element={<SuggestedLifestones />} />
     </Routes>
   )
 }

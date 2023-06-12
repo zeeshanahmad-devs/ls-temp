@@ -111,6 +111,12 @@ a {
   color: var(--fontBold);
 }
 
+.quartenaryHeading {
+  font-size: 24px;
+  font-weight: 400;
+  color: var(--fontBold);
+}
+
 .btnBase {
   border-radius: 12px;
   padding: 12px 24px;
@@ -1895,22 +1901,46 @@ button.loginSubmitBtn:hover {
   pointer-events: visible;
 }
 
+.cardDetailModalContent {
+  height: 95vh;
+}
+
+.cardDetailModalContent .splide__pagination {
+  bottom: 4em;
+}
+
+
 .lsModalContent {
   height: 80vh;
 }
 
+.cardDetailModalContent,
 .memoryCardModalContent {
   width: 45%;
   padding: 16px;
   cursor:auto;
 }
 
+::-webkit-scrollbar {
+  width:5px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f8f7fa;
+  border-radius: 50vw 100vw 100vw 50vw;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #5bb4d6;
+  border-radius: 100vw;
+}
+
+.cardDetailModalContent,
 .memoryCardModalContent,
 .lsModalContent {
   overflow: auto;
   overflow-x: hidden;
-  scrollbar-width: thin;
-  border-radius: 10px;
+  border-radius: 5px;
   background-color: #fff;
   transform: translateY(-200px);
   transition: all 250ms ease-in-out;
@@ -1921,21 +1951,24 @@ button.loginSubmitBtn:hover {
 }
  
 
+.showLsModal .cardDetailModalContent,
 .showLsModal .memoryCardModalContent,
 .showLsModal .lsModalContent {
   transform: translateY(0);
 }
 
+.cardDetailModalContent hr,
 .memoryCardModalContent hr {
   margin-bottom: 0px;
   color: #515151;
 }
 
+.cardDetailModalContent .lsModalBody,
 .memoryCardModalContent .lsModalBody {
   padding: 0px 16px;
 }
 
-.memoryCardModalContent .lsModalBody input {
+.lsModalBody input {
   padding: 12px 24px;
   border-radius: 12px;
   border:none;
@@ -1943,13 +1976,46 @@ button.loginSubmitBtn:hover {
   outline: none;
 }
 
-.memoryCardModalContent .lsModalBody input:focus {
+.lsModalBody input:focus {
   background-color: #f4f4f4;
 }
 
 
 .lsModalHeader, .lsModalFooter {
   padding: 32px 16px;
+}
+
+.lsModalHeaderSlide {
+  position: relative;
+  width: 100%;
+  margin-bottom: 32px;
+  border-radius: 8px;
+}
+
+.lsModalHeaderSlideOverlay {
+  position: absolute;
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-end;
+  padding: 2% 4%;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  background-color: rgba(0, 0, 0, 0.3);
+}
+
+.lsModalHeaderSlide .lsModalHeaderSlideOverlay img {
+  width: 24px;
+  height:fit-content;
+}
+
+.lsModalHeaderSlide  img {
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  object-fit: cover;
 }
 
 .lsModalTitle {
@@ -2326,11 +2392,89 @@ span.locationPin {
 
 
 
+/* ====================== D-EXPLORING LIFESTONE ======================  */
+
+
+.xploreLsCardFooter .connect,
+.xploreLsCardFooter .ignore {
+  border: 1px solid var(--primaryBg);
+  transition: all 250ms ease-in-out;
+}
+
+.xploreLsCardFooter .connect:hover {
+  background-color: unset;
+  color: var(--primaryBg) !important;
+}
+
+.xploreLsCardFooter .ignore:hover {
+  background-color: var(--secondaryBg);
+  border-color: var(--secondaryBg);
+  color: var(--textWhiteMain) !important;
+}
+
+.xploreLsCardWrapper {
+  background-color: var(--dashboardBg);
+  padding: 24px 18px ;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 250ms ease-in-out;
+}
+
+.xploreLsCardWrapper:hover {
+  box-shadow: var(--boxShadowHover);
+}
+
+.xploreLsCardHeader {
+  position: relative;
+}
+
+.xploreLsCardHeaderBanner {
+  overflow: hidden;
+  border-radius: 6px;
+}
+
+.xploreLsCardHeaderBanner img {
+  width: 100%;
+  aspect-ratio: 16/9;
+  border-radius: 6px;
+  transition: all 250ms ease-in-out;
+}
+
+.xploreLsCardWrapper:hover .xploreLsCardHeaderImg img,
+.xploreLsCardWrapper:hover .xploreLsCardHeaderBanner img {
+  transform: scale(1.125);
+}
+
+.xploreLsCardHeaderImg {
+  overflow: hidden;
+  position: absolute;
+  border-radius: 50%;
+  width: 110px;
+  height: 110px;
+  bottom: -45px;
+  transform: translateX(-50%);
+  left: 50%;
+  border: 5px solid white;
+}
+
+.xploreLsCardHeaderImg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  transition: all 250ms ease-in-out;
+}
+
 
 
 /* ====================== MEDIA QUERIES ====================== */
 
 @media screen and (max-width: 1399px) {
+
+  .xploreLsCardHeaderImg {
+    width: 90px;
+    height: 90px;
+  }
 
   .csCardWrapper {
     height: 380px;
@@ -2344,6 +2488,7 @@ span.locationPin {
 
 @media screen and (max-width: 1199px) {
 
+  .cardDetailModalContent,
   .memoryCardModalContent {
     width: 70%;
   }
@@ -2409,14 +2554,28 @@ span.locationPin {
 
 @media screen and (max-width: 991px) {
 
+
+  .xploreLsCardHeaderImg {
+    width: 100px;
+    height: 100px;
+  }
+
+  .lsModalHeaderSlide .lsModalHeaderSlideOverlay img {
+    width: 22px;
+  }
+
   .underReviewWrapper p.paragraphStandard {
     font-size: 20px;
   }
 
+  .cardDetailModalContent,
   .memoryCardModalContent {
     width: 80%;
   }
 
+  .quartenaryHeading {
+    font-size: 22px;
+  }
 
   .tertiaryHeading {
     font-size: 32px;
@@ -2502,6 +2661,11 @@ span.locationPin {
 
 @media screen and (max-width: 767px) {
 
+
+  .lsModalHeaderSlide .lsModalHeaderSlideOverlay img {
+    width: 18px;
+  }
+
   .customMarginBottom {
     margin-bottom: 48px;
   }
@@ -2510,10 +2674,14 @@ span.locationPin {
     text-align: center;
   }
 
+  .cardDetailModalContent,
   .memoryCardModalContent {
     width: 95%;
   }
 
+  .quartenaryHeading {
+    font-size: 20px;
+  }
 
   .tertiaryHeading {
     font-size: 28px;
@@ -2793,6 +2961,9 @@ span.locationPin {
 
 @media screen and (max-width: 575px) {
 
+  .lsModalHeaderSlide .lsModalHeaderSlideOverlay img {
+    width: 16px;
+  }
 
   .RecomCard {
     max-width: 520px;
@@ -2895,7 +3066,7 @@ span.locationPin {
     width: 70px;
     height: 70px;
   }
-
+  .cardDetailModalContent,
   .memoryCardModalContent,
   .lsModalContent {
     width: 95%;
@@ -2942,6 +3113,10 @@ span.locationPin {
     font-size: 32px;
   }
 
+  .quartenaryHeading {
+    font-size: 18px;
+  }
+
   .tertiaryHeading {
     font-size: 24px;
   }
@@ -2952,6 +3127,11 @@ span.locationPin {
 
   .customMarginBottom {
     margin-bottom: 36px;
+  }
+
+  .xploreLsCardHeaderImg {
+    width: 85px;
+    height: 85px;
   }
 
 }

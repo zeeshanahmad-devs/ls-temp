@@ -3,8 +3,12 @@ import React from 'react';
 import CommentCard from './CommentCard';
 // IMAGES
 import respectToken from "../../../Assets/img/respect-vector.svg";
-// ICONS
-import { XCircleFill } from 'react-bootstrap-icons';
+import tanDog from "../../../Assets/img/tanDog.jpg";
+import dogo from "../../../Assets/img/image4.png";
+import petCat from "../../../Assets/img/petCat.jpg";
+// SPLIDE SLIDER
+import { Splide, SplideSlide } from '@splidejs/react-splide';
+import '@splidejs/react-splide/css';
 
 
 // COMPONENT FUNCTION
@@ -16,14 +20,52 @@ const CardDetailModal = (props) => {
   // Jsx
   return (
     <div className={`lsModal ${props.showCard ? 'showLsModal' : ''}`} onClick={props.cardHandler}>
-      <div className='memoryCardModalContent' onClick={e => e.stopPropagation()}>
+      <div className='cardDetailModalContent' onClick={e => e.stopPropagation()}>
         {/* <div className='lsModalCloseBtn' onClick={props.cardHandler}>
           <XCircleFill />
         </div> */}
         {/* Header */}
         <div className='lsModalHeader'>
           {/* slider */}
+          <Splide aria-label="lifestone modal header slider" tag='section' options={{
+            rewind: true,
+            autoplay: true,
+            type: 'loop',
+            arrows: false,
+            easing: "linear",
+            // gap: "1rem",
+            perMove: 1,
+            perPage: 1,
 
+          }}>
+            <SplideSlide>
+              <div className='lsModalHeaderSlide'>
+                <div className='lsModalHeaderSlideOverlay'>
+                  <img src={respectToken} alt='no. of paid respect tokens' />
+                  <p className='text-white paragraphNormal mb-0 ms-2  ms-sm-3'>21</p>
+                </div>
+                <img src={tanDog} alt='slide 1' />
+              </div>
+            </SplideSlide>
+            <SplideSlide>
+              <div className='lsModalHeaderSlide'>
+                <div className='lsModalHeaderSlideOverlay'>
+                  <img src={respectToken} alt='no. of paid respect tokens' />
+                  <p className='text-white paragraphNormal mb-0 ms-2  ms-sm-3'>21</p>
+                </div>
+                <img src={petCat} alt='slide 2' />
+              </div>
+            </SplideSlide>
+            <SplideSlide>
+              <div className='lsModalHeaderSlide'>
+                <div className='lsModalHeaderSlideOverlay'>
+                  <img src={respectToken} alt='no. of paid respect tokens' />
+                  <p className='text-white paragraphNormal mb-0 ms-2  ms-sm-3'>21</p>
+                </div>
+                <img src={dogo} alt='slide 3' />
+              </div>
+            </SplideSlide>
+          </Splide>
           {/* Header content */}
           <div className='row g-0 justify-content-center align-items-center'>
             <div className='col-12 col-xl mb-xl-3'>
@@ -47,11 +89,11 @@ const CardDetailModal = (props) => {
             <div className='col-12'>
               <label htmlFor='writeAComment'>Write a comment</label>
             </div>
-            <div className='col-12 col-xl'>
+            <div className='col-12 col-sm'>
               <input type='text' id='writeACommnet' name='writeAComment' className='w-100 rounded-1' placeholder='comment' />
             </div>
-            <div className='col-auto'>
-              <button className='btnBase primaryBg rounded-1'>Post a comment</button>
+            <div className='col-12 col-sm-auto'>
+              <button className='btnBase primaryBg rounded-1 w-100'>Post a comment</button>
             </div>
           </form>
           {/* Comments */}
@@ -61,7 +103,7 @@ const CardDetailModal = (props) => {
           <div className='pb-3'>
             <CommentCard />
           </div>
-          <hr className='mt-4' />
+          {/* <hr className='mt-4' /> */}
         </div>
         {/* Footer */}
         <div className='lsModalFooter'>
