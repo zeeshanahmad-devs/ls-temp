@@ -19,12 +19,12 @@ const ExploringLifestonesCard = ({ headerBanner, headerImg, name, suggested }) =
         suggested ?
           <div className='xploreLsCardFooter'>
             <div className='row g-2 justify-content-center align-items-center'>
-              <div className='col-12 col-md-6'>
+              <div className='col-12 '>
                 <button className='btnBase primaryBg w-100 rounded-1 connect'>Connect</button>
               </div>
-              <div className='col-12 col-md-6'>
+              {/* <div className='col-12 col-md-6'>
                 <button className='btnBase w-100 rounded-1 ignore primaryText'>Ignore</button>
-              </div>
+              </div> */}
             </div>
           </div>
           : null

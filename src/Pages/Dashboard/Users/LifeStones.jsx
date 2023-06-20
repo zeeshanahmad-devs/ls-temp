@@ -40,7 +40,7 @@ const LifeStones = () => {
         <ProfileBanner imgSrc={srcImg} height="256px" bannerDescription="Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took..." heading="LifeStones" />
       </div>
       {/* Cards */}
-      <div className='customContainer customMarginTop customMarginBottom'>
+      <div className='customContainer mt-3 mt-md-4 customMarginBottom'>
         <div className='dashboardBgCard overflow-hiddne'>
           <div className='row g-3 justify-content-start align-items-center'>
             <div className='col-12 my-4 py-2'>

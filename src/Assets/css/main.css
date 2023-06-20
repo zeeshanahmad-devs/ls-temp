@@ -58,6 +58,10 @@ a {
   background-color: var(--primaryBg);
 }
 
+.lightBg {
+  background-color: var(--textWhiteMain) !important;
+}
+
 .dashboardBg {
   background-color: var(--dashboardBg);
 }
@@ -85,6 +89,12 @@ a {
   font-size: 24px;
   font-weight: 600;
   color: var(--fontBold);
+}
+
+.paragraphDescription {
+  font-size: 20px;
+  color: var(--fontNormal);
+  font-family: "Glory", sans-serif;
 }
 
 .paragraphStandard {
@@ -2392,6 +2402,72 @@ span.locationPin {
 
 
 
+
+/* ====================== BLOGS AND STORIES ======================  */
+
+.bseCardWrapper {
+  background-color: var(--dashboardBg);
+  padding: 18px 24px;
+  /* display: flex;
+  grid-template-columns: (12, 1fr);
+  grid-template-rows: minmax(30px, auto);
+  gap: 12px; */
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 250ms ease-in-out;
+}
+
+.bseCardWrapper:hover {
+  box-shadow: var(--boxShadowHover);
+}
+
+.bseHeaderImg {
+  width: 230px;
+  height: 230px;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.bseCardWrapper:hover .bseHeaderImg img {
+  transform: scale(1.125);
+}
+
+
+.bseHeaderImg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 5px;
+  /* aspect-ratio: 1/1; */
+  transition: all 250ms ease-in-out;
+}
+
+.bseContentWrapper {
+  height: 230px;
+}
+
+.eventsBtns button {
+  width: 150px;
+  padding: 12px 36px;
+}
+
+.eventsBtns button.ignore,
+.eventsBtns button.connect  {
+border: 1px solid var(--primaryBg);
+  transition: all 250ms ease-in-out;
+}
+
+.eventsBtns button.ignore:hover {
+  background-color: var(--secondaryBg) !important;
+  border-color: var(--secondaryBg);
+  color: var(--textWhiteMain) !important;
+}
+
+.eventsBtns button.connect:hover {
+  background-color: unset;
+  color: var(--primaryBg) !important;
+}
+
 /* ====================== D-EXPLORING LIFESTONE ======================  */
 
 
@@ -2471,10 +2547,24 @@ span.locationPin {
 
 @media screen and (max-width: 1399px) {
 
+  .bseContentWrapper .tertiaryHeading {
+    font-size: 32px;
+  }
+
+  .bseContentWrapper,
+  .bseHeaderImg {
+    height: 275px;
+  }
+
   .xploreLsCardHeaderImg {
     width: 90px;
     height: 90px;
   }
+
+  .paragraphDescription {
+    font-size: 18px;
+  }
+
 
   .csCardWrapper {
     height: 380px;
@@ -2488,6 +2578,23 @@ span.locationPin {
 
 @media screen and (max-width: 1199px) {
 
+  .bseContentWrapper,
+  .bseHeaderImg {
+    height: 290px;
+  }
+
+  .bseContentWrapper .tertiaryHeading {
+    font-size: 32px;
+  }
+
+  .paragraphDescription {
+    font-size: 17px;
+  }
+
+  .paragraphNormal {
+    font-size: 21px;
+  }
+  
   .cardDetailModalContent,
   .memoryCardModalContent {
     width: 70%;
@@ -2553,6 +2660,15 @@ span.locationPin {
 }
 
 @media screen and (max-width: 991px) {
+
+  .bseContentWrapper,
+  .bseHeaderImg {
+    height: 170px;
+  }
+
+  .bseHeaderImg{
+    width: 170px;
+  }
 
 
   .xploreLsCardHeaderImg {
@@ -2661,6 +2777,18 @@ span.locationPin {
 
 @media screen and (max-width: 767px) {
 
+  .bseContentWrapper .tertiaryHeading {
+    font-size: 28px;
+  }
+
+  .bseContentWrapper,
+  .bseHeaderImg {
+    height: 230px;
+  }
+
+  .bseHeaderImg{
+    width: 230px;
+  }
 
   .lsModalHeaderSlide .lsModalHeaderSlideOverlay img {
     width: 18px;
@@ -3132,6 +3260,30 @@ span.locationPin {
   .xploreLsCardHeaderImg {
     width: 85px;
     height: 85px;
+  }
+
+  .bseContentWrapper{
+    height: unset;
+    min-height: 160px;
+  }
+
+  .bseHeaderImg {
+    width: 100%;
+    height: auto;
+  }
+  
+  .bseHeaderImg img {
+    width: 100%;
+    aspect-ratio: 1/1;
+    height: auto;
+  }
+
+  .bseContentWrapper .tertiaryHeading {
+    font-size: 24px;
+  }
+
+  .eventsBtns button {
+    width: 100%;
   }
 
 }

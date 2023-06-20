@@ -31,22 +31,22 @@ const SuggestedLifestones = () => {
           <p className='paragraphStandard'><span className='primaryText'>&#40;6&#41;</span> Total results found</p>
           <div className='overflow-hidden pb-3 pb-md-4'>
             <div className='row g-3 align-items-center'>
-              <div className='col-12 col-md-6 col-lg-4'>
+              <div className='col-12 col-sm-6 col-md-6 col-lg-3'>
                 <ExploringLifestonesCard headerImg={dogo1} headerBanner={clouds1} name="Lucy Combo" suggested={true} />
               </div>
-              <div className='col-12 col-md-6 col-lg-4'>
+              <div className='col-12 col-sm-6 col-md-6 col-lg-3'>
                 <ExploringLifestonesCard headerImg={dogo2} headerBanner={clouds2} name="Lucy Combo" suggested={true} />
               </div>
-              <div className='col-12 col-md-6 col-lg-4'>
+              <div className='col-12 col-sm-6 col-md-6 col-lg-3'>
                 <ExploringLifestonesCard headerImg={dogo3} headerBanner={clouds3} name="Lucy Combo" suggested={true} />
               </div>
-              <div className='col-12 col-md-6 col-lg-4'>
+              <div className='col-12 col-sm-6 col-md-6 col-lg-3'>
                 <ExploringLifestonesCard headerImg={dogo4} headerBanner={clouds4} name="Lucy Combo" suggested={true} />
               </div>
-              <div className='col-12 col-md-6 col-lg-4'>
+              <div className='col-12 col-sm-6 col-md-6 col-lg-3'>
                 <ExploringLifestonesCard headerImg={dogo5} headerBanner={clouds5} name="Lucy Combo" suggested={true} />
               </div>
-              <div className='col-12 col-md-6 col-lg-4'>
+              <div className='col-12 col-sm-6 col-md-6 col-lg-3'>
                 <ExploringLifestonesCard headerImg={dogo6} headerBanner={clouds6} name="Lucy Combo" suggested={true} />
               </div>
             </div>
