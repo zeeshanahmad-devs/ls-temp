@@ -1,0 +1,279 @@
+/* ====================== D-NAV ======================  */
+
+.dashboardNavContainer {
+  border-radius: 0 0 20px 20px;
+  transition: all 250ms ease-in-out;
+}
+
+.dashboardNavContainer.dNavScrolled {
+  padding-top: 12px;
+}
+
+.dNavScrolled {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 10;
+}
+
+.dNavActionables,
+.dNavList {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+}
+
+.dNavActionables {
+  justify-content: end;
+}
+
+.dNavList li {
+  margin-right: 48px;
+}
+
+.dNavList li,
+.dNavActionables li {
+  list-style-type: none;
+  color: var(--textWhiteMain);
+}
+
+.dNavActionables li {
+  margin-left: 8px;
+}
+
+.dNavLinks:hover {
+  color: var(--textWhiteMain);
+}
+
+.searchIconBox,
+.profileImg {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 32px !important;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid white;
+  color: white;
+  cursor: pointer;
+  padding: 2px;
+}
+
+.profileImg {
+  background-color: white;
+}
+.messagesIcon img,
+.exploreIcon img,
+.profileImg img {
+  cursor: pointer;
+  width: 32px !important;
+  height: 32px;
+  border-radius: 50%;
+}
+
+.messagesIcon img {
+  border-radius: 0px !important;
+}
+
+.menuCollapsed img {
+  display: none;
+}
+
+.profileMenuCard {
+  position: absolute;
+  width: 250px;
+  top: 80px;
+  right: 10px;
+  background-color: var(--textWhiteMain);
+  border: 1px solid var(--tertiaryBg);
+  border-radius: 5px;
+  padding: 8px 16px;
+  box-shadow: var(--boxShadowHover);
+  transform: translateX(999px);
+  transition: all 300ms ease-in;
+  z-index: 999;
+}
+
+.profileMenuCard.showCollapsedProfileMenu {
+  transform: translateX(0px);
+}
+
+.pCardHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.profileThumbnail {
+  width: 40px;
+  height: 40px;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.profileThumbnail img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  transition: all 300ms ease-in;
+}
+
+.profileThumbnail img:hover {
+  transform: scale(1.125);
+}
+
+.profileIntro ul {
+  padding: 0;
+  margin: 0;
+}
+
+.profileIntro ul li {
+  border: 1px solid transparent;
+  line-height: 1;
+  list-style-type: none;
+  cursor: pointer;
+  transition: all 300ms ease-in;
+}
+
+.profileIntro ul li.profileTitle {
+  font-weight: bold;
+}
+
+.profileIntro ul li.profileEmail {
+  color: #777;
+  font-size: 14px;
+  margin-top: 6px;
+}
+
+.pCardBody ul.profileNav {
+  padding: 0px;
+}
+
+ul.profileNav li {
+  list-style-type: none;
+  color: #777;
+  margin-top: 12px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 300ms ease-in;
+}
+
+.profileIntro ul li:hover,
+.pCardFooter h6:hover,
+ul.profileNav li:hover {
+  color: var(--primaryBg);
+}
+
+.pCardFooter h6 {
+  font-weight: bold;
+  cursor: pointer;
+  width: fit-content;
+  transition: all 300ms ease-in;
+}
+
+.dNavSearch {
+  position: relative;
+  transform: scale(0, 1);
+  transform-origin: 100% 0;
+  transition: all 250ms ease-in-out;
+}
+
+.dNavSearch.showDNavSearch {
+  transform: scale(1, 1);
+}
+
+.dNavSearch input {
+  border-radius: 5px;
+  width: 220px;
+  outline: none;
+  border: 1px solid transparent;
+  padding: 5px 12px;
+  color: var(--tertiaryBg);
+  background-color: rgba(249, 249, 249, 0.28);
+  font-size: 14px;
+}
+
+.dNavSearch img {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+/* ====================== MEDIA QUERIES ======================  */
+
+@media screen and (max-width: 991px) {
+  .dNavList {
+    position: absolute;
+    flex-direction: column;
+    right: 10px;
+    top: 80px;
+    width: 180px !important;
+    text-align: center;
+    padding: 8px 16px !important;
+    border-radius: 5px;
+    background-color: var(--primaryBg);
+    box-shadow: var(--boxShadowHover);
+    transform: translateX(999px);
+    transition: all 300ms ease-in;
+    z-index: 999;
+  }
+
+  .dNavList.showCollapsedMenu {
+    transform: translateX(0px);
+  }
+
+  .dNavList li {
+    padding: 8px 16px;
+    width: 100%;
+    margin: 12px 0;
+    border-radius: 5px;
+    transition: all 300ms ease-in;
+    border: 1px solid transparent;
+    cursor: pointer;
+  }
+
+  .dNavList li:hover {
+    border-color: white;
+  }
+
+  .menuCollapsed img {
+    width: 40px;
+    height: 40px;
+    display: block;
+    font-size: 24px;
+    cursor: pointer;
+    color: var(--primaryBg);
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .dNavSearch {
+    width: 100%;
+    padding: 24px 16px;
+    position: absolute;
+    background-color: #5bb4d6;
+    top: 75px;
+    right: 0px;
+    z-index: 999;
+    border-radius: 8px;
+  }
+
+  .dNavSearch input {
+    width: 100%;
+    padding: 8px 16px;
+  }
+
+  .dNavSearch img {
+    right: 32px;
+  }
+}

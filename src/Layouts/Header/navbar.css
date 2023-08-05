@@ -1,0 +1,200 @@
+/* CONSTANTS */
+:root {
+  --primaryBg: #5bb4d6;
+  --secondaryBg: #5cb491;
+  --tertiaryBg: #f7fbfd;
+  --textWhiteMain: #fff;
+  --boxShadow: 0px 10px 35px rgba(0, 0, 0, 0.03);
+  --fontNormal: #393939;
+  --fontBold: #000;
+}
+
+.navbarWrapper {
+  background-color: var(--textWhiteMain);
+  height: 90px;
+}
+
+.navbarRibbon {
+  background-color: var(--textWhiteMain);
+}
+
+.navContainer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 90px;
+}
+
+.logo {
+  width: 150px;
+  cursor: pointer;
+}
+
+.logo img {
+  width: 120px;
+  height: auto;
+}
+
+.menuListHolder {
+  display: flex;
+  justify-content: space-between;
+}
+
+.menuCollapsed img {
+  display: none;
+}
+
+.menu {
+  width: 100%;
+}
+
+li.menuItem {
+  position: relative;
+}
+li.menuActionItemRegister a,
+li.menuItem a {
+  text-decoration: none;
+  color: var(--fontNormal);
+}
+
+ul.menuList,
+ul.menuActoinList {
+  align-items: center;
+  list-style-type: none;
+  display: flex;
+  margin-bottom: 0;
+}
+
+li.menuActionItemRegister,
+li.menuItem {
+  margin-left: 18px;
+  padding: 8px 16px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 300ms ease-in;
+}
+
+li.menuActionItem {
+  margin-left: 18px;
+  padding: 8px 16px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  background-color: var(--primaryBg);
+  transition: all 300ms ease-in;
+}
+
+li.menuActionItemHelp {
+  color: white;
+  font-weight: bold;
+  padding: 8px;
+  background-color: var(--secondaryBg);
+  border: 1px solid transparent;
+  cursor: pointer;
+  border-radius: 50%;
+  transition: all 300ms ease-in;
+}
+
+button.menuHelpBtn,
+button.menuActionBtn {
+  color: white;
+  background-color: var(--primaryBg);
+  font-size: 16px;
+  outline: none;
+  border: none;
+  cursor: pointer;
+  transition: all 300ms ease-in;
+}
+
+div.menuHelpBtn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  font-size: 20px;
+}
+
+button.menuActionBtn {
+  border-radius: 8px;
+}
+
+li.menuActionItemRegister a:hover,
+li.menuItem a:hover {
+  color: var(--primaryBg);
+}
+
+li.menuActionItem:hover {
+  border-color: var(--primaryBg);
+}
+
+li.menuItem.selectedNav {
+  background-color: var(--textWhiteMain);
+  border: 1px solid transparent;
+}
+
+.navbarWrapper {
+  position: relative;
+  z-index: 999;
+}
+
+.navbarRibbon {
+  width: 100%;
+  position: fixed;
+  top: 0;
+  z-index: 999;
+}
+
+/*  MEDIS QUERIES */
+
+@media screen and (max-width: 1199px) {
+  .navbarWrapper .navbarRibbon .customContainer {
+    position: relative;
+  }
+
+  .menuListHolder {
+    flex-direction: column;
+    position: absolute;
+    top: 106px;
+    right: 16px;
+    width: 300px;
+    background-color: var(--textWhiteMain);
+    padding: 24px 16px;
+    transform: translateX(999px);
+    z-index: 1000;
+    transition: all 300ms ease-in;
+  }
+
+  .menuListHolder.showCollapsedMenu {
+    transform: translateX(0px);
+  }
+
+  ul.menuList,
+  ul.menuActoinList {
+    flex-direction: column;
+    padding: 0;
+  }
+
+  li.menuActionItemRegister,
+  li.menuItem,
+  li.menuActionItem {
+    width: 100%;
+    text-align: center;
+    margin: 8px 0px;
+  }
+
+  li.menuActionItemHelp {
+    margin-top: 32px;
+  }
+  .menuCollapsed img {
+    width: 40px;
+    height: 40px;
+    display: block;
+    font-size: 24px;
+    cursor: pointer;
+    color: var(--primaryBg);
+  }
+}

@@ -4,7 +4,7 @@ import dogo1 from "../../../Assets/img/dogo3.jpg";
 
 
 // COMPONENT FUNCTION
-const BlogsStoreisEventsCard = () => {
+const BlogsStoreisEventsCard = (props) => {
   return (
     <div className='bseCardWrapper'>
       <div className='row g-3 justify-content-center align-items-between'>
@@ -32,6 +32,24 @@ const BlogsStoreisEventsCard = () => {
             </div>
           </div>
         </div>
+        {
+          props.events ? (
+            <div className='eventsBtns eventBtnRow mt-3'>
+              <div className='row g-0 align-items-center justify-content-sm-end justify-content-lg-center justify-content-xxl-end'>
+                <div className='col-12 col-sm-auto col-lg-6 col-xxl-auto mt-0 pe-lg-2 pe-xxl-0'>
+                  <button className='btnBase primaryBg rounded-1 connect'>
+                    I am in
+                  </button>
+                </div>
+                <div className='col-12 col-sm-auto col-lg-6 col-xxl-auto ms-sm-3 ms-lg-0 ms-xxl-3 mt-3 mt-sm-0 ps-lg-2 ps-xxl-0'>
+                  <button className='btnBase lightBg rounded-1 ignore primaryText'>
+                    I am out
+                  </button>
+                </div>
+              </div>
+            </div>
+          ) : null
+        }
       </div>
     </div>
   )

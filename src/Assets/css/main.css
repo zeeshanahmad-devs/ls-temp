@@ -156,19 +156,23 @@ a {
 
 /* ====================== NAVBAR ====================== */
 
-.selectedNavStyle {
+.selectedNav {
   padding: 0.25rem 1rem !important;
   color: var(--textWhiteMain) !important;
   background-color: var(--primaryBg) !important;
   border-radius: 12px !important;
 }
 
-.selectedNavStyle::before {
+.selectedNav a {
+  color: var(--textWhiteMain) !important;
+}
+
+.selectedNav::before {
   font-size: 32px;
   content: ".";
   color: var(--primaryBg);
   position: absolute;
-  top: -32px;
+  top: -45px;
   transform: translateX(-50%);
   left: 50%;
 }
@@ -792,13 +796,12 @@ button.appStore:hover {
   color: var(--fontNormal);
 }
 
-.aboutCompany ul li a.footerSocialMedia  {
+.aboutCompany ul li a.footerSocialMedia {
   text-decoration: none;
   color: var(--fontNormal);
-
 }
 
-.aboutCompany ul li a:hover, 
+.aboutCompany ul li a:hover,
 .aboutCompany ul li a.footerSocialMedia:hover {
   color: var(--primaryBg);
 }
@@ -914,7 +917,6 @@ ul.socialLinks {
 .historyInMaking .paragraphNormal {
   font-size: 24px;
 }
-
 
 /* =========================================================== */
 /* ====================== HEADER IMAGES ====================== */
@@ -1465,6 +1467,25 @@ button.loginSubmitBtn:hover {
 
 /* ====================== SIGN IN UP FOOTER ====================== */
 
+.instructions {
+  font-size: 1rem;
+  border-radius: 0.25rem;
+  /* background: #000; */
+  color: red;
+  padding: 0.25rem;
+  position: relative;
+  bottom: -10px;
+}
+
+.instructions > svg {
+  margin-right: 0.25rem;
+}
+
+.offscreen {
+  position: absolute;
+  left: -9999px;
+}
+
 .signInUpFooterContainer {
   background-color: var(--secondaryBg);
   padding: 12px;
@@ -1646,59 +1667,11 @@ button.loginSubmitBtn:hover {
   cursor: pointer;
 }
 
-/* ====================== D-NAV ======================  */
-
-.dashboardNavContainer {
-  border-radius: 0 0 20px 20px;
-}
-
-.dNavList {
-  margin: 0;
-  padding: 0;
-  display: flex;
-}
-
-.dNavList li {
-  list-style-type: none;
-  color: var(--textWhiteMain);
-  margin-right: 48px;
-}
-
-.dNavLinks:hover {
-  color: var(--textWhiteMain);
-}
-
-.searchIconBox,
-.profileImg {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 36px !important;
-  height: 36px;
-  border-radius: 50%;
-  border: 1px solid white;
-  color: white;
-  cursor: pointer;
-  padding: 2px;
-}
-
-.profileImg {
-  background-color: white;
-}
-
-.profileImg img {
-  width: 32px !important;
-  height: 32px;
-  border-radius: 50%;
-}
-
 /* ====================== D-LIFESTONE ======================  */
-
 
 .dLsLinks:hover {
   color: var(--fontNormal);
 }
-
 
 .lifeStoneCardWrapper {
   width: 100%;
@@ -1733,10 +1706,9 @@ button.loginSubmitBtn:hover {
   border-radius: 8px;
 }
 
-.lifeStoneCardWrapper:hover .lsCardHeader  {
+.lifeStoneCardWrapper:hover .lsCardHeader {
   transform: scale(1.015);
 }
-
 
 .pImgBox {
   width: 78px;
@@ -1754,7 +1726,6 @@ button.loginSubmitBtn:hover {
   border-radius: 50%;
   object-fit: cover;
 }
-
 
 .lsCardBody {
   margin-top: 48px;
@@ -1796,9 +1767,7 @@ button.loginSubmitBtn:hover {
   background-color: var(--dashboardBg);
 }
 
-
 /* ====================== D-LIFESTONE ======================  */
-
 
 .respectTokenBox img {
   width: 100%;
@@ -1828,7 +1797,6 @@ button.loginSubmitBtn:hover {
   text-align: center;
 }
 
-
 .commentCardTitleBox h5 {
   margin-bottom: 0;
   font-weight: bold;
@@ -1852,7 +1820,6 @@ button.loginSubmitBtn:hover {
   height: 100%;
   object-fit: cover;
 }
-
 
 .commentCardWrapper {
   margin-top: 32px;
@@ -1880,7 +1847,6 @@ button.loginSubmitBtn:hover {
   grid-column: 2/13;
   grid-row: 2/3;
 }
-
 
 .lsModal {
   position: fixed;
@@ -1919,7 +1885,6 @@ button.loginSubmitBtn:hover {
   bottom: 4em;
 }
 
-
 .lsModalContent {
   height: 80vh;
 }
@@ -1928,11 +1893,11 @@ button.loginSubmitBtn:hover {
 .memoryCardModalContent {
   width: 45%;
   padding: 16px;
-  cursor:auto;
+  cursor: auto;
 }
 
 ::-webkit-scrollbar {
-  width:5px;
+  width: 5px;
 }
 
 ::-webkit-scrollbar-track {
@@ -1959,7 +1924,6 @@ button.loginSubmitBtn:hover {
 .lsModalContent {
   width: 500px;
 }
- 
 
 .showLsModal .cardDetailModalContent,
 .showLsModal .memoryCardModalContent,
@@ -1981,7 +1945,7 @@ button.loginSubmitBtn:hover {
 .lsModalBody input {
   padding: 12px 24px;
   border-radius: 12px;
-  border:none;
+  border: none;
   background-color: #fafafa;
   outline: none;
 }
@@ -1990,8 +1954,8 @@ button.loginSubmitBtn:hover {
   background-color: #f4f4f4;
 }
 
-
-.lsModalHeader, .lsModalFooter {
+.lsModalHeader,
+.lsModalFooter {
   padding: 32px 16px;
 }
 
@@ -2018,10 +1982,10 @@ button.loginSubmitBtn:hover {
 
 .lsModalHeaderSlide .lsModalHeaderSlideOverlay img {
   width: 24px;
-  height:fit-content;
+  height: fit-content;
 }
 
-.lsModalHeaderSlide  img {
+.lsModalHeaderSlide img {
   width: 100%;
   height: 100%;
   border-radius: 8px;
@@ -2069,7 +2033,7 @@ button.loginSubmitBtn:hover {
   margin-bottom: 24px;
 }
 
-.createLsWrapper  textarea.form-control,
+.createLsWrapper textarea.form-control,
 .createLsWrapper form .form-control {
   border: 1px solid #fafafa;
   transition: all ease-in 250ms;
@@ -2081,7 +2045,7 @@ button.loginSubmitBtn:hover {
 }
 
 .createLsWrapper form .form-control:focus,
-.createLsWrapper  textarea.form-control:focus {
+.createLsWrapper textarea.form-control:focus {
   box-shadow: none;
 }
 
@@ -2105,9 +2069,9 @@ button.loginSubmitBtn:hover {
 }
 
 .lsUploadedImg img {
-width: 100%;
-height: 100%;
-border-radius: 8px;
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
 }
 
 .uploadedLsPicture {
@@ -2115,11 +2079,12 @@ border-radius: 8px;
   font-size: 24px;
   color: var(--primaryBg);
   right: -10px;
-  top:-22px;
+  top: -22px;
   cursor: pointer;
 }
 
-.lsPrivacySettings h5, .lsPrivacySettings h6 {
+.lsPrivacySettings h5,
+.lsPrivacySettings h6 {
   font-weight: bold;
 }
 
@@ -2130,7 +2095,6 @@ border-radius: 8px;
 }
 
 /* ====================== PET LIFESTONE ====================== */
-
 
 .petLsImgPropsBox {
   left: 32px;
@@ -2185,13 +2149,12 @@ border-radius: 8px;
   right: 5px;
   bottom: 5px;
   position: absolute;
-
 }
 
 .petLsBannerSettings:hover,
 .petLsBannerImg:hover,
 .petLsImg:hover .petLsImgImg {
-  transform:scale(1.125);
+  transform: scale(1.125);
   box-shadow: var(--boxShadowHover);
 }
 
@@ -2247,7 +2210,6 @@ span.locationPin {
   height: auto;
   transition: all ease-in-out 250ms;
   display: block;
-
 }
 
 .lsCreateMemoryBtn {
@@ -2256,7 +2218,7 @@ span.locationPin {
   top: 0px;
 }
 
-.lsMemoriesPanel .MuiBox-root  {
+.lsMemoriesPanel .MuiBox-root {
   min-height: 500px;
   display: flex;
   /* background-color: var(--primaryBg); */
@@ -2315,7 +2277,12 @@ span.locationPin {
   width: 100%;
   height: 100%;
   border-radius: 6px;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.7) 5%, rgba(0, 0, 0, 0.4) 20%, rgba(0, 0, 0, 0.1) 35%);
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.7) 5%,
+    rgba(0, 0, 0, 0.4) 20%,
+    rgba(0, 0, 0, 0.1) 35%
+  );
   padding: 10px;
 }
 
@@ -2380,7 +2347,7 @@ span.locationPin {
 }
 
 .uderReviewBox {
-  height: 85vh
+  height: 85vh;
 }
 
 .underReviewWrapper {
@@ -2399,9 +2366,6 @@ span.locationPin {
   font-size: 22px;
   margin-top: 18px;
 }
-
-
-
 
 /* ====================== BLOGS AND STORIES ======================  */
 
@@ -2432,7 +2396,6 @@ span.locationPin {
   transform: scale(1.125);
 }
 
-
 .bseHeaderImg img {
   width: 100%;
   height: 100%;
@@ -2446,14 +2409,18 @@ span.locationPin {
   height: 230px;
 }
 
+.eventsBtns.eventBtnRow {
+  padding-inline: 0 !important;
+}
+
 .eventsBtns button {
   width: 150px;
   padding: 12px 36px;
 }
 
 .eventsBtns button.ignore,
-.eventsBtns button.connect  {
-border: 1px solid var(--primaryBg);
+.eventsBtns button.connect {
+  border: 1px solid var(--primaryBg);
   transition: all 250ms ease-in-out;
 }
 
@@ -2469,7 +2436,6 @@ border: 1px solid var(--primaryBg);
 }
 
 /* ====================== D-EXPLORING LIFESTONE ======================  */
-
 
 .xploreLsCardFooter .connect,
 .xploreLsCardFooter .ignore {
@@ -2490,7 +2456,7 @@ border: 1px solid var(--primaryBg);
 
 .xploreLsCardWrapper {
   background-color: var(--dashboardBg);
-  padding: 24px 18px ;
+  padding: 24px 18px;
   border-radius: 6px;
   cursor: pointer;
   transition: all 250ms ease-in-out;
@@ -2541,11 +2507,12 @@ border: 1px solid var(--primaryBg);
   transition: all 250ms ease-in-out;
 }
 
-
-
 /* ====================== MEDIA QUERIES ====================== */
 
 @media screen and (max-width: 1399px) {
+  .eventsBtns button {
+    width: 100%;
+  }
 
   .bseContentWrapper .tertiaryHeading {
     font-size: 32px;
@@ -2565,7 +2532,6 @@ border: 1px solid var(--primaryBg);
     font-size: 18px;
   }
 
-
   .csCardWrapper {
     height: 380px;
   }
@@ -2577,7 +2543,6 @@ border: 1px solid var(--primaryBg);
 }
 
 @media screen and (max-width: 1199px) {
-
   .bseContentWrapper,
   .bseHeaderImg {
     height: 290px;
@@ -2594,7 +2559,7 @@ border: 1px solid var(--primaryBg);
   .paragraphNormal {
     font-size: 21px;
   }
-  
+
   .cardDetailModalContent,
   .memoryCardModalContent {
     width: 70%;
@@ -2605,7 +2570,12 @@ border: 1px solid var(--primaryBg);
     padding: 0 16px;
   }
 
-  .selectedNavStyle::before {
+  .selectedNav {
+    padding: 8px 16px !important;
+    border-radius: 8px !important;
+  }
+
+  .selectedNav::before {
     content: none;
   }
 
@@ -2660,16 +2630,18 @@ border: 1px solid var(--primaryBg);
 }
 
 @media screen and (max-width: 991px) {
+  .eventsBtns button {
+    width: 150px;
+  }
 
   .bseContentWrapper,
   .bseHeaderImg {
     height: 170px;
   }
 
-  .bseHeaderImg{
+  .bseHeaderImg {
     width: 170px;
   }
-
 
   .xploreLsCardHeaderImg {
     width: 100px;
@@ -2776,7 +2748,6 @@ border: 1px solid var(--primaryBg);
 /* =================== 767 ==================== */
 
 @media screen and (max-width: 767px) {
-
   .bseContentWrapper .tertiaryHeading {
     font-size: 28px;
   }
@@ -2786,7 +2757,7 @@ border: 1px solid var(--primaryBg);
     height: 230px;
   }
 
-  .bseHeaderImg{
+  .bseHeaderImg {
     width: 230px;
   }
 
@@ -2829,7 +2800,9 @@ border: 1px solid var(--primaryBg);
     margin-top: 48px;
   }
 
-  .petLsBannerSettings, .petLsBannerImg, .petLsImgImg {
+  .petLsBannerSettings,
+  .petLsBannerImg,
+  .petLsImgImg {
     width: 33px;
     height: 33px;
     font-size: 17px;
@@ -2852,7 +2825,6 @@ border: 1px solid var(--primaryBg);
   .lsCardBody p {
     font-size: 16px;
   }
-  
 
   .dBannerText p {
     font-size: 14px;
@@ -3081,14 +3053,11 @@ border: 1px solid var(--primaryBg);
   .blogsSpecialMarginTop {
     padding-top: 470px !important;
   }
-
 }
-
 
 /* ========================== 575 ========================= */
 
 @media screen and (max-width: 575px) {
-
   .lsModalHeaderSlide .lsModalHeaderSlideOverlay img {
     width: 16px;
   }
@@ -3214,7 +3183,9 @@ border: 1px solid var(--primaryBg);
     bottom: -35%;
   }
 
-  .petLsBannerSettings, .petLsBannerImg, .petLsImgImg {
+  .petLsBannerSettings,
+  .petLsBannerImg,
+  .petLsImgImg {
     width: 30px;
     height: 30px;
     font-size: 16px;
@@ -3262,7 +3233,7 @@ border: 1px solid var(--primaryBg);
     height: 85px;
   }
 
-  .bseContentWrapper{
+  .bseContentWrapper {
     height: unset;
     min-height: 160px;
   }
@@ -3271,7 +3242,7 @@ border: 1px solid var(--primaryBg);
     width: 100%;
     height: auto;
   }
-  
+
   .bseHeaderImg img {
     width: 100%;
     aspect-ratio: 1/1;
@@ -3285,5 +3256,4 @@ border: 1px solid var(--primaryBg);
   .eventsBtns button {
     width: 100%;
   }
-
 }

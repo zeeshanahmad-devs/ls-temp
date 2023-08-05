@@ -2,6 +2,7 @@
 import React from "react";
 // REACT ROUTER
 import { Route, Routes } from "react-router-dom";
+import Cookies from "js-cookie";
 // COMPONENTS
 import HomeScreen from "./Pages/HomeScreen";
 import ContactUs from "./Pages/ContactUs";
@@ -13,7 +14,8 @@ import Register from "./Pages/Register";
 import PasswordRecovery from "./Pages/PasswordRecovery";
 import EnterCode from "./Pages/EnterCode";
 import NewPassword from "./Pages/NewPassword";
-// DASHBOARD
+import PrivateRoutes from "./Components/PrivateRoutes";
+// PRIVATE
 import GeneralProfile from "./Pages/Dashboard/Users/GeneralProfile";
 import LifeStones from "./Pages/Dashboard/Users/LifeStones";
 import PetLIfestone from "./Pages/Dashboard/Users/PetLIfestone";
@@ -25,30 +27,39 @@ import BlogsAndStories from "./Pages/Dashboard/Users/BlogsAndStories";
 import Events from "./Pages/Dashboard/Users/Events";
 
 
+// console.log("role is ", Cookies.get("role"))
+
 
 function App() {
+
+  let role = Cookies.get("Email");
+  // sessionStorage.getItem("Email")
+  console.log(role, " role variable")
+
   return (
     <Routes>
-      <Route path="/" element={<HomeScreen />} />
-      <Route path="/contact-us" exact element={<ContactUs />} />
-      <Route path="/about-us" exact element={<About />} />
-      <Route path="/comming-soon" exact element={<CommingSoon />} />
-      <Route path="/blogs" exact element={<Blogs />} />
-      <Route path="/login" exact element={<SignIn />} />
-      <Route path="/register" exact element={<Register />} />
-      <Route path="/recover-password" exact element={<PasswordRecovery />} />
-      <Route path="/enter-code" exact element={<EnterCode />} />
-      <Route path="/enter-password" exact element={<NewPassword />} />
-      {/* DASHBOARD */}
-      <Route path="/general-profile" exact element={<GeneralProfile />} />
-      <Route path="/lifestones" exact element={<LifeStones />} />
-      <Route path="/pet-lifestone" exact element={<PetLIfestone />} />
-      <Route path="/under-review" exact element={<UnderReviewScreen />} />
-      <Route path="/person-lifestone" exact element={<PersonLifestone />} />
-      <Route path="/explore-lifestones" exact element={<ExploreLifestones />} />
-      <Route path="/suggested-lifestones" exact element={<SuggestedLifestones />} />
-      <Route path="/blogs-and-stories" exact element={<BlogsAndStories />} />
-      <Route path="/events" exact element={<Events />} />
+      <Route path="/" exact element={<HomeScreen />} />
+      <Route path="/contact-us" element={<ContactUs />} />
+      <Route path="/about-us" element={<About />} />
+      <Route path="/comming-soon" element={<CommingSoon />} />
+      <Route path="/blogs" element={<Blogs />} />
+      <Route path="/login" element={<SignIn />} />
+      <Route path="/register" element={<Register />} />
+      <Route path="/recover-password" element={<PasswordRecovery />} />
+      <Route path="/enter-code" element={<EnterCode />} />
+      <Route path="/enter-password" ect element={<NewPassword />} />
+      {/* PROTECTED */}
+      <Route element={<PrivateRoutes role={role} />}>
+        <Route path="/general-profile" element={<GeneralProfile />} />
+        <Route path="/lifestones" element={<LifeStones />} />
+        <Route path="/pet-lifestone" element={<PetLIfestone />} />
+        <Route path="/under-review" element={<UnderReviewScreen />} />
+        <Route path="/person-lifestone" element={<PersonLifestone />} />
+        <Route path="/explore-lifestones" element={<ExploreLifestones />} />
+        <Route path="/suggested-lifestones" element={<SuggestedLifestones />} />
+        <Route path="/blogs-and-stories" element={<BlogsAndStories />} />
+        <Route path="/events" element={<Events />} />
+      </Route>
     </Routes>
   )
 }
