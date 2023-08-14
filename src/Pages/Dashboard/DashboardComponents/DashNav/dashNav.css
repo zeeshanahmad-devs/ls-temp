@@ -73,6 +73,10 @@
   border-radius: 50%;
 }
 
+.profileImg img {
+  object-fit: cover;
+}
+
 .messagesIcon img {
   border-radius: 0px !important;
 }
@@ -164,9 +168,15 @@ ul.profileNav li {
   transition: all 300ms ease-in;
 }
 
+ul.profileNav li a {
+  text-decoration: none;
+  color: #777;
+}
+
 .profileIntro ul li:hover,
 .pCardFooter h6:hover,
-ul.profileNav li:hover {
+ul.profileNav li:hover,
+ul.profileNav li a:hover {
   color: var(--primaryBg);
 }
 

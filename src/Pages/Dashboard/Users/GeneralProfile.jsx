@@ -1,11 +1,13 @@
 import React, { useState } from "react";
 // COMPONENTS
 import DashboardNav from "../DashboardComponents/DashNav/DashboardNav";
+import DashboardSimpleModal from "../DashboardComponents/DashboardSimpleModal";
 import ProfileBanner from "../DashboardComponents/ProfileBanner";
 // IMAGES
 import srcImg from "../../../Assets/img/family.jpg";
-import profileSrc from "../../../Assets/img/missLu.jpg";
+// import profileSrc from "../../../Assets/img/missLu.jpg";
 // ICONS
+import Cookies from "js-cookie";
 import { Eye, EyeSlash } from "react-bootstrap-icons";
 
 // COMPONENT FUNCTION
@@ -13,14 +15,17 @@ const GeneralProfile = () => {
   // States
   const [showPassword, setShowPassword] = useState(false);
   const [showRetypePassword, setShowRetypePassword] = useState(false);
+  const [showModal, setShowModal] = useState(false);
 
   // Handlers
+
   const handleChngBanner = () => {
     console.log("change banner handler");
   };
 
   const handleChngProfileImg = () => {
-    console.log("change profile img handler");
+    console.log("change profile img handler", showModal);
+    setShowModal(!showModal);
   };
 
   const handleShowPassword = () => {
@@ -30,6 +35,9 @@ const GeneralProfile = () => {
   const handleShowRetypePassword = () => {
     setShowRetypePassword(!showRetypePassword);
   };
+
+  const profileSrc = Cookies.get("profilePicture");
+  console.log("getting profile picture", profileSrc);
 
   // Jsx
   return (
@@ -180,6 +188,12 @@ const GeneralProfile = () => {
           </div>
         </div>
       </div>
+      <DashboardSimpleModal
+        show={showModal}
+        modalHandler={handleChngProfileImg}
+        title="Upload Picture"
+        modalFor="uploadPicture"
+      />
     </div>
   );
 };

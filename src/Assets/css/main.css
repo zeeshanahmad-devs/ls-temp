@@ -127,6 +127,12 @@ a {
   color: var(--fontBold);
 }
 
+.btnDisabled {
+  background-color: #aedcee !important;
+  cursor: default !important;
+  pointer-events: none !important;
+}
+
 .btnBase {
   border-radius: 12px;
   padding: 12px 24px;
@@ -1396,6 +1402,7 @@ img.featuredArticleCover {
 }
 
 button.loginSubmitBtn {
+  cursor: pointer;
   font-size: 16px;
   padding: 12px 0px;
 }
@@ -1467,6 +1474,27 @@ button.loginSubmitBtn:hover {
 
 /* ====================== SIGN IN UP FOOTER ====================== */
 
+.isValid {
+  color: limegreen;
+  margin-left: 0.25rem;
+  vertical-align: text-top;
+}
+
+.isNotValid {
+  color: red;
+  margin-left: 0.25rem;
+  vertical-align: text-top;
+}
+
+.isValid svg,
+.isNotValid svg {
+  vertical-align: unset;
+}
+
+.isHidden {
+  display: none;
+}
+
 .instructions {
   font-size: 1rem;
   border-radius: 0.25rem;
@@ -1475,6 +1503,7 @@ button.loginSubmitBtn:hover {
   padding: 0.25rem;
   position: relative;
   bottom: -10px;
+  transition: all 200ms ease-in;
 }
 
 .instructions > svg {
@@ -1484,6 +1513,25 @@ button.loginSubmitBtn:hover {
 .offscreen {
   position: absolute;
   left: -9999px;
+}
+
+.errmsg {
+  background-color: lightpink;
+  color: firebrick;
+}
+
+.okmsg {
+  background-color: rgb(182, 255, 239);
+  color: rgb(14, 116, 73);
+}
+
+.okmsg,
+.errmsg {
+  border-radius: 12px;
+  text-align: center;
+  font-weight: bold;
+  padding: 0.5rem;
+  margin-bottom: 0.5rem;
 }
 
 .signInUpFooterContainer {
@@ -1531,6 +1579,7 @@ button.loginSubmitBtn:hover {
 .dashboardBody {
   background-color: var(--dashboardBg);
   min-height: 100vh;
+  overflow: hidden;
 }
 
 .pBannerContainer {
@@ -1617,6 +1666,7 @@ button.loginSubmitBtn:hover {
   width: 100%;
   height: 100%;
   border-radius: 50%;
+  object-fit: cover;
 }
 
 .genProfileImg span {
@@ -1668,6 +1718,10 @@ button.loginSubmitBtn:hover {
 }
 
 /* ====================== D-LIFESTONE ======================  */
+
+.form-control.findLocatoin {
+  cursor: pointer;
+}
 
 .dLsLinks:hover {
   color: var(--fontNormal);
@@ -1768,6 +1822,20 @@ button.loginSubmitBtn:hover {
 }
 
 /* ====================== D-LIFESTONE ======================  */
+
+.updateProfilePicture {
+  border: 1px solid #fafafa;
+  transition: all ease-in 250ms;
+  background-color: #fafafa;
+  padding: 16px 20px;
+  border-radius: 8px;
+  color: var(--fontNormal);
+  font-family: "Glory", sans-serif;
+}
+
+.form-control.updateProfilePicture:focus {
+  box-shadow: none;
+}
 
 .respectTokenBox img {
   width: 100%;
@@ -1889,6 +1957,11 @@ button.loginSubmitBtn:hover {
   height: 80vh;
 }
 
+.lsModalContent.simpleModalHeight {
+  height: auto;
+  padding: 16px 0px 24px;
+}
+
 .cardDetailModalContent,
 .memoryCardModalContent {
   width: 45%;
@@ -1997,7 +2070,7 @@ button.loginSubmitBtn:hover {
 }
 
 .lsModalBody {
-  padding: 0 32px 16px;
+  padding: 0 16px 16px;
 }
 
 .profileUploadImg {

@@ -1,207 +1,207 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from "react";
 // IMAGES
+import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import logo from "../Assets/img/brand.svg";
-import { Link, useNavigate, useLocation } from 'react-router-dom';
-import google from "../Assets/img/google.svg";
 import facebook from "../Assets/img/facebook.svg";
+import google from "../Assets/img/google.svg";
 // COMPONENTS
-import NavBar from '../Layouts/Header/NavBar';
-import SignInUpFooter from '../Layouts/Footer/SignInUpFooter';
-import Cookies from 'js-cookie';
+import Cookies from "js-cookie";
+import axios from "../Assets/Utils/api";
+import useAuth from "../Hooks/useAuth";
+import SignInUpFooter from "../Layouts/Footer/SignInUpFooter";
+import NavBar from "../Layouts/Header/NavBar";
 // ICONS
+import { LiveHelp } from "@mui/icons-material";
 import { AiFillInfoCircle } from "react-icons/ai";
-import axios from 'axios';
 
+const END_POINT = "api/login";
+const EMAIL_REGEX =
+  /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*$/;
 
-const EMAIL_REGEX = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*$/;
-const PWD_REGEX = /^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#$%]).{8,24}$/;
-
-
-
+// COMPONENT FUNCTION
 const SignIn = () => {
-  // States
-  const [email, setEmail] = useState('');
-  const [validEmail, setValiedEmail] = useState(false);
-  const [emailFocus, setEmailFocus] = useState(false);
-  const [password, setPassword] = useState('');
-  const [validPwd, setValiedPwd] = useState(false);
-  const [pwdFocus, setPwdFocus] = useState(false);
+  // Refs
+  const emailRef = useRef();
+  const errRef = useRef();
 
-  const BASE_URL = "http://54.194.147.121:4040/api";
+  // States
+  let [email, setEmail] = useState("");
+  let [password, setPassword] = useState("");
+  let [errMsg, setErrMsg] = useState("");
+
+  let [validEmail, setValiedEmail] = useState(false);
+  let [emailFocus, setEmailFocus] = useState(false);
+  let [dataRes, setDataRes] = useState(null);
+  let [success, setSuccess] = useState(false);
+
+  // Auth
+  let { setAuth } = useAuth();
+
+  const BASE_URL = "http://54.194.147.121:4040/";
 
   const navigate = useNavigate();
   const location = useLocation();
+  // console.log(location, "The Location");
   const from = location.state?.from?.pathname || "/";
 
   // Handlers
   const handleSignInSubmit = async (e) => {
-
     e.preventDefault();
-    if (email && password) {
-
-      console.log(password.length)
-
-      const credentials =
-      {
-        email,
-        password
-      }
-
-
-      console.log(credentials)
-
-      axios
-        .post("http://54.194.147.121:4040/api/login", credentials)
-        .then(response => console.log(response))
-
-      // const signInOptions = {
-      //   method: 'POST',
-      //   headers: {
-      //     'Content-type': 'application/json'
-      //   },
-      //   body: JSON.stringify(credentials)
-      // }
-      // const signInData = await fetch(BASE_URL, signInOptions);
-      // console.log(signInData);
-      Cookies.set("Email", email, {});
-      // window.location.reload(false);
+    const credentials = {
+      email,
+      password,
+    };
+    console.log(JSON.stringify(credentials), "Checking credentials");
+    try {
+      const res = await axios.post(END_POINT, credentials, {
+        headers: {
+          "Content-Type": "application/json",
+        },
+        withCredentials: true,
+      });
+      console.log(res?.data.success, "checking");
+      setDataRes(res?.data.data);
+      const accessToken = res?.data?.data?.token;
+      const role = res?.data?.data?.role;
+      const profileThumb = res?.data?.data?.image?.original;
+      Cookies.set("Token", accessToken, {});
+      Cookies.set("profilePicture", profileThumb, {});
+      setAuth({ email, password, role, accessToken, profileThumb });
+      setEmail("");
+      setPassword("");
+      setSuccess(res?.data.success);
+      navigate("/lifestones");
+    } catch (err) {
+      console.log("ERROR", err.message);
+      if (!err.res) setErrMsg("No Server Response");
+      else if (err.res?.status === 400)
+        setErrMsg("Missing Username or Password");
+      else if (err.res?.status === 401) setErrMsg("Unauthorized");
+      else setErrMsg("Login Failed");
+      errRef.current.focus();
     }
-    navigate('/lifestones');
-
-
-
-    // const v1 = EMAIL_REGEX.test(email);
-
-    // if (v1 && email === "user@user.com") {
-    // Cookies.set("role", "user", {});
-    // window.location.reload();
-    //   navigate('/lifestones');
-    // } else Cookies.remove("role");
-
-
-
-
   };
-
 
   // useEffect
   useEffect(() => {
+    emailRef.current.focus();
+  }, [success]);
+
+  useEffect(() => {
+    setErrMsg("");
+  }, [email, password]);
+
+  useEffect(() => {
     const result = EMAIL_REGEX.test(email);
-    // console.log(email, " is email");
     setValiedEmail(result);
   }, [email]);
 
-  // useEffect(() => {
-  //   const result = PWD_REGEX.test(password);
-  //   console.log(password, " is valid");
-  //   setValiedPwd(result);
-  // }, [password]);
-
-
   // JSx
   return (
-    <div className='formsTopWrapper' style={{ height: "145vh" }}>
+    <div className="formsTopWrapper" style={{ height: "145vh" }}>
       {/* Navbar */}
       <div>
         <NavBar />
       </div>
       {/* Header */}
-      <div className='registerLoginWrapper'>
-        <div className='registerLoginOverlay'></div>
-        <div className='registerLoginBgImg'>
-        </div>
-        <div className='formWrapper'>
-          <div className='formContainer border'>
-            <div className=' row g-0 justify-content-center'>
-              <section className='formHeader col-12'>
-                <img src={logo} alt='brand logo' />
-                <h1 className='fromHeading'>Sign in to your dashboard</h1>
+      <div className="registerLoginWrapper">
+        <div className="registerLoginOverlay"></div>
+        <div className="registerLoginBgImg"></div>
+        <div className="formWrapper">
+          <div className="formContainer border">
+            <p
+              ref={errRef}
+              className={errMsg ? "errmsg" : "offscreen"}
+              aria-live="assertive"
+            >
+              {errMsg}
+            </p>
+            <div className=" row g-0 justify-content-center">
+              <section className="formHeader col-12">
+                <img src={logo} alt="brand logo" />
+                <h1 className="fromHeading">Sign in to your dashboard</h1>
                 <p>Enter your email address and password to continue</p>
               </section>
-              <form className='formFields col-12' onSubmit={handleSignInSubmit} >
-                <div className='row g-0 justify-content-center'>
-                  <div className='col-12 mb-3 mb-lg-4 position-relative'>
-                    <label
-                      htmlFor="loginEmail"
-                      className='form-label'
-                    >
+              <form className="formFields col-12" onSubmit={handleSignInSubmit}>
+                <div className="row g-0 justify-content-center">
+                  <div className="col-12 mb-3 mb-lg-4 position-relative">
+                    <label htmlFor="loginEmail" className="form-label">
                       Email
                     </label>
                     <input
-                      type='email'
-                      id='loginEmail'
-                      name='email'
-                      placeholder='Email'
-                      className='form-control'
-                      onChange={e => setEmail(e.target.value)}
+                      ref={emailRef}
+                      type="email"
+                      id="loginEmail"
+                      name="email"
+                      placeholder="Email"
+                      className="form-control"
+                      onChange={(e) => setEmail(e.target.value)}
                       onFocus={() => setEmailFocus(true)}
                       onBlur={() => setEmailFocus(false)}
                       value={email}
                       autoComplete="off"
                       required
                       aria-invalid={validEmail ? "false" : "true"}
-                      aria-describedby='uemail'
+                      aria-describedby="uemail"
                     />
 
-                    <p id="uidnote" className={emailFocus && email.length && !validEmail ? "instructions" : "offscreen"}>
+                    <p
+                      id="uidnote"
+                      className={
+                        emailFocus && email.length && !validEmail
+                          ? "instructions"
+                          : "offscreen"
+                      }
+                    >
                       <AiFillInfoCircle />
                       Enter a valid email address
                     </p>
-
                   </div>
-                  <div className='col-12 mb-3 mb-lg-4'>
-                    <label
-                      htmlFor="loginPassword"
-                      className='form-label'
-                    >
+                  <div className="col-12 mb-3 mb-lg-4">
+                    <label htmlFor="loginPassword" className="form-label">
                       Password
                     </label>
                     <input
-                      type='password'
-                      id='loginPassword'
+                      type="password"
+                      id="loginPassword"
                       name="password"
-                      placeholder='●●●●●●●●'
-                      className='form-control'
-                      onChange={e => setPassword(e.target.value)}
-                      onFocus={() => setPwdFocus(true)}
-                      onBlur={() => setPwdFocus(false)}
+                      placeholder="●●●●●●●●"
+                      className="form-control"
+                      onChange={(e) => setPassword(e.target.value)}
                       value={password}
                       required
-                      autoComplete="off"
-                      // aria-invalid={validPwd ? "false" : "true"}
-                      aria-describedby="pwdnote"
                     />
-                    {/* <p id="pwdnote" className={pwdFocus && password && !validPwd ? "instructions" : "offscreen"}>
-                      <AiFillInfoCircle />
-                      Wrong password. Try again or click Forgot password to reset it.
-                    </p> */}
                   </div>
-                  <div className='col-12 text-end mb-3'>
-                    <Link to='/recover-password' className='forgotPassword'>Forgot Password?</Link>
+                  <div className="col-12 text-end mb-3">
+                    <Link to="/recover-password" className="forgotPassword">
+                      Forgot Password?
+                    </Link>
                   </div>
-                </div>
-                {/* <div className='col-12'> */}
-                <button className='btnBase btnPrimary w-100 loginSubmitBtn mb-3 mb-lg-4'>
+                </div>{" "}
+                Enter a valid email address
+                {/* Sign in button */}
+                <button
+                  className={`${
+                    email && password ? "" : "btnDisabled"
+                  } btnBase btnPrimary w-100 loginSubmitBtn mb-3 mb-lg-4`}
+                >
                   Sign In
                 </button>
-                {/* </div> */}
               </form>
-              <div className='col-12 formOr'>
-                <p>
-                  or
-                </p>
+              <div className="col-12 formOr">
+                <p>or</p>
               </div>
-              <div className='ssoBtn col-12 overflow-hiddne'>
-                <div className='row g-3 justify-content-between align-items-center'>
-                  <div className='col-12 col-sm-6'>
-                    <button className='btnBase'>
-                      <img src={google} alt='google icon' />
+              <div className="ssoBtn col-12 overflow-hiddne">
+                <div className="row g-3 justify-content-between align-items-center">
+                  <div className="col-12 col-sm-6">
+                    <button className="btnBase">
+                      <img src={google} alt="google icon" />
                       Google
                     </button>
                   </div>
-                  <div className='col-12 col-sm-6'>
-                    <button className='btnBase'>
-                      <img src={facebook} alt='facebook icon' />
+                  <div className="col-12 col-sm-6">
+                    <button className="btnBase">
+                      <img src={facebook} alt="facebook icon" />
                       Facebook
                     </button>
                   </div>
@@ -212,11 +212,11 @@ const SignIn = () => {
         </div>
       </div>
       {/* Footer */}
-      <div className='signInUpFooterWrapper'>
+      <div className="signInUpFooterWrapper">
         <SignInUpFooter />
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default SignIn
+export default SignIn;

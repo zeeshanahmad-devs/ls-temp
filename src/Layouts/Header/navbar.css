@@ -77,7 +77,6 @@ li.menuItem {
 
 li.menuActionItem {
   margin-left: 18px;
-  padding: 8px 16px;
   border: 1px solid transparent;
   border-radius: 8px;
   cursor: pointer;
@@ -119,6 +118,7 @@ div.menuHelpBtn {
 }
 
 button.menuActionBtn {
+  padding: 8px 16px;
   border-radius: 8px;
 }
 

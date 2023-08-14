@@ -1,5 +1,6 @@
+import Cookies from "js-cookie";
 import React, { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 // STYLES
 import "./dashNav.css";
 // IMAGES
@@ -7,7 +8,7 @@ import brand from "../../../../Assets/img/brand-white.svg";
 import globe from "../../../../Assets/img/globe-svgrepo-com.svg";
 import hamBug from "../../../../Assets/img/hamburger-white-svgrepo-com.svg";
 import msgs from "../../../../Assets/img/message-right-svgrepo-com.svg";
-import profileImg from "../../../../Assets/img/missLu.jpg";
+// import profileImg from "../../../../Assets/img/missLu.jpg";
 import scan from "../../../../Assets/img/scan-o-svgrepo-com.svg";
 // ICONS
 import { Search } from "react-bootstrap-icons";
@@ -21,6 +22,11 @@ const DashboardNav = () => {
   const [openSearh, setOpenSearch] = useState(false);
   const hamRef = useRef();
   const pMenuRef = useRef();
+
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  const profileImg = Cookies.get("profilePicture");
 
   // Handlers
 
@@ -55,7 +61,19 @@ const DashboardNav = () => {
     }
   };
 
+  const handleClickDp = () =>
+    navigate("/general-profile", {
+      state: { from: location },
+      replace: true,
+    });
+
   const handleClickSearch = () => setOpenSearch(!openSearh);
+
+  const handleClickLogout = () => {
+    Cookies.remove("Token");
+    Cookies.remove("profilePicture");
+    window.location.reload(false);
+  };
 
   // Lifecycles
 
@@ -152,12 +170,12 @@ const DashboardNav = () => {
             showProfileMenu && "showCollapsedProfileMenu"
           }`}
         >
-          <section className="pCardHeader">
+          <section className="pCardHeader" onClick={handleClickDp}>
             <div className="profileThumbnail">
               <img src={profileImg} alt="menu profile" />
             </div>
             <div className="profileIntro">
-              <ul>
+              <ul onClick={handleClickDp}>
                 <li className="profileTitle">Shan Rashid</li>
                 <li className="profileEmail">someone@email.com</li>
               </ul>
@@ -165,7 +183,9 @@ const DashboardNav = () => {
           </section>
           <section className="pCardBody">
             <ul className="profileNav">
-              <li>Your Lifestones</li>
+              <li>
+                <Link to="/lifestones">Your Lifestones</Link>
+              </li>
               <li>Following</li>
               <li>Invite</li>
               <li>Settings</li>
@@ -173,7 +193,7 @@ const DashboardNav = () => {
           </section>
           <hr />
           <section className="pCardFooter">
-            <h6>Logout</h6>
+            <h6 onClick={handleClickLogout}>Logout</h6>
           </section>
         </div>
       </div>
