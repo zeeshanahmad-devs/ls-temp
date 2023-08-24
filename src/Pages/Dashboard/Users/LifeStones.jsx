@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState,useEffect } from "react";
 // COMPONENTS
 import CreateLifestoneModal from "../DashboardComponents/CreateLifestoneModal";
 import DashboardNav from "../DashboardComponents/DashNav/DashboardNav";
@@ -18,17 +18,24 @@ import headerBg from "../../../Assets/img/sunsetAndTree.jpg";
 import tanDog from "../../../Assets/img/tanDog.jpg";
 // ICONS
 import { PlusCircleFill } from "react-bootstrap-icons";
+import Cookies from "js-cookie";
+import { fetchHumans } from "../../../api";
+import { CircularProgress } from "@mui/material";
 
-// COMPONENT FUNCTION
+
 const LifeStones = () => {
-  // States
   const [showModal, setShowModal] = useState(false);
-
-  // Handlers
+  const [humanData, setHumanData] = useState(null);
+  const [isLoading, setIsloading] = useState(false);
+  const token = Cookies.get("Token");
   const handleCreateLifestone = () => {
     setShowModal(!showModal);
   };
 
+  useEffect(() => {
+    fetchHumans(setHumanData,setIsloading,token);
+  }, [])
+  
   // Jsx
   return (
     <div className="dashboardBody pb-md-5 pb-4">
@@ -53,14 +60,33 @@ const LifeStones = () => {
               </h2>
             </div>
             <div className="col-12 col-md-6 col-lg-4 col-xl-3">
-              <LifeStonesCard
+              {
+                humanData && humanData !=null && humanData.length > 0 ?
+                isLoading ? <CircularProgress/> : humanData.map((human,index)=>{
+                    return (
+                      <LifeStonesCard
+                        key={index}
+                        headerBg={headerBg}
+                        lifestoneImg={null}
+                        title={human?.name}
+                        description={human?.bio}
+                        access="Public"
+                        lsLink="/pet-lifestone"
+                      />
+                    )
+                  }) : 
+                  <h2 className="secondaryHeading fw-bold">
+                    <span className="primaryText">No Data Found</span>
+                  </h2>
+              }
+              {/* <LifeStonesCard
                 headerBg={headerBg}
                 lifestoneImg={tanDog}
                 title="Hazel Rashid"
                 description="Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's "
                 access="Public"
                 lsLink="/pet-lifestone"
-              />
+              /> */}
             </div>
             <div className="col-12 col-md-6 col-lg-4 col-xl-3">
               <div className="lifeStoneCardWrapper">

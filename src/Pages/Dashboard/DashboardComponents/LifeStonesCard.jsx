@@ -7,8 +7,11 @@ const LifeStonesCard = ({ headerBg, lifestoneImg, title, description, access, ls
       <div className='lifeStoneCardWrapper'>
         <div className='lsCardHeader' style={{ backgroundImage: `url(${headerBg})` }}>
           <p>&#x2022; {access}</p>
-          <div className='pImgBox'>
+          <div className='pImgBox'>{
+            lifestoneImg ? 
             <img src={lifestoneImg} alt='profile' />
+            : <h3 className='noImage'>{title.charAt(0).toUpperCase()}</h3>
+          }
           </div>
         </div>
         <div className="lsCardBody">

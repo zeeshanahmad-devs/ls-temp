@@ -31,7 +31,7 @@ const CreateLifestoneModal = props => {
         <div className='lsModalBody'>
           {
             props.modalFor === "createLifestone" ?
-              <CreateLifestoneForm /> : <CreateMemoryForm />
+              <CreateLifestoneForm onClose={props.modalHandler}/> : <CreateMemoryForm />
           }
         </div>
         {/* <div className='lsModalFooter'>

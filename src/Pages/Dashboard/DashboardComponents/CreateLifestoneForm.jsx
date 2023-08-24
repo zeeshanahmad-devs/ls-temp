@@ -6,20 +6,21 @@ import lifestoneImg from "../../../Assets/img/tanDog.jpg";
 // ICONS
 import Cookies from "js-cookie";
 import { PlusCircleFill, XCircleFill } from "react-bootstrap-icons";
+import { CircularProgress } from "@mui/material";
+import { populateLocations, submitLifeStone } from "../../../api";
 
 const GET_COUNTRIES = "api/location/countries/";
-const GET_LOCATION = "api/location/sub-locations/";
 const HUMAN = "api/human/";
 const PET = "api/pet/";
 
 // COMPONENT FUNCTION
-const CreateLifestoneForm = () => {
+const CreateLifestoneForm = ({onClose}) => {
   // States
   const [lsFor, setLsFor] = useState("pet");
   const [lsVeteran, setLsVeteran] = useState(false);
   const [countries, setCountries] = useState(null);
   const [myCountry, setMyCountry] = useState(null);
-  const [country_loc_id, setCountry_loc_id] = useState(null);
+  const [country_loc_id, setCountry_loc_id] = useState('1521');
   const [getCountryErr, setGetCountryErr] = useState(null);
   const [locations, setLocations] = useState(null);
   const [subLocation, setSubLocation] = useState(null);
@@ -33,18 +34,13 @@ const CreateLifestoneForm = () => {
   const [obituary_cause, setObituary_cause] = useState("");
   const [prefered_charities, setPrefered_charities] = useState("");
   const [name_of_cemetery, setName_of_cemetery] = useState("");
-  const [us_veteran, setUs_veteran] = useState("");
+  const [us_veteran, setUs_veteran] = useState("No");
   const [human_rank, setHuman_rank] = useState("");
-
-  // Refs
-  resting_place_loc_id && console.log("id", resting_place_loc_id);
-
+  const [isLocationLoading, setIsLocationLoading ] = useState(false);
   // Cookies
   const token = Cookies.get("Token");
-
   // Handlers
   const handleLsFor = (e) => {
-    console.log("lifestone for value: ", e.target.value);
     setLsFor(e.target.value);
   };
 
@@ -55,16 +51,15 @@ const CreateLifestoneForm = () => {
   };
 
   const populateOptions = async () => {
+    setIsLocationLoading(true);
     try {
       const response = await axios.get(GET_COUNTRIES, {
         headers: {
           Authorization: `Bearer ${token}`,
         },
       });
-      // console.log("Countires", response.data);
       setCountries(response.data.data);
     } catch (err) {
-      console.log("ERROR", err.message);
       if (!err.res) setGetCountryErr("Could not get countries list");
       else if (err.res?.status === 400)
         setGetCountryErr("Could not get countries list");
@@ -75,27 +70,9 @@ const CreateLifestoneForm = () => {
     }
   };
 
-  const populateLocations = async () => {
-    const countryID = 1521;
-    console.log(`${GET_LOCATION}:${countryID}`);
-    try {
-      const response = await axios.get(`${GET_LOCATION}:${countryID}`, {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      });
-      console.log("locations", response);
-      setLocations(response.data.data);
-    } catch (err) {
-      console.log("error in location", err.response.status);
-    }
-  };
 
-  // if (countries) console.log("countries data", countries[0]);
-
-  const handleSubmitLifestoneForm = async (e) => {
+  const handleSubmitLifestoneForm = (e) => {
     e.preventDefault();
-
     const bodyHuman = {
       name,
       country_loc_id,
@@ -122,58 +99,26 @@ const CreateLifestoneForm = () => {
       resting_place_loc_id,
     };
     let End_Point;
-    let body;
+    let payload;
     if (lsFor == "pet") {
       End_Point = PET;
-      body = bodyPet;
+      payload = bodyPet;
     } else {
       End_Point = HUMAN;
-      body = bodyHuman;
+      payload = bodyHuman;
     }
-
-    try {
-      let response = await axios.post(End_Point, body, {
-        headers: {
-          Authorization: `Bearer ${token}`,
-          "Content-Type": "application/json",
-        },
-      });
-      console.log("LIFESTONE CREATED: ", response);
-      setLsFor("pet");
-      setLsVeteran(null);
-      setCountries(null);
-      setMyCountry(null);
-      setCountry_loc_id(null);
-      setGetCountryErr(null);
-      setLocations(null);
-      setSubLocation(null);
-      setResting_place_loc_id(null);
-      setName("");
-      setBreed("");
-      setDob("");
-      setDod("");
-      setGender("");
-      setBio("");
-      setObituary_cause("");
-      setPrefered_charities("");
-      setName_of_cemetery("");
-      setUs_veteran("");
-      setHuman_rank("");
-    } catch (err) {
-      console.log(err);
-    }
+    submitLifeStone(End_Point,payload,setLsFor,setLsVeteran,setCountries,setMyCountry,setCountry_loc_id,setGetCountryErr,setLocations,setSubLocation,setResting_place_loc_id,setName,setBreed,setDob,setDod,setGender,setBio,setObituary_cause,setPrefered_charities,setName_of_cemetery,setUs_veteran,setHuman_rank,onClose)
   };
 
   // Life Cycles
 
   useEffect(() => {
-    populateLocations();
+    populateLocations(country_loc_id,setIsLocationLoading,setLocations,token);
   }, []);
 
   useEffect(() => {
-    // populateOptions();
+    populateOptions();
   }, []);
-
   // Jsx
   return (
     <div className="createLsWrapper">
@@ -404,7 +349,7 @@ const CreateLifestoneForm = () => {
                     defaultChecked
                     className="me-2"
                     name="us_veteran"
-                    value="no"
+                    value="No"
                     onChange={(e) => setUs_veteran(e.target.value)}
                     style={{ cursor: "pointer" }}
                   />
@@ -414,7 +359,7 @@ const CreateLifestoneForm = () => {
                     type="radio"
                     className="ms-3 me-2"
                     name="us_veteran"
-                    value="yes"
+                    value="Yes"
                     onChange={(e) => setUs_veteran(e.target.value)}
                     style={{ cursor: "pointer" }}
                   />
@@ -458,13 +403,12 @@ const CreateLifestoneForm = () => {
               id="restplaceCountry"
               className="form-control findLocatoin"
               onChange={(e) => {
-                console.log(typeof e.target.options[e.target.selectedIndex].id);
                 setCountry_loc_id(e.target.options[e.target.selectedIndex].id);
                 setMyCountry(e.target.value);
               }}
             >
               {countries != null ? (
-                countries.map((i, country) => (
+                countries.map((country, i) => (
                   <option
                     key={i}
                     id={country.location_id}
@@ -475,12 +419,12 @@ const CreateLifestoneForm = () => {
                 ))
               ) : (
                 <>
-                  <option id="1521" value="pakistan">
-                    Pakistan
+                  <option id="" value="">
+                    No Data Found
                   </option>
-                  <option id="1522" value="usa">
+                  {/* <option id="1522" value="usa">
                     USA
-                  </option>
+                  </option> */}
                 </>
               )}
             </select>
@@ -494,19 +438,22 @@ const CreateLifestoneForm = () => {
             >
               Location of Restplace:
             </label>
-            <select
+            {isLocationLoading ? <div style={{textAlign:'center'}}><CircularProgress size={20}/></div> : <select
               name="location"
               id="restplaceLocation"
               className="form-control findLocatoin"
               onChange={(e) => {
+                const selectedOption = e.target.options[e.target.selectedIndex];
+                const id = selectedOption.id;
+                populateLocations(id,setIsLocationLoading,setLocations,token)
                 setResting_place_loc_id(
                   e.target.options[e.target.selectedIndex].id
                 );
                 setSubLocation(e.target.value);
               }}
             >
-              {locations !== null ? (
-                locations.map((i, location) => (
+              {locations !== null && locations.length > 0 ? (
+                locations.map((location, i) => (
                   <option
                     key={i}
                     id={location.location_id}
@@ -518,17 +465,11 @@ const CreateLifestoneForm = () => {
               ) : (
                 <>
                   <option id="4" value="Garden Town">
-                    Garden Town
-                  </option>
-                  <option id="7" value="Gulberg">
-                    Gulberg
-                  </option>
-                  <option id="8" value="Model Town">
-                    Model Town
+                    No Data Found
                   </option>
                 </>
               )}
-            </select>
+            </select>}
           </div>
           {/* upload image */}
           <div className="col-12 mb-3 mb-md-4">

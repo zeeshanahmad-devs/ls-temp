@@ -1,0 +1,1 @@
+export const GET_LOCATION = "api/location/sub-locations/";
