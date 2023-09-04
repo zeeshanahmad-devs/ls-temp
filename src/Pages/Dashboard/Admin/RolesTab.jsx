@@ -5,7 +5,7 @@ import { Button, CircularProgress } from '@mui/material';
 import UsersTable from './UsersTable';
 import CreateUsersModal from './CreateUsersModal';
 
-function UsersTab() {
+function RolesTab() {
     const [showModal, setShowModal] = useState(false);
     const [users, setUsers] = useState(null);
     const [isLoading, setIsloading] = useState(false);
@@ -25,7 +25,7 @@ function UsersTab() {
           <div className="row g-3 px-5 justify-content-start align-items-center">
           <div className='py-2 user-list-header' style={{display:'flex',alignItems:'center'}}>
               <h4>
-                Users List
+                Roles List
               </h4>
               <div>
                 <Button variant="contained" onClick={handleCreateLifestone} style={{background:'#5bb4d6'}}>Add User</Button>
@@ -53,4 +53,4 @@ function UsersTab() {
   )
 }
 
-export default UsersTab
+export default RolesTab

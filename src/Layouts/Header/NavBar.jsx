@@ -19,7 +19,8 @@ const NavBar = ({ selectedNav }) => {
   const hamRef = useRef();
   const [showProfileMenu, setShowProfileMenu] = useState(false);
   const pMenuRef = useRef();
-  
+  const name = Cookies.get("name");
+  const email = Cookies.get("email");
   const token = Cookies.get("Token");
 
   const profileImg = Cookies.get("profilePicture");
@@ -160,8 +161,8 @@ const NavBar = ({ selectedNav }) => {
             </div>
             <div className="profileIntro">
               <ul onClick={handleClickDp}>
-                <li className="profileTitle">Shan Rashid</li>
-                <li className="profileEmail">someone@email.com</li>
+                <li className="profileTitle">{name}</li>
+                <li className="profileEmail">{email}</li>
               </ul>
             </div>
           </section>

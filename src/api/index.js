@@ -122,10 +122,44 @@ export const fetchHumans = async (setHumanData,setLoading,token) => {
     } catch (err) {
     }
   };
+  export const deletePetsapi = async (id,token) => {
+    // setLoading(true);
+    try {
+      const response = await axios.delete(`api/pets/${id}`, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+      if(response){
+        // setLoading(false);
+        // setHumanData(response.data.data);
+
+        window.location.reload();
+      }
+    } catch (err) {
+    }
+  };
   export const updateHumansapi = async (data,token) => {
     // setLoading(true);
     try {
       const response = await axios.put(`api/human/`, data, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+      if(response){
+        // setLoading(false);
+        // setHumanData(response.data.data);
+
+        window.location.reload();
+      }
+    } catch (err) {
+    }
+  };
+  export const updatePetsapi = async (data,token) => {
+    // setLoading(true);
+    try {
+      const response = await axios.put(`api/pet/`, data, {
         headers: {
           Authorization: `Bearer ${token}`,
         },

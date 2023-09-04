@@ -63,9 +63,13 @@ const SignIn = () => {
       setDataRes(res?.data.data);
       const accessToken = res?.data?.data?.token;
       const role = res?.data?.data?.role;
+      const name = res?.data?.data?.name;
+      const email = res?.data?.data?.email;
       const profileThumb = res?.data?.data?.image?.original;
       Cookies.set("Token", accessToken, {});
       Cookies.set("role", role, {});
+      Cookies.set("name", name, {});
+      Cookies.set("email", email, {});
       Cookies.set("profilePicture", profileThumb, {});
       setAuth({ email, password, role, accessToken, profileThumb });
       setEmail("");

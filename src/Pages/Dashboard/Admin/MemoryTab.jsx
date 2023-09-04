@@ -3,7 +3,7 @@ import { PlusCircleFill } from 'react-bootstrap-icons'
 import CreateLifestoneModal from '../DashboardComponents/CreateLifestoneModal';
 import UpdateLifestoneModal from '../DashboardComponents/UpdateLifeStonesModal';
 import Cookies from 'js-cookie';
-import { deleteHumansapi, fetchHumans, fetchPets, updateHumansapi } from '../../../api';
+import { deleteHumansapi, deletePetsapi, fetchHumans, fetchPets, updateHumansapi } from '../../../api';
 import { CircularProgress } from '@mui/material';
 import { styled } from '@mui/material/styles';
 import Table from '@mui/material/Table';
@@ -17,6 +17,7 @@ import { Button } from '@mui/material';
 import EditIcon from '@mui/icons-material/Edit';
 import DeleteIcon from '@mui/icons-material/Delete';
 import CreateMemoryModal from './CreateMemoryModal';
+import UpdatePetsStoneModal from '../DashboardComponents/UpdatePetsStone';
 
 const StyledTableCell = styled(TableCell)(({ theme }) => ({
     [`&.${tableCellClasses.head}`]: {
@@ -41,6 +42,7 @@ function MemoryTab({ memoryTitle }) {
     const token = Cookies.get("Token");
     const [showModal, setShowModal] = useState(false);
     const [showEditModal, setShowEditModal] = useState(false);
+    const [showEditPetModal, setShowPetEditModal] = useState(false);
     const [humanData, setHumanData] = useState(null);
     const [petsData, setPetsData] = useState(null);
     const [isLoading, setIsloading] = useState(false);
@@ -59,6 +61,10 @@ function MemoryTab({ memoryTitle }) {
     };
     const handleUpdateLifestone = (data) => {
         setShowEditModal(!showEditModal);
+        setSelectedData(data);
+    };
+    const handleUpdatePetsLifestone = (data) => {
+        setShowPetEditModal(!showEditPetModal);
         setSelectedData(data);
     };
 
@@ -130,7 +136,7 @@ function MemoryTab({ memoryTitle }) {
                                     <span className="primaryText">No Data Found</span>
                                 </h2>)
                             :
-                            (isLoading ? <div style={{ textAlign: 'center' }}> <CircularProgress /></div> : petsData && petsData != null && humanData?.length > 0 ?
+                            (isLoading ? <div style={{ textAlign: 'center' }}> <CircularProgress /></div> : petsData && petsData != null && petsData?.length > 0 ?
                                 <TableContainer component={Paper} style={{ marginBottom: '20px' }}>
                                     <Table aria-label="customized table">
                                         <TableHead>
@@ -140,30 +146,24 @@ function MemoryTab({ memoryTitle }) {
                                                 <StyledTableCell align="left">DOB</StyledTableCell>
                                                 <StyledTableCell align="left">DOD</StyledTableCell>
                                                 <StyledTableCell align="left">Gender</StyledTableCell>
-                                                <StyledTableCell align="left">Cemetery</StyledTableCell>
-                                                <StyledTableCell align="left">Obituary cause</StyledTableCell>
-                                                <StyledTableCell align="left">Prefered charities</StyledTableCell>
-                                                <StyledTableCell align="left">US veteran</StyledTableCell>
+                                                <StyledTableCell align="left">Breed</StyledTableCell>
                                                 <StyledTableCell align="right">Actions</StyledTableCell>
                                             </TableRow>
                                         </TableHead>
                                         <TableBody>
                                             {petsData && petsData?.length > 0 ? petsData.map((row) => (
-                                                <StyledTableRow key={row?.human_id}>
+                                                <StyledTableRow key={row?.pet_id}>
                                                     <StyledTableCell align="left">{row?.name}</StyledTableCell>
                                                     <StyledTableCell align="left" >{row?.bio}</StyledTableCell>
                                                     <StyledTableCell align="left">{row?.dob}</StyledTableCell>
                                                     <StyledTableCell align="left">{row?.dod}</StyledTableCell>
                                                     <StyledTableCell align="left">{row?.gender}</StyledTableCell>
-                                                    <StyledTableCell align="left">{row?.name_of_cemetery}</StyledTableCell>
-                                                    <StyledTableCell align="left">{row?.obituary_cause}</StyledTableCell>
-                                                    <StyledTableCell align="left">{row?.prefered_charities}</StyledTableCell>
-                                                    <StyledTableCell align="left">{row?.us_veteran}</StyledTableCell>
+                                                    <StyledTableCell align="left">{row?.breed}</StyledTableCell>
                                                     <StyledTableCell align="left">
                                                         <div className='actionsButton'>
-                                                            <EditIcon style={{ cursor: 'pointer', color: '#5bb4d6' }} onClick={() => handleUpdateLifestone(row)} />
+                                                            <EditIcon style={{ cursor: 'pointer', color: '#5bb4d6' }} onClick={() => handleUpdatePetsLifestone(row)} />
                                                             <div style={{ width: '1px', background: 'black' }}></div>
-                                                            <DeleteIcon style={{ cursor: 'pointer', color: '#5bb4d6' }} onClick={() => deleteHumansapi(row?.human_id, token)} />
+                                                            <DeleteIcon style={{ cursor: 'pointer', color: '#5bb4d6' }} onClick={() => deletePetsapi(row?.pet_id, token)} />
                                                         </div>
                                                     </StyledTableCell>
                                                 </StyledTableRow>
@@ -189,6 +189,16 @@ function MemoryTab({ memoryTitle }) {
                 selectedData !== null && <UpdateLifestoneModal
                     show={showEditModal}
                     modalHandler={handleUpdateLifestone}
+                    data={selectedData}
+                    setData={setSelectedData}
+                    title="Edit a Lifestone"
+                    modalFor="editLifestone"
+                />
+            }
+            {
+                selectedData !== null && <UpdatePetsStoneModal
+                    show={showEditPetModal}
+                    modalHandler={handleUpdatePetsLifestone}
                     data={selectedData}
                     setData={setSelectedData}
                     title="Edit a Lifestone"

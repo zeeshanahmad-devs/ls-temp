@@ -1,8 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { XCircleFill } from 'react-bootstrap-icons';
 import { FaCheck, FaInfoCircle, FaTimes } from 'react-icons/fa';
-import facebook from "../../../Assets/img/facebook.svg";
-import google from "../../../Assets/img/google.svg";
 import axios from "../../../Assets/Utils/api";
 
 const EMAIL_REGEX =
@@ -27,6 +25,7 @@ const CreateUsersModal = props => {
     const [password, setPassword] = useState("");
     const [passwordValid, setPasswordValid] = useState(false);
     const [passwordFocus, setPasswordFocus] = useState(false);
+    const [role, setRole] = useState("");
   
     const [retypePassword, setRetypePassword] = useState("");
     const [confirmPasswordValid, setConfirmPasswordValid] = useState(false);
@@ -38,11 +37,6 @@ const CreateUsersModal = props => {
   
     // Handlers
     const handleChangeField = (setState) => (e) => setState(e.target.value);
-  
-    if (firstName) console.log("Name: ", firstName, lastName);
-    if (email) console.log("Email: ", email);
-    if (password) console.log("Password: ", password);
-    if (retypePassword) console.log("Confirm Password: ", retypePassword);
   
     const handleSubmit = async (e) => {
       e.preventDefault();
@@ -177,6 +171,22 @@ const CreateUsersModal = props => {
                     >
                       Email is not valid
                     </p>
+                  </div>
+                  <div className="col-12 mb-3 mb-lg-4">
+                  <label htmlFor="roles" className="mb-1 paragraphStandard">
+                      Role
+                    </label>
+                    <select
+                      className="lsFormGender"
+                      name="role"
+                      value={role}
+                      onChange={(e) => setRole(e.target.value)}
+                    >
+                      <option>Roles</option>
+                      <option value={'super_admin'}>Super Admin</option>
+                      <option value={'admin'}>Admin</option>
+                      <option value={'user'}>User</option>
+                    </select>
                   </div>
                   <div className="col-12 mb-3 mb-lg-4">
                     <label labelfor="loginPassword" className="form-label">

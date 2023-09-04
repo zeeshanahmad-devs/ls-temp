@@ -27,6 +27,8 @@ const AdminHeader = () => {
   const location = useLocation();
 
   const profileImg = Cookies.get("profilePicture");
+  const name = Cookies.get("name");
+  const email = Cookies.get("email");
 
   // Handlers
 
@@ -150,8 +152,8 @@ const AdminHeader = () => {
             </div>
             <div className="profileIntro">
               <ul onClick={handleClickDp}>
-                <li className="profileTitle">Shan Rashid</li>
-                <li className="profileEmail">someone@email.com</li>
+                <li className="profileTitle">{name}</li>
+                <li className="profileEmail">{email}</li>
               </ul>
             </div>
           </section>
