@@ -65,15 +65,16 @@ const SignIn = () => {
       const role = res?.data?.data?.role;
       const profileThumb = res?.data?.data?.image?.original;
       Cookies.set("Token", accessToken, {});
+      Cookies.set("role", role, {});
       Cookies.set("profilePicture", profileThumb, {});
       setAuth({ email, password, role, accessToken, profileThumb });
       setEmail("");
       setPassword("");
       setSuccess(res?.data.success);
-      navigate("/lifestones");
+      navigate("/dashboard");
     } catch (err) {
       console.log("ERROR", err.message);
-      if (!err.res) setErrMsg("No Server Response");
+      if (!err.res) setErrMsg(err.response?.data?.errors);
       else if (err.res?.status === 400)
         setErrMsg("Missing Username or Password");
       else if (err.res?.status === 401) setErrMsg("Unauthorized");

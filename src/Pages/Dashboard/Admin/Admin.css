@@ -1,0 +1,24 @@
+.actionsButton {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+}
+.user-list-header {
+    display: flex;
+    justify-content: space-between;
+}
+/* .pending{
+    background-color: #5bb4d6;
+}
+.approved{
+    color: #5cb491;
+    background-color: white;
+} */
+.cancelbutton{
+    background-color: aliceblue;
+    color: #5cb491;
+}
+.actionButton {
+    background-color: #5bb4d6;
+}
+  

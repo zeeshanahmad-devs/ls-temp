@@ -7,6 +7,7 @@ import facebook from "../Assets/img/facebook.svg";
 import google from "../Assets/img/google.svg";
 import SignInUpFooter from "../Layouts/Footer/SignInUpFooter";
 import NavBar from "../Layouts/Header/NavBar";
+import { useNavigate } from "react-router-dom";
 
 const EMAIL_REGEX =
   /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*$/;
@@ -41,13 +42,9 @@ const Register = () => {
   const [success, setSuccess] = useState(false);
   const [successMsg, setSuccessMsg] = useState("Success");
 
+  const navigate = useNavigate();
   // Handlers
   const handleChangeField = (setState) => (e) => setState(e.target.value);
-
-  if (firstName) console.log("Name: ", firstName, lastName);
-  if (email) console.log("Email: ", email);
-  if (password) console.log("Password: ", password);
-  if (retypePassword) console.log("Confirm Password: ", retypePassword);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -72,7 +69,8 @@ const Register = () => {
           "Content-Type": "application/json",
         },
       });
-      console.log(response);
+      sessionStorage.setItem('email',email)
+      navigate('/enter-code');
     } catch (err) {
       console.log("Error", err);
     }

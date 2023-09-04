@@ -28,6 +28,7 @@ import PersonLifestone from "./Pages/Dashboard/Users/PersonLifestone";
 import PetLIfestone from "./Pages/Dashboard/Users/PetLIfestone";
 import SuggestedLifestones from "./Pages/Dashboard/Users/SuggestedLifestones";
 import Missing from "./Pages/Missing";
+import Admin from "./Pages/Dashboard/Admin";
 
 function App() {
   const token = Cookies.get("Token");
@@ -55,6 +56,7 @@ function App() {
         <Route element={<PrivateRoutes token={token} />}>
           <Route path="/general-profile" element={<GeneralProfile />} />
           <Route path="/lifestones" element={<LifeStones />} />
+          <Route path="/dashboard" element={<Admin />} />
           <Route path="/pet-lifestone" element={<PetLIfestone />} />
           <Route path="/under-review" element={<UnderReviewScreen />} />
           <Route path="/person-lifestone" element={<PersonLifestone />} />

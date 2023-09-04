@@ -1,0 +1,128 @@
+import React, { useState } from 'react';
+import { XCircleFill } from 'react-bootstrap-icons';
+import ImageUpload from '../../../Components/UI/ImageUpload';
+
+const CreateMemoryModal = props => {
+
+  const [title, setTitle] = useState(null);
+  const [description, setDescription] = useState(null);
+  const [image, setImage] = useState(null);
+
+  const handleChangeField = (setState) => (e) => setState(e.target.value);
+
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    const body = {
+      title,
+      description,
+      image,
+    };
+    console.log('body', body)
+  };
+  console.log(props.selectedData);
+  return (
+    <div className={`lsModal ${props.show ? 'showLsModal' : ''}`} onClick={props.modalHandler}>
+      <div className='lsModalContent' onClick={e => e.stopPropagation()}>
+        <div className='lsModalCloseBtn' onClick={props.modalHandler}>
+          <XCircleFill />
+        </div>
+        <div className='lsModalHeader'>
+          <h4 className='lsModalTitle paragraphBold'>Create Memory for {props.title}</h4>
+        </div>
+        <div className='lsModalBody'>
+          <form
+            className="formFields col-12 overflow-hidden"
+            onSubmit={handleSubmit}
+          >
+            <div className="row g-3 justify-content-center">
+              <div className="col-12 mb-3 mb-lg-4">
+                <label labelfor="title" className="form-label">
+                  Title
+                </label>
+                <input
+                  type="text"
+                  id="title"
+                  name="title"
+                  placeholder="Title"
+                  className="form-control"
+                  value={title}
+                  onChange={handleChangeField(setTitle)}
+                />
+              </div>
+              <div className="col-12 mb-3 mb-lg-4">
+                <label labelfor="description" className="form-label">
+                  Description
+                </label>
+                <input
+                  type="text"
+                  id="description"
+                  name="description"
+                  autoComplete="off"
+                  value={description}
+                  onChange={handleChangeField(setDescription)}
+                  placeholder="Description"
+                  className="form-control"
+                />
+              </div>
+              <div className="col-12 mb-3 mb-lg-4">
+                <label labelfor="human" className="form-label">
+                  All {props.title}
+                </label>
+                <select
+                  name="human"
+                  id="human"
+                  className="form-control"
+                  onChange={(e) => {
+                    const selectedIndex = e.target.selectedIndex;
+                    if (selectedIndex !== 0) {
+                      const selectedData = props.data[selectedIndex - 1];
+                             props.handleClick(selectedData);
+                    } else {
+                      props.setSelectedData(null);
+                    }
+                  }}
+                >
+                  <option>{props.title}</option>
+                  {props.data != null ? (
+                    props.data.map((item, i) => (
+                      <option
+                        key={i}
+                        id={item.human_id}
+                        value={item.name}
+                      >
+                        {item.name} | {item.dob} | {item.dod}
+                      </option>
+                    ))
+                  ) : (
+                    <>
+                      <option id="" value="">
+                        No Data Found
+                      </option>
+                    </>
+                  )}
+                </select>
+              </div>
+              <ImageUpload setImage={setImage} />
+              <div className="col-12">
+                <button
+                  className={`btnBase btnPrimary w-100 loginSubmitBtn mb-3 mb-lg-4 ${!title ||
+                      !description
+                      ? "btnDisabled"
+                      : ""
+                    }`}
+                >
+                  Create User
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+        {/* <div className='lsModalFooter'>
+        </div> */}
+      </div>
+    </div>
+  )
+}
+
+export default CreateMemoryModal;

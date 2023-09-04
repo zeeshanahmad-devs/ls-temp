@@ -1822,6 +1822,7 @@ button.loginSubmitBtn:hover {
   font-size: 48px;
   color: var(--primaryBg);
   transition: all ease-in 200ms;
+  cursor: pointer;
 }
 
 .addLifestoneBtn:hover {

@@ -186,6 +186,9 @@ const DashboardNav = () => {
               <li>
                 <Link to="/lifestones">Your Lifestones</Link>
               </li>
+              <li>
+                <Link to="/dashboard">Dashboard</Link>
+              </li>
               <li>Following</li>
               <li>Invite</li>
               <li>Settings</li>

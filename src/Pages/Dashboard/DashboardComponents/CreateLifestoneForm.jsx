@@ -7,7 +7,11 @@ import lifestoneImg from "../../../Assets/img/tanDog.jpg";
 import Cookies from "js-cookie";
 import { PlusCircleFill, XCircleFill } from "react-bootstrap-icons";
 import { CircularProgress } from "@mui/material";
-import { populateLocations, submitLifeStone } from "../../../api";
+import { populateLocations, submitLifeStone, uploadImage } from "../../../api";
+import Button from "@mui/material/Button";
+import ArrowRight from "@mui/icons-material/ArrowRight";
+import { Dropdown, DropdownMenuItem, DropdownNestedMenuItem } from "../../../Components/UI/DropDown";
+import ImageUpload from "../../../Components/UI/ImageUpload";
 
 const GET_COUNTRIES = "api/location/countries/";
 const HUMAN = "api/human/";
@@ -37,6 +41,10 @@ const CreateLifestoneForm = ({onClose}) => {
   const [us_veteran, setUs_veteran] = useState("No");
   const [human_rank, setHuman_rank] = useState("");
   const [isLocationLoading, setIsLocationLoading ] = useState(false);
+  const [subLocations, setSubLocations] = useState(null);
+  const [profileImage, setProfileImage] = useState(null);
+  const [profileImageSrc, setProfileImageSrc] = useState(null);
+  const [image, setImage] = useState(null);
   // Cookies
   const token = Cookies.get("Token");
   // Handlers
@@ -107,7 +115,7 @@ const CreateLifestoneForm = ({onClose}) => {
       End_Point = HUMAN;
       payload = bodyHuman;
     }
-    submitLifeStone(End_Point,payload,setLsFor,setLsVeteran,setCountries,setMyCountry,setCountry_loc_id,setGetCountryErr,setLocations,setSubLocation,setResting_place_loc_id,setName,setBreed,setDob,setDod,setGender,setBio,setObituary_cause,setPrefered_charities,setName_of_cemetery,setUs_veteran,setHuman_rank,onClose)
+    submitLifeStone(End_Point,payload,setLsFor,setLsVeteran,setCountries,setMyCountry,setCountry_loc_id,setGetCountryErr,setLocations,setSubLocation,setResting_place_loc_id,setName,setBreed,setDob,setDod,setGender,setBio,setObituary_cause,setPrefered_charities,setName_of_cemetery,setUs_veteran,setHuman_rank,onClose,token)
   };
 
   // Life Cycles
@@ -119,6 +127,76 @@ const CreateLifestoneForm = ({onClose}) => {
   useEffect(() => {
     populateOptions();
   }, []);
+
+  const menuItems = ()=>{
+    let items = [];
+      locations && locations?.length>0 &&
+      locations.map((location,ind)=>{
+          items.push(<DropdownNestedMenuItem
+            label={location.location_title}
+            key={ind}
+            rightIcon={null}
+            menu={[
+              <DropdownMenuItem
+                onClick={() => {
+                  console.log("clicked");
+                }}
+              >
+                Document
+              </DropdownMenuItem>,
+              <DropdownMenuItem>
+                <Button
+                  component="label"
+                  sx={{
+                    color: "#000",
+                    textTransform: "none",
+                    fontSize: "1rem"
+                  }}
+                  variant="text"
+                >
+                  From Markdown file
+                  <input
+                    id="mdInput"
+                    type="file"
+                    accept={`.md`}
+                    hidden
+                    onChange={(e) => {}}
+                  />
+                </Button>
+              </DropdownMenuItem>,
+              <DropdownMenuItem>
+                <Button
+                  component="label"
+                  sx={{
+                    color: "#000",
+                    textTransform: "none",
+                    fontSize: "1rem"
+                  }}
+                  variant="text"
+                >
+                  From HTML file
+                  <input
+                    id="mdInput"
+                    type="file"
+                    accept={`.html`}
+                    hidden
+                    onChange={(e) => {}}
+                  />
+                </Button>
+              </DropdownMenuItem>
+            ]}
+          />)
+      })
+      return items;
+  }
+  const handleImageUpload = (event) => {
+    const file = event.target.files[0];
+    setProfileImageSrc(event.target.result);
+    const formData = new FormData();
+    formData.append('image', file);
+    uploadImage(formData,token,setProfileImage);
+  }
+  useEffect(()=>{},[profileImage])
   // Jsx
   return (
     <div className="createLsWrapper">
@@ -179,11 +257,19 @@ const CreateLifestoneForm = ({onClose}) => {
             <div className="profileImgUpload">
               <div className="profileUploadImg">
                 <img
-                  src={lsFor === "pet" ? lifestoneImg : sadGuy}
+                  src={profileImage ? profileImage?.original : (lsFor === "pet" ? lifestoneImg : sadGuy)}
                   alt="profile"
                 />
                 <span className="uploadLsPicture">
-                  <PlusCircleFill />
+                  <label className="uploadLsPicture" htmlFor="fileInput">
+                        <PlusCircleFill />
+                  </label>
+                  <input
+                    type="file"
+                    id="fileInput"
+                    style={{display:'none'}}
+                    onChange={handleImageUpload}
+          />
                 </span>
               </div>
               <span className="ms-2 ms-sm-3 paragraphStandard">
@@ -460,6 +546,7 @@ const CreateLifestoneForm = ({onClose}) => {
                     value={location.location_title}
                   >
                     {location.location_title}
+                    
                   </option>
                 ))
               ) : (
@@ -470,9 +557,15 @@ const CreateLifestoneForm = ({onClose}) => {
                 </>
               )}
             </select>}
+
+
+            {/* <Dropdown
+          trigger={<div style={{background:'#D3D3D3', padding:'10px',cursor:'pointer'}}>Azad Kashmir</div>}
+          menu={menuItems()}
+        /> */}
           </div>
           {/* upload image */}
-          <div className="col-12 mb-3 mb-md-4">
+          {/* <div className="col-12 mb-3 mb-md-4">
             <label htmlFor="lsUploadImg" className="mb-1 paragraphStandard">
               Upload an image of monument to designate access point to legacy{" "}
             </label>
@@ -482,16 +575,20 @@ const CreateLifestoneForm = ({onClose}) => {
               className="form-control w-100 paragraphStandard"
               name="lsUploadImg"
             />
-          </div>
+          </div> */}
+          <ImageUpload setImage={setImage}/>
           {/* Image Uploaded */}
-          <div className="col-12 mb-3 mb-md-4 profileImgUpload">
+          {
+            image !== null && image?.original && 
+            <div className="col-12 mb-3 mb-md-4 profileImgUpload">
             <div className="lsUploadedImg">
-              <img src={sadGuy} alt="profile" />
-              <span className="uploadedLsPicture">
+              <img src={image?.original} alt="profile" />
+              {/* <span className="uploadedLsPicture">
                 <XCircleFill />
-              </span>
+              </span> */}
             </div>
           </div>
+          }
           {/* Privary Setting */}
           <div className="col-12 mb-3 mb-md-4 lsPrivacySettings mt-4 mt-md-5">
             <h5>Privacy Setting</h5>
