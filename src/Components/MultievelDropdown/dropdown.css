@@ -1,0 +1,29 @@
+/* App.css */
+.custom-dropdown {
+    position: relative;
+  }
+  
+  .custom-dropdown .nested-dropdown {
+    display: none;
+    position: absolute;
+    left: 100%;
+    top: 0;
+    min-width: 100%;
+  }
+  
+  .custom-dropdown .nested-dropdown.active {
+    display: block;
+  }
+  
+  .custom-dropdown .dropdown-toggle::after {
+    display: inline-block;
+    margin-left: 10px;
+    vertical-align: middle;
+    content: "\f0d7"; /* Unicode for the right-facing caret icon () */
+    font-family: FontAwesome;
+  }
+  
+  .custom-dropdown .dropdown-toggle.collapsed::after {
+    content: "\f0da"; /* Unicode for the down-facing caret icon () */
+  }
+  

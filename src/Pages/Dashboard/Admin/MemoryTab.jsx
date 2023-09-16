@@ -1,9 +1,6 @@
 import React, { useEffect, useState } from 'react'
-import { PlusCircleFill } from 'react-bootstrap-icons'
-import CreateLifestoneModal from '../DashboardComponents/CreateLifestoneModal';
-import UpdateLifestoneModal from '../DashboardComponents/UpdateLifeStonesModal';
 import Cookies from 'js-cookie';
-import { deleteHumansapi, deletePetsapi, fetchHumans, fetchPets, updateHumansapi } from '../../../api';
+import { deleteMemoryApi, fetchHumans, fetchMemories, fetchPets } from '../../../api';
 import { CircularProgress } from '@mui/material';
 import { styled } from '@mui/material/styles';
 import Table from '@mui/material/Table';
@@ -17,7 +14,7 @@ import { Button } from '@mui/material';
 import EditIcon from '@mui/icons-material/Edit';
 import DeleteIcon from '@mui/icons-material/Delete';
 import CreateMemoryModal from './CreateMemoryModal';
-import UpdatePetsStoneModal from '../DashboardComponents/UpdatePetsStone';
+import UpdateMemoryModal from './UpdateMemoryModal';
 
 const StyledTableCell = styled(TableCell)(({ theme }) => ({
     [`&.${tableCellClasses.head}`]: {
@@ -40,41 +37,40 @@ const StyledTableRow = styled(TableRow)(({ theme }) => ({
 
 function MemoryTab({ memoryTitle }) {
     const token = Cookies.get("Token");
-    const [showModal, setShowModal] = useState(false);
     const [showEditModal, setShowEditModal] = useState(false);
-    const [showEditPetModal, setShowPetEditModal] = useState(false);
     const [humanData, setHumanData] = useState(null);
     const [petsData, setPetsData] = useState(null);
     const [isLoading, setIsloading] = useState(false);
-    const [selectedData, setSelectedData] = useState(null);
     const [openMemoryModal, setOpenMemoryModal] = useState(false);
     const [selectedHumanData, setSelectedHumanData] = useState(null);
-    const handleHumanClick = (data)=>{
+    const [selectedPetsData, setSelectedPetsData] = useState(null);
+    const [memories, setMemories] = useState(null);
+    const [updatedData, setUpdatedData] = useState(null);
+
+    const handleHumanClick = (data) => {
         setSelectedHumanData(data);
         // setOpenMemoryModal(!openMemoryModal);
-      }
-      const handlePetsClick = (data)=>{
-        setSelectedHumanData(data);
-      }
-    const handleCreateLifestone = () => {
-        setShowModal(!showModal);
-    };
-    const handleUpdateLifestone = (data) => {
+    }
+    const handlePetsClick = (data) => {
+        setSelectedPetsData(data);
+    }
+    const handleUpdateLifeMemories = (data) => {
         setShowEditModal(!showEditModal);
-        setSelectedData(data);
-    };
-    const handleUpdatePetsLifestone = (data) => {
-        setShowPetEditModal(!showEditPetModal);
-        setSelectedData(data);
+        setUpdatedData(data)
     };
 
     useEffect(() => {
         if (memoryTitle === 'Human') {
             fetchHumans(setHumanData, setIsloading, token);
+            fetchMemories(setMemories,setIsloading, token, 'human')
         } else {
-            fetchPets(setPetsData, setIsloading, token)
+            fetchPets(setPetsData, setIsloading, token);
+            fetchMemories(setMemories,setIsloading, token, 'pets')
         }
     }, []);
+    const handleDelete = (data)=>{
+        deleteMemoryApi(data?.memory_id,token)
+    }
     return (
         <div >
             <div className="bg-white m-5 overflow-hiddne">
@@ -89,132 +85,72 @@ function MemoryTab({ memoryTitle }) {
                         </div>
                     </div>
                     <div>
-                        {memoryTitle === 'Human' ?
-                            (isLoading ? <div style={{ textAlign: 'center' }}> <CircularProgress /></div> : humanData && humanData != null && humanData.length > 0 ?
-                                <TableContainer component={Paper} style={{ marginBottom: '20px' }}>
-                                    <Table aria-label="customized table">
-                                        <TableHead>
-                                            <TableRow>
-                                                <StyledTableCell>Name</StyledTableCell>
-                                                <StyledTableCell align="left">Bio</StyledTableCell>
-                                                <StyledTableCell align="left">DOB</StyledTableCell>
-                                                <StyledTableCell align="left">DOD</StyledTableCell>
-                                                <StyledTableCell align="left">Gender</StyledTableCell>
-                                                <StyledTableCell align="left">Cemetery</StyledTableCell>
-                                                <StyledTableCell align="left">Obituary cause</StyledTableCell>
-                                                <StyledTableCell align="left">Prefered charities</StyledTableCell>
-                                                <StyledTableCell align="left">US veteran</StyledTableCell>
-                                                <StyledTableCell align="right">Actions</StyledTableCell>
-                                            </TableRow>
-                                        </TableHead>
-                                        <TableBody>
-                                            {humanData && humanData.length > 0 ? humanData.map((row) => (
-                                                <StyledTableRow key={row?.human_id}>
-                                                    <StyledTableCell align="left">{row?.name}</StyledTableCell>
-                                                    <StyledTableCell align="left" >{row?.bio}</StyledTableCell>
-                                                    <StyledTableCell align="left">{row?.dob}</StyledTableCell>
-                                                    <StyledTableCell align="left">{row?.dod}</StyledTableCell>
-                                                    <StyledTableCell align="left">{row?.gender}</StyledTableCell>
-                                                    <StyledTableCell align="left">{row?.name_of_cemetery}</StyledTableCell>
-                                                    <StyledTableCell align="left">{row?.obituary_cause}</StyledTableCell>
-                                                    <StyledTableCell align="left">{row?.prefered_charities}</StyledTableCell>
-                                                    <StyledTableCell align="left">{row?.us_veteran}</StyledTableCell>
-                                                    <StyledTableCell align="left">
-                                                        <div className='actionsButton'>
-                                                            <EditIcon style={{ cursor: 'pointer', color: '#5bb4d6' }} onClick={() => handleUpdateLifestone(row)} />
-                                                            <div style={{ width: '1px', background: 'black' }}></div>
-                                                            <DeleteIcon style={{ cursor: 'pointer', color: '#5bb4d6' }} onClick={() => deleteHumansapi(row?.human_id, token)} />
-                                                        </div>
-                                                    </StyledTableCell>
-                                                </StyledTableRow>
-                                            )) : <StyledTableCell align="left">No Data Found</StyledTableCell>}
-                                        </TableBody>
-                                    </Table>
-                                </TableContainer>
-                                :
-                                <h2 className="secondaryHeading fw-bold">
-                                    <span className="primaryText">No Data Found</span>
-                                </h2>)
+                        {
+                            (isLoading ? <div style={{ textAlign: 'center' }}> <CircularProgress /></div> : memories && memories != null && memories.length > 0 ?
+                            <TableContainer component={Paper} style={{ marginBottom: '20px' }}>
+                                <Table aria-label="customized table">
+                                    <TableHead>
+                                        <TableRow>
+                                            <StyledTableCell>Title</StyledTableCell>
+                                            <StyledTableCell align="left">Bio</StyledTableCell>
+                                            <StyledTableCell align="left">status</StyledTableCell>
+                                            <StyledTableCell align="right">Actions</StyledTableCell>
+                                        </TableRow>
+                                    </TableHead>
+                                    <TableBody>
+                                        {memories && memories.length > 0 ? memories.map((row) => (
+                                            <StyledTableRow key={row?.memory_id}>
+                                                <StyledTableCell align="left">{row?.heading}</StyledTableCell>
+                                                <StyledTableCell align="left" >{row?.bio}</StyledTableCell>
+                                                <StyledTableCell align="left">{row?.status}</StyledTableCell>
+                                                <StyledTableCell align="left">
+                                                    <div className='actionsButton'>
+                                                        <EditIcon style={{ cursor: 'pointer', color: '#5bb4d6' }} onClick={() => handleUpdateLifeMemories(row)} />
+                                                        <div style={{ width: '1px', background: 'black' }}></div>
+                                                        <DeleteIcon style={{ cursor: 'pointer', color: '#5bb4d6' }} onClick={() => handleDelete(row)} />
+                                                    </div>
+                                                </StyledTableCell>
+                                            </StyledTableRow>
+                                        )) : <StyledTableCell align="left">No Data Found</StyledTableCell>}
+                                    </TableBody>
+                                </Table>
+                            </TableContainer>
                             :
-                            (isLoading ? <div style={{ textAlign: 'center' }}> <CircularProgress /></div> : petsData && petsData != null && petsData?.length > 0 ?
-                                <TableContainer component={Paper} style={{ marginBottom: '20px' }}>
-                                    <Table aria-label="customized table">
-                                        <TableHead>
-                                            <TableRow>
-                                                <StyledTableCell>Name</StyledTableCell>
-                                                <StyledTableCell align="left">Bio</StyledTableCell>
-                                                <StyledTableCell align="left">DOB</StyledTableCell>
-                                                <StyledTableCell align="left">DOD</StyledTableCell>
-                                                <StyledTableCell align="left">Gender</StyledTableCell>
-                                                <StyledTableCell align="left">Breed</StyledTableCell>
-                                                <StyledTableCell align="right">Actions</StyledTableCell>
-                                            </TableRow>
-                                        </TableHead>
-                                        <TableBody>
-                                            {petsData && petsData?.length > 0 ? petsData.map((row) => (
-                                                <StyledTableRow key={row?.pet_id}>
-                                                    <StyledTableCell align="left">{row?.name}</StyledTableCell>
-                                                    <StyledTableCell align="left" >{row?.bio}</StyledTableCell>
-                                                    <StyledTableCell align="left">{row?.dob}</StyledTableCell>
-                                                    <StyledTableCell align="left">{row?.dod}</StyledTableCell>
-                                                    <StyledTableCell align="left">{row?.gender}</StyledTableCell>
-                                                    <StyledTableCell align="left">{row?.breed}</StyledTableCell>
-                                                    <StyledTableCell align="left">
-                                                        <div className='actionsButton'>
-                                                            <EditIcon style={{ cursor: 'pointer', color: '#5bb4d6' }} onClick={() => handleUpdatePetsLifestone(row)} />
-                                                            <div style={{ width: '1px', background: 'black' }}></div>
-                                                            <DeleteIcon style={{ cursor: 'pointer', color: '#5bb4d6' }} onClick={() => deletePetsapi(row?.pet_id, token)} />
-                                                        </div>
-                                                    </StyledTableCell>
-                                                </StyledTableRow>
-                                            )) : <StyledTableCell align="center">No Data Found</StyledTableCell>}
-                                        </TableBody>
-                                    </Table>
-                                </TableContainer>
-                                :
-                                <h2 className="secondaryHeading fw-bold">
-                                    <span className="primaryText">No Data Found</span>
-                                </h2>)
+                            <h2 className="secondaryHeading fw-bold">
+                                <span className="primaryText">No Data Found</span>
+                            </h2>)
                         }
                     </div>
                 </div>
             </div>
-            <CreateLifestoneModal
-                show={showModal}
-                modalHandler={handleCreateLifestone}
-                title="Create a Lifestone"
-                modalFor="createLifestone"
-            />
             {
-                selectedData !== null && <UpdateLifestoneModal
+                (humanData || petsData || updatedData) &&
+                <CreateMemoryModal
+                    show={openMemoryModal}
+                    modalHandler={() => {setOpenMemoryModal(!openMemoryModal); setUpdatedData(null)}}
+                    title={memoryTitle}
+                    data={memoryTitle === 'Human' ? humanData : petsData}
+                    selectedData={memoryTitle === 'Human' ? selectedHumanData : selectedPetsData}
+                    setSelectedData={memoryTitle === 'Human' ? setSelectedHumanData : selectedPetsData}
+                    handleClick={memoryTitle === 'Human' ? handleHumanClick : handlePetsClick}
+                    updatedData={updatedData}
+                    setUpdatedData={setUpdatedData}
+                />
+            }
+            {
+                updatedData && 
+                <UpdateMemoryModal
                     show={showEditModal}
-                    modalHandler={handleUpdateLifestone}
-                    data={selectedData}
-                    setData={setSelectedData}
-                    title="Edit a Lifestone"
-                    modalFor="editLifestone"
+                    modalHandler={() => {setShowEditModal(!showEditModal)}}
+                    title={memoryTitle}
+                    // data={memoryTitle === 'Human' ? humanData : petsData}
+                    // selectedData={memoryTitle === 'Human' ? selectedHumanData : selectedPetsData}
+                    // setSelectedData={memoryTitle === 'Human' ? setSelectedHumanData : selectedPetsData}
+                    // handleClick={memoryTitle === 'Human' ? handleHumanClick : handlePetsClick}
+                    updatedData={updatedData}
+                    setUpdatedData={setUpdatedData}
                 />
             }
-            {
-                selectedData !== null && <UpdatePetsStoneModal
-                    show={showEditPetModal}
-                    modalHandler={handleUpdatePetsLifestone}
-                    data={selectedData}
-                    setData={setSelectedData}
-                    title="Edit a Lifestone"
-                    modalFor="editLifestone"
-                />
-            }
-            <CreateMemoryModal
-                show={openMemoryModal}
-                modalHandler={() => setOpenMemoryModal(!openMemoryModal)}
-                title={memoryTitle}
-                data={memoryTitle === 'Human' ? humanData : petsData}
-                setData={memoryTitle === 'Human' ? setHumanData : setPetsData}
-                selectedData={selectedHumanData}
-                setSelectedData={setSelectedHumanData}
-                handleClick={memoryTitle === 'Human' ? handleHumanClick : handlePetsClick}
-            />
 
         </div>
     )

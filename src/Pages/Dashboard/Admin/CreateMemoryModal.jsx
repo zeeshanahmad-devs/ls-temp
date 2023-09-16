@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
 import { XCircleFill } from 'react-bootstrap-icons';
 import ImageUpload from '../../../Components/UI/ImageUpload';
+import { createMemoryApi } from '../../../api';
+import Cookies from 'js-cookie';
 
 const CreateMemoryModal = props => {
-
+  const token = Cookies.get("Token");
   const [title, setTitle] = useState(null);
   const [description, setDescription] = useState(null);
   const [image, setImage] = useState(null);
@@ -14,13 +16,13 @@ const CreateMemoryModal = props => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     const body = {
-      title,
-      description,
-      image,
-    };
-    console.log('body', body)
+      "type": props.title === 'Human' ? 'human' : 'pets',
+      "lifestone_id": props.title === 'Human' ? props.selectedData?.human_id : props.selectedData?.pet_id,
+      "title": title,
+      "description": description
+    }
+    createMemoryApi(body,token)
   };
-  console.log(props.selectedData);
   return (
     <div className={`lsModal ${props.show ? 'showLsModal' : ''}`} onClick={props.modalHandler}>
       <div className='lsModalContent' onClick={e => e.stopPropagation()}>
@@ -112,7 +114,7 @@ const CreateMemoryModal = props => {
                       : ""
                     }`}
                 >
-                  Create User
+                  Create Memory
                 </button>
               </div>
             </div>

@@ -263,3 +263,69 @@ export const fetchHumans = async (setHumanData,setLoading,token) => {
       setErr(err.response.data.errors)
     }
   };
+  export const fetchMemories = async (setData,setLoading,token,type) => {
+    setLoading(true);
+    try {
+      const response = await axios.get(`api/memories/?type=${type}`, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+      if(response){
+        setLoading(false);
+        setData(response.data.data)
+      }
+    } catch (err) {
+      setLoading(false);
+    }
+  };
+  export const createMemoryApi = async (payload,token) => {
+    // setLoading(true);
+    try {
+      const response = await axios.post(`api/memories`,
+      payload, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+      if(response){
+        // setLoading(false);
+        window.location.reload();
+      }
+    } catch (err) {
+      // setLoading(false);
+    }
+  };
+  export const updateMemoryApi = async (id,payload,token) => {
+    try {
+      const response = await axios.put(`api/memories/${id}`,
+      payload, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+      if(response){
+        // setLoading(false);
+        window.location.reload();
+      }
+    } catch (err) {
+      // setLoading(false);
+    }
+  };
+  export const deleteMemoryApi = async (id,token) => {
+    // setLoading(true);
+    try {
+      const response = await axios.delete(`api/memories/${id}`,
+       {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+      if(response){
+        // setLoading(false);
+        window.location.reload();
+      }
+    } catch (err) {
+      // setLoading(false);
+    }
+  };
