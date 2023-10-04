@@ -37,11 +37,7 @@ const SignIn = () => {
   // Auth
   let { setAuth } = useAuth();
 
-<<<<<<< HEAD
-  // const BASE_URL ="https://api-beta.yourlifestone.com/";
-=======
-  const BASE_URL = "http://63.34.243.44:4040/";
->>>>>>> ecf62ca (Update SignIn.jsx wrong endpoint is set)
+   const BASE_URL ="https://api-beta.yourlifestone.com/";
 
   const navigate = useNavigate();
   const location = useLocation();
