@@ -9,6 +9,7 @@ import { Checkbox, CircularProgress } from '@mui/material';
 import LifeStonesCard from './Dashboard/DashboardComponents/LifeStonesCard';
 import headerBg from "../Assets/img/sunsetAndTree.jpg";
 import { Image } from 'react-bootstrap';
+import SearchFilter from './SearchFilter';
 function SearchListing() {
 
     const [humanData, setHumanData] = useState(null);
@@ -22,16 +23,20 @@ function SearchListing() {
     const type = searchParams.get('type');
     const dob = searchParams.get('dob');
     const dod = searchParams.get('dod');
+    const countryRestPlace = searchParams.get('countryRestPlace');
+    const restplace = searchParams.get('restplace');
     const token = Cookies.get("Token");
 
+    let data = name || type || dob || dod || countryRestPlace || restplace || null;
+
     const payload = {
-        "type": type
+        "type": data
     }
     useEffect(() => {
         fetchHumans(setHumanData, setIsloading, token);
-        search(setSearchData, payload, type, token);
+        search(setSearchData, payload, type, token,setIsloading);
     }, [])
-
+console.log("serach ", searchData)
     return (
         <div>
             <div className="">
@@ -42,70 +47,7 @@ function SearchListing() {
                 style={{ backgroundImage: `url(${heroImage})`, height: '30vh', display: 'flex', justifyContent: 'center', alignItems: 'center' }}
             >
                 <div className="customContainer ">
-                    <div className="row g-3 justify-content-center mb-5" style={{ background: '#5bb4d6', borderRadius: '10px' }}>
-                        <div className="col-2 mb-3 mb-lg-4 position-relative">
-                            <label htmlFor="name" className="form-label">
-                                Name:
-                            </label>
-                            <input
-                                type="text"
-                                id="name"
-                                name="name"
-                                placeholder="Name"
-                                className="form-control inputSearchField"
-                                value={''}
-                                autoComplete="off"
-                                required
-                            />
-                        </div>
-                        <div className="col-2 mb-3 mb-lg-4 position-relative">
-                            <label htmlFor="type" className="form-label">
-                                Type:
-                            </label>
-                            <select
-                                name="type"
-                                id="type"
-                                className="form-control findLocatoin inputSearchField"
-                                onChange={(e) => {
-                                    // setRelation_id(e.target.options[e.target.selectedIndex].id)
-                                }}
-                                value={type}
-                            >
-                                <option value="person" id="person">Person</option>
-                                <option value="pet" id="pet">Pet</option>
-                            </select>
-                        </div>
-                        <div className="col-2 mb-3 mb-lg-4 position-relative">
-                            <label htmlFor="lsdob" className="form-label">
-                                Date of Birth:
-                            </label>
-                            <input
-                                id="lsdob"
-                                type="date"
-                                className="form-control w-100 paragraphStandard inputSearchField"
-                                name="dob"
-                                value={dob}
-                            />
-                        </div>
-                        <div className="col-2 mb-3 mb-lg-4 position-relative">
-                            <label htmlFor="lsdd" className="form-label">
-                                Date of Death:
-                            </label>
-                            <input
-                                id="lsdd"
-                                type="date"
-                                className="form-control w-100 paragraphStandard inputSearchField"
-                                name="dod"
-                                value={dod}
-                            />
-                        </div>
-                        <div className="col-2 mb-3 mb-lg-4" style={{ display: 'flex', alignItems: 'end' }}>
-                            <Link to={'/list'} className="btnBase btnPrimary w-100" style={{ background: '#5cb491', textAlign: 'center' }}>
-                                Search
-                            </Link>
-
-                        </div>
-                    </div>
+                    <SearchFilter/>
                 </div>
             </div>
             <div className='customContainer'>

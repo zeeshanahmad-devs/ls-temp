@@ -504,15 +504,16 @@ export const fetchHumans = async (setHumanData,setLoading,token) => {
     }
   };
 
-  export const search = async (setSearchData,data,type,token) => {
+  export const search = async (setSearchData,data,type,token,setIsloading) => {
     try {
-
+      setIsloading(true)
       const response = await axios.get(`/api/search-stones/?type=${type}`,data,{
         headers: {
           Authorization: `Bearer ${token}`,
        },
       })
       if(response){
+        setIsloading(false)
         setSearchData(response?.data?.data);
         // window.location.reload();
       }
@@ -560,7 +561,7 @@ export const fetchHumans = async (setHumanData,setLoading,token) => {
        },
       })
       if(response){
-        setMemoryData(response);
+        setMemoryData(response?.data?.data);
         // window.location.reload();
       }
     } catch (err) {
