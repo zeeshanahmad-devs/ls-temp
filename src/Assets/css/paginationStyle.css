@@ -1,0 +1,17 @@
+.pagination {
+    margin: 15px auto;
+    display: flex;
+    list-style: none;
+    outline: none;
+  }
+  .pagination > .active > a{
+    background-color: #5bb4d6 ;
+    border-color: #5bb4d6 ;
+    color: #fff;
+  }
+  .pagination > li > a{
+    border: 1px solid #5bb4d6 ;
+    padding: 5px 10px;
+    outline: none;
+    cursor: pointer;
+  }

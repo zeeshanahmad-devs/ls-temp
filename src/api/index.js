@@ -1,7 +1,6 @@
 import axios from "../Assets/Utils/api";
-import Cookies from "js-cookie";
 import { GET_LOCATION } from "../utils";
-const token = Cookies.get("Token");
+import { Snackbar } from "@mui/material";
 
 export const populateLocations = async (id = null, setIsLocationLoading, setLocations,token) => {
   const countryID = id ?? 1521;
@@ -14,7 +13,15 @@ export const populateLocations = async (id = null, setIsLocationLoading, setLoca
     });
     if (response.status === 200) { // Check the status code for success
       setIsLocationLoading(false);
-      setLocations(response.data.data);
+      if(response?.data?.data.length > 0 ){
+        setLocations(response.data.data);
+      }else {
+        setLocations(prev => prev);
+        <Snackbar
+          autoHideDuration={2000}
+          message="No Data Found"
+        />
+      }
     } else {
       // Handle error here
       console.error("Error fetching locations:", response.data);
@@ -29,10 +36,11 @@ export const populateLocations = async (id = null, setIsLocationLoading, setLoca
 
 export const submitLifeStone = async (endPoint,payload,setLsFor,setLsVeteran,setCountries,setMyCountry,setCountry_loc_id,setGetCountryErr,setLocations,setSubLocation,setResting_place_loc_id,setName,setBreed,setDob,setDod,setGender,setBio,setObituary_cause,setPrefered_charities,setName_of_cemetery,setUs_veteran,setHuman_rank,onClose,token) =>{
     try {
+      
         let response = await axios.post(endPoint, payload, {
           headers: {
             Authorization: `Bearer ${token}`,
-            "Content-Type": "application/json",
+            "Content-Type": "multipart/form-data",
           },
         });
         setLsFor("pet");
@@ -68,9 +76,26 @@ export const fetchHumans = async (setHumanData,setLoading,token) => {
           Authorization: `Bearer ${token}`,
         },
       });
+      
       if(response){
         setLoading(false);
         setHumanData(response.data.data)
+      }
+    } catch (err) {
+    }
+  };
+  export const fetchSingleHumans = async (id,setHumanData,setLoading,token,show) => {
+    setLoading(true);
+    try {
+      const response = await axios.get(`api/humans/${id}`, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+      if(response){
+        setLoading(false);
+        setHumanData(response.data.data);
+        show();
       }
     } catch (err) {
     }
@@ -90,10 +115,41 @@ export const fetchHumans = async (setHumanData,setLoading,token) => {
     } catch (err) {
     }
   };
+  export const fetchSinglePet = async (id,setData,setLoading,token,show) => {
+    setLoading(true);
+    try {
+      const response = await axios.get(`api/pets/${id}`, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+      if(response){
+        setLoading(false);
+        setData(response.data.data);
+        show();
+      }
+    } catch (err) {
+    }
+  };
   export const fetchLifeStonesStatusUsers = async (setHumanData,setLoading,token,status) => {
     setLoading(true);
     try {
       const response = await axios.get(`api/humans/?status=${status}`, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+      if(response){
+        setLoading(false);
+        setHumanData(response.data.data)
+      }
+    } catch (err) {
+    }
+  };
+  export const fetchLifeStonesStatusPets = async (setHumanData,setLoading,token,status) => {
+    setLoading(true);
+    try {
+      const response = await axios.get(`api/pets/?status=${status}`, {
         headers: {
           Authorization: `Bearer ${token}`,
         },
@@ -139,7 +195,7 @@ export const fetchHumans = async (setHumanData,setLoading,token) => {
     } catch (err) {
     }
   };
-  export const updateHumansapi = async (data,token) => {
+  export const updateHumansapi = async (data,token,setErros) => {
     // setLoading(true);
     try {
       const response = await axios.put(`api/human/`, data, {
@@ -154,6 +210,7 @@ export const fetchHumans = async (setHumanData,setLoading,token) => {
         window.location.reload();
       }
     } catch (err) {
+      setErros(err.response.data.message)
     }
   };
   export const updatePetsapi = async (data,token) => {
@@ -257,7 +314,7 @@ export const fetchHumans = async (setHumanData,setLoading,token) => {
       })
       if(response){
         navigate('/login');
-        console.log(response.data,'response')
+        // console.log(response.data,'response')
       }
     } catch (err) {
       setErr(err.response.data.errors)
@@ -286,8 +343,10 @@ export const fetchHumans = async (setHumanData,setLoading,token) => {
       payload, {
         headers: {
           Authorization: `Bearer ${token}`,
+          "Content-Type": "multipart/form-data",
         },
       });
+     
       if(response){
         // setLoading(false);
         window.location.reload();
@@ -302,6 +361,7 @@ export const fetchHumans = async (setHumanData,setLoading,token) => {
       payload, {
         headers: {
           Authorization: `Bearer ${token}`,
+          "Content-Type": "multipart/form-data",
         },
       });
       if(response){
@@ -329,3 +389,198 @@ export const fetchHumans = async (setHumanData,setLoading,token) => {
       // setLoading(false);
     }
   };
+  export const fetchRelationships = async (setData,setLoading,token) => {
+    setLoading(true);
+    try {
+      const response = await axios.get(`api/relations`, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+      if(response){
+        setLoading(false);
+        setData(response.data.data)
+      }
+    } catch (err) {
+      setLoading(false);
+    }
+  };
+  export const addUserByAdminApi = async (payload,setErrors,token,close) => {
+    // setLoading(true);
+    try {
+      const response = await axios.post(`api/admin/users/`,
+      payload, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+      if(response){
+        // setLoading(false);
+        window.location.reload();
+        close();
+      }
+    } catch (err) {
+      // setLoading(false);
+      setErrors(err.response.data.message)
+    }
+  };
+  export const updateProfilePublic = async (id,data,token,setOpen) => {
+    try {
+      const response = await axios.put(`/api/update/profile/${id}`,data, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+      if(response){
+        setOpen(false);
+        window.location.reload();
+      }
+    } catch (err) {
+    }
+  };
+
+  export const changeStoneStatus = async (id,data,setOpen,setIsButtonDisabled,token) => {
+    try {
+      const response = await axios.put(`/api/admin/human/review/${id}`,data, {
+        headers: {
+           Authorization: `Bearer ${token}`,
+          "Content-Type": "application/json",
+        },
+      });
+      setIsButtonDisabled(true);
+      if(response){
+        setOpen(false);
+        setIsButtonDisabled(false);
+        window.location.reload();
+      }
+    } catch (err) {
+    }
+  };
+
+  export const fetchFamilyMembers = async (setFamilyMembers,token,setIsloading) => {
+    try {
+      setIsloading(true);
+      const response = await axios.get(`/api/family-members`, {
+        headers: {
+           Authorization: `Bearer ${token}`,
+        },
+      });
+      if(response){
+        setIsloading(false);
+        setFamilyMembers(response.data)
+        // window.location.reload();
+      }
+    } catch (err) {
+    }
+  };
+
+  export const addFamilyMember = async (data,token) => {
+    try {
+      // setIsloading(true);
+      const response = await axios.post(`/api/family-member`,data, {
+        headers: {
+           Authorization: `Bearer ${token}`,
+        },
+      });
+      if(response){
+        window.location.reload();
+      }
+    } catch (err) {
+    }
+  };
+
+  export const updateFamilyMember = async (data,token) => {
+    try {
+      // setIsloading(true);
+      const response = await axios.put(`/api/family-member`,data, {
+        headers: {
+           Authorization: `Bearer ${token}`,
+        },
+      });
+      if(response){
+        window.location.reload();
+      }
+    } catch (err) {
+    }
+  };
+
+  export const search = async (setSearchData,data,type,token) => {
+    try {
+
+      const response = await axios.get(`/api/search-stones/?type=${type}`,data,{
+        headers: {
+          Authorization: `Bearer ${token}`,
+       },
+      })
+      if(response){
+        setSearchData(response?.data?.data);
+        // window.location.reload();
+      }
+    } catch (err) {
+    }
+  };
+
+  export const fetchHumanDetailById = async (setSearchData,id,token) => {
+    try {
+
+      const response = await axios.get(`/api/humans/${id}`,{
+        headers: {
+          Authorization: `Bearer ${token}`,
+       },
+      })
+      if(response){
+        setSearchData(response?.data?.data);
+        // window.location.reload();
+      }
+    } catch (err) {
+    }
+  };
+
+  export const fetchPetDetailById = async (setSearchData,id,token) => {
+    try {
+
+      const response = await axios.get(`/api/pets/${id}`,{
+        headers: {
+          Authorization: `Bearer ${token}`,
+       },
+      })
+      if(response){
+        setSearchData(response?.data?.data);
+        // window.location.reload();
+      }
+    } catch (err) {
+    }
+  };
+  export const fetchMemoriesById = async (setMemoryData,id,type,token) => {
+    try {
+
+      const response = await axios.get(`api/memories/stone/${id}/?type=${type}`,{
+        headers: {
+          Authorization: `Bearer ${token}`,
+       },
+      })
+      if(response){
+        setMemoryData(response);
+        // window.location.reload();
+      }
+    } catch (err) {
+    }
+  };
+
+  export const updateMemoryStatus = async (id,data,token) => {
+    try {
+
+      const response = await axios.put(`/api/admin/memory/review/${id}/`,data,{
+        headers: {
+          Authorization: `Bearer ${token}`,
+       },
+      })
+      if(response){
+        window.location.reload();
+      }
+    } catch (err) {
+    }
+  };
+
+
+  

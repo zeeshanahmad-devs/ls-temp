@@ -1722,6 +1722,10 @@ button.loginSubmitBtn:hover {
 .form-control.findLocatoin {
   cursor: pointer;
 }
+.inputSearchField {
+  padding: 12px 24px;
+  border-radius: 12px;
+}
 
 .dLsLinks:hover {
   color: var(--fontNormal);

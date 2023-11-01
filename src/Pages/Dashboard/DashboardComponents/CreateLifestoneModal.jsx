@@ -9,14 +9,7 @@ import CreateMemoryForm from './CreateMemoryForm';
 
 // COMPONENT FUNCTION
 const CreateLifestoneModal = props => {
-  // States
 
-
-
-  // Handlers
-
-
-  // Jsx
   return (
     <div className={`lsModal ${props.show ? 'showLsModal' : ''}`} onClick={props.modalHandler}>
       <div className='lsModalContent' onClick={e => e.stopPropagation()}>

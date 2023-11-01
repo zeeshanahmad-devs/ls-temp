@@ -1,10 +1,7 @@
 import React, { useEffect, useState } from 'react'
-import { PlusCircleFill } from 'react-bootstrap-icons'
-import CreateLifestoneModal from '../DashboardComponents/CreateLifestoneModal';
-import UpdateLifestoneModal from '../DashboardComponents/UpdateLifeStonesModal';
 import Cookies from 'js-cookie';
-import { deleteHumansapi, deletePetsapi, fetchHumans, fetchPets, updateHumansapi } from '../../../api';
-import { CircularProgress } from '@mui/material';
+import { deletePetsapi, fetchPets, fetchSinglePet, updateProfilePublic } from '../../../api';
+import { CircularProgress, Dialog, DialogActions, DialogContent, DialogTitle } from '@mui/material';
 import { styled } from '@mui/material/styles';
 import Table from '@mui/material/Table';
 import TableBody from '@mui/material/TableBody';
@@ -17,6 +14,7 @@ import { Button } from '@mui/material';
 import EditIcon from '@mui/icons-material/Edit';
 import DeleteIcon from '@mui/icons-material/Delete';
 import UpdatePetsStoneModal from '../DashboardComponents/UpdatePetsStone';
+import CreatePetsLifstonesModal from '../DashboardComponents/CreatePetsLifstonesModal';
 
 const StyledTableCell = styled(TableCell)(({ theme }) => ({
   [`&.${tableCellClasses.head}`]: {
@@ -38,100 +36,127 @@ const StyledTableRow = styled(TableRow)(({ theme }) => ({
 }));
 
 function PetsTab() {
-    const [showModal, setShowModal] = useState(false);
-    const [showEditModal, setShowEditModal] = useState(false);
-    const [humanData, setHumanData] = useState(null);
-    const [isLoading, setIsloading] = useState(false);
-    const [selectedData, setSelectedData] = useState(null);
-    const token = Cookies.get("Token");
+  const [showModal, setShowModal] = useState(false);
+  const [showEditModal, setShowEditModal] = useState(false);
+  const [humanData, setHumanData] = useState(null);
+  const [isLoading, setIsloading] = useState(false);
+  const [selectedData, setSelectedData] = useState(null);
+  const [open, setOpen] = useState(false);
+  const token = Cookies.get("Token");
 
-    const handleCreateLifestone = () => {
-      setShowModal(!showModal);
-    };
-    const handleUpdateLifestone = (data) => {
-      setShowEditModal(!showEditModal);
-      setSelectedData(data);
-    };
-  
-    useEffect(() => {
-      fetchPets(setHumanData,setIsloading,token);
-    }, []);
+  const handleCreateLifestone = () => {
+    setShowModal(!showModal);
+  };
+  const show=()=>{setShowEditModal(!showEditModal);}
+
+  const handleUpdateLifestone = (data) => {
+    fetchSinglePet(data?.pet_id,setSelectedData, setIsloading, token,show)
+  };
+  const onApprove = ()=>{
+    const payload = {
+      type:'pets',
+      is_public:1 
+    }
+    updateProfilePublic(selectedData?.pet_id,payload,token,setOpen)
+  }
+
+  useEffect(() => {
+    fetchPets(setHumanData, setIsloading, token);
+  }, []);
   return (
     <div >
-        <div className="bg-white m-5 overflow-hiddne">
-          <div className="row g-3 px-5 justify-content-start align-items-center">
-            <div className='py-2 user-list-header' style={{display:'flex',alignItems:'center'}}>
-              <h4>
-                Pets List
-              </h4>
-              <div 
-                  onClick={handleCreateLifestone}>
-                <Button variant="contained" style={{background:'#5bb4d6'}}>Add Pet</Button>
-              </div>
-            </div>
-            <div>
-              {
-                isLoading ? <div style={{textAlign:'center'}}> <CircularProgress/></div>  : humanData && humanData !=null && humanData.length > 0 ?
-                <TableContainer component={Paper} style={{marginBottom:'20px'}}>
-                <Table  aria-label="customized table">
-                  <TableHead>
-                    <TableRow>
-                      <StyledTableCell>Name</StyledTableCell>
-                      <StyledTableCell align="left">Bio</StyledTableCell>
-                      <StyledTableCell align="left">DOB</StyledTableCell>
-                      <StyledTableCell align="left">DOD</StyledTableCell>
-                      <StyledTableCell align="left">Gender</StyledTableCell>
-                      <StyledTableCell align="left">Breed</StyledTableCell>
-                      <StyledTableCell align="right">Actions</StyledTableCell>
-                    </TableRow>
-                  </TableHead>
-                  <TableBody>
-                    {humanData && humanData.length> 0 ? humanData.map((row) => (
-                      <StyledTableRow key={row?.pet_id}>
-                        <StyledTableCell align="left">{row?.name}</StyledTableCell>
-                        <StyledTableCell align="left" >{row?.bio}</StyledTableCell>
-                        <StyledTableCell align="left">{row?.dob}</StyledTableCell>
-                        <StyledTableCell align="left">{row?.dod}</StyledTableCell>
-                        <StyledTableCell align="left">{row?.breed}</StyledTableCell>
-                        <StyledTableCell align="left">{row?.gender}</StyledTableCell>
-                        <StyledTableCell align="left">
-                          <div className='actionsButton'>
-                          <EditIcon style={{cursor:'pointer', color:'#5bb4d6'}} onClick={()=>handleUpdateLifestone(row)}/>
-                          <div style={{width:'1px',background:'black'}}></div>
-                          <DeleteIcon  style={{cursor:'pointer', color:'#5bb4d6'}} onClick={()=>deletePetsapi(row?.pet_id,token)}/>
-                          </div>
-                        </StyledTableCell>
-                      </StyledTableRow>
-                    )) : <StyledTableCell align="left">No Data Found</StyledTableCell>}
-                  </TableBody>
-                </Table>
-              </TableContainer>     
-                : 
-                  <h2 className="secondaryHeading fw-bold">
-                    <span className="primaryText">No Data Found</span>
-                  </h2>
-              }
+      <div className="bg-white m-5 overflow-hiddne">
+        <div className="row g-3 px-5 justify-content-start align-items-center">
+          <div className='py-2 user-list-header' style={{ display: 'flex', alignItems: 'center' }}>
+            <h4>
+              Pets List
+            </h4>
+            <div
+              onClick={handleCreateLifestone}>
+              <Button variant="contained" style={{ background: '#5bb4d6' }}>Add Pet</Button>
             </div>
           </div>
+          <div>
+            {
+              isLoading ? <div style={{ textAlign: 'center' }}> <CircularProgress /></div> : humanData && humanData != null && humanData.length > 0 ?
+                <TableContainer component={Paper} style={{ marginBottom: '20px' }}>
+                  <Table aria-label="customized table">
+                    <TableHead>
+                      <TableRow>
+                        <StyledTableCell>Name</StyledTableCell>
+                        <StyledTableCell align="left">Bio</StyledTableCell>
+                        <StyledTableCell align="left">DOB</StyledTableCell>
+                        <StyledTableCell align="left">DOD</StyledTableCell>
+                        <StyledTableCell align="left">Gender</StyledTableCell>
+                        <StyledTableCell align="left">Breed</StyledTableCell>
+                        <StyledTableCell align="right">Actions</StyledTableCell>
+                        <StyledTableCell align="left">Profile</StyledTableCell>
+                      </TableRow>
+                    </TableHead>
+                    <TableBody>
+                      {humanData && humanData.length > 0 ? humanData.map((row) => (
+                        <StyledTableRow key={row?.pet_id}>
+                          <StyledTableCell align="left">{row?.name}</StyledTableCell>
+                          <StyledTableCell align="left" >{row?.bio}</StyledTableCell>
+                          <StyledTableCell align="left">{row?.dob}</StyledTableCell>
+                          <StyledTableCell align="left">{row?.dod}</StyledTableCell>
+                          <StyledTableCell align="left">{row?.gender}</StyledTableCell>
+                          <StyledTableCell align="left">{row?.breed}</StyledTableCell>
+                          <StyledTableCell align="left">
+                            <div className='actionsButton'>
+                              <EditIcon style={{ cursor: 'pointer', color: '#5bb4d6' }} onClick={() => handleUpdateLifestone(row)} />
+                              <div style={{ width: '1px', background: 'black' }}></div>
+                              <DeleteIcon style={{ cursor: 'pointer', color: '#5bb4d6' }} onClick={() => deletePetsapi(row?.pet_id, token)} />
+                            </div>
+                          </StyledTableCell>
+                          <StyledTableCell align="left">
+                            {row?.is_public ? <div className='btnBase' style={{ background: '#5cb491',textAlign:'center' }}> Public</div> : <Button variant="contained" style={{ background: '#5bb4d6' }} onClick={() => { setOpen(true); setSelectedData(row) }}>Make Public</Button>}
+                          </StyledTableCell>
+                        </StyledTableRow>
+                      )) : <StyledTableCell align="left">No Data Found</StyledTableCell>}
+                    </TableBody>
+                  </Table>
+                </TableContainer>
+                :
+                <h2 className="secondaryHeading fw-bold" style={{ textAlign: 'center' }}>
+                  <span className="primaryText">No Data Found</span>
+                </h2>
+            }
+          </div>
         </div>
-        <CreateLifestoneModal
-          show={showModal}
-          modalHandler={handleCreateLifestone}
-          title="Create a Lifestone"
-          modalFor="createLifestone"
-        />
-        {
-          selectedData !== null && <UpdatePetsStoneModal
+      </div>
+      <CreatePetsLifstonesModal
+        show={showModal}
+        modalHandler={handleCreateLifestone}
+        title="Create a Lifestone"
+        modalFor="createLifestone"
+      />
+      {
+        selectedData !== null && <UpdatePetsStoneModal
           show={showEditModal}
-          modalHandler={handleUpdateLifestone}
+          modalHandler={()=>setShowEditModal(!showEditModal)}
           data={selectedData}
-          setData = {setSelectedData}
+          setData={setSelectedData}
           title="Edit a Lifestone"
           modalFor="editLifestone"
         />
-        }
-        
-      </div>
+      }
+      <Dialog open={open} onClose={() => setOpen(false)}>
+        <DialogTitle>Approve Status</DialogTitle>
+        <DialogContent>
+          Are you sure you want to make this public?
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={onApprove} color="primary">
+            Yes
+          </Button>
+          <Button onClick={() => setOpen(false)} color="primary">
+            No
+          </Button>
+
+        </DialogActions>
+      </Dialog>
+    </div>
   )
 }
 

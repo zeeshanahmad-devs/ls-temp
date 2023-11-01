@@ -12,6 +12,8 @@ import DeleteIcon from '@mui/icons-material/Delete';
 import { Button, Dialog, DialogContent, DialogTitle, TextField } from '@mui/material';
 import CreateUsers from './CreateUsers';
 import EditUsers from './EditUser';
+import { addUserByAdminApi } from '../../../api';
+import Cookies from 'js-cookie';
 const StyledTableCell = styled(TableCell)(({ theme }) => ({
     [`&.${tableCellClasses.head}`]: {
         backgroundColor: '#5bb4d6',
@@ -32,19 +34,25 @@ const StyledTableRow = styled(TableRow)(({ theme }) => ({
 }));
 function Users() {
 
-    const [users, setUsers] = useState(
-        JSON.parse(sessionStorage.getItem('users')) || []
-    );
+    // const [users, setUsers] = useState(
+    //     JSON.parse(sessionStorage.getItem('users')) || []
+    // );
+    const [users, setUsers] = useState([]);
     const [isEditing, setIsEditing] = useState(false);
     const [editedUser, setEditedUser] = useState(null);
     const [editedUserIndex, setEditedUserIndex] = useState(null);
     const [isAddingUser, setIsAddingUser] = useState(false);
     const [newUser, setNewUser] = useState({
-        fname: '',
-        lname: '',
+        firstName: '',
+        lastName: '',
         email: '',
-        phone: '',
+        role_id:'',
+        password: '',
+        retypePassword:'',
     });
+    const [errors,setErrors] = useState(null);
+
+    const token = Cookies.get("Token");
 
     const handleEditClick = (user, index) => {
         setIsEditing(true);
@@ -67,15 +75,18 @@ function Users() {
     };
     const addUser = (e) => {
         e.preventDefault();
+        // addUserByAdminApi(newUser,setErrors,token);
         const updatedUsers = [...users, newUser];
         setUsers(updatedUsers);
         sessionStorage.setItem('users', JSON.stringify(updatedUsers));
         setIsAddingUser(false);
         setNewUser({
-            fname: '',
-            lname: '',
+            firstName: '',
+            lastName: '',
             email: '',
-            phone: '',
+            role_id:'',
+            password: '',
+            retypePassword:'',
         });
     };
     return (
@@ -99,7 +110,6 @@ function Users() {
                                         <StyledTableCell>First Name</StyledTableCell>
                                         <StyledTableCell align="left">Last Name</StyledTableCell>
                                         <StyledTableCell align="left">Email</StyledTableCell>
-                                        <StyledTableCell align="left">Phone Contact</StyledTableCell>
                                         <StyledTableCell align="right">Actions</StyledTableCell>
                                     </TableRow>
                                 </TableHead>
@@ -109,7 +119,6 @@ function Users() {
                                             <StyledTableCell align="left">{row?.fname}</StyledTableCell>
                                             <StyledTableCell align="left" >{row?.lname}</StyledTableCell>
                                             <StyledTableCell align="left">{row?.email}</StyledTableCell>
-                                            <StyledTableCell align="left">{row?.phone}</StyledTableCell>
                                             <StyledTableCell align="left">
                                                 <div className='actionsButton'>
                                                     <EditIcon style={{ cursor: 'pointer', color: '#5bb4d6' }} onClick={() => handleEditClick(row, ind)} />
@@ -123,7 +132,7 @@ function Users() {
                             </Table>
                         </TableContainer>
                         :
-                        <h2 className="secondaryHeading fw-bold">
+                        <h2 className="secondaryHeading fw-bold" style={{textAlign:'center'}}>
                             <span className="primaryText">No Data Found</span>
                         </h2>
                     }

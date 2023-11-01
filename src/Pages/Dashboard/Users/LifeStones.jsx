@@ -75,7 +75,7 @@ const LifeStones = () => {
                       />
                     )
                   }) : 
-                  <h2 className="secondaryHeading fw-bold">
+                  <h2 className="secondaryHeading fw-bold" style={{textAlign:'center'}}>
                     <span className="primaryText">No Data Found</span>
                   </h2>
               }

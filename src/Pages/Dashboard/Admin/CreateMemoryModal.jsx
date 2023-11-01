@@ -8,7 +8,8 @@ const CreateMemoryModal = props => {
   const token = Cookies.get("Token");
   const [title, setTitle] = useState(null);
   const [description, setDescription] = useState(null);
-  const [image, setImage] = useState(null);
+  const [memoryCreation, setMemoryCreation] = useState(null)
+  const [display_image, setDisplayImage] = useState([]);
 
   const handleChangeField = (setState) => (e) => setState(e.target.value);
 
@@ -19,10 +20,13 @@ const CreateMemoryModal = props => {
       "type": props.title === 'Human' ? 'human' : 'pets',
       "lifestone_id": props.title === 'Human' ? props.selectedData?.human_id : props.selectedData?.pet_id,
       "title": title,
-      "description": description
+      "description": description,
+      "memory_creation": memoryCreation,
+      "display_image[]":display_image,
     }
-    createMemoryApi(body,token)
+    createMemoryApi(body, token)
   };
+
   return (
     <div className={`lsModal ${props.show ? 'showLsModal' : ''}`} onClick={props.modalHandler}>
       <div className='lsModalContent' onClick={e => e.stopPropagation()}>
@@ -68,6 +72,33 @@ const CreateMemoryModal = props => {
                 />
               </div>
               <div className="col-12 mb-3 mb-lg-4">
+                <label labelfor="description" className="form-label">
+                  Memory Creation
+                </label>
+                <input
+                  type="date"
+                  id="memoryCreation"
+                  name="memoryCreation"
+                  autoComplete="off"
+                  value={memoryCreation}
+                  onChange={handleChangeField(setMemoryCreation)}
+                  placeholder="Memory Creation"
+                  className="form-control"
+                />
+              </div>
+              <ImageUpload setDisplayImage={setDisplayImage} display_image={display_image}/>
+              {
+                display_image !== null && display_image?.original &&
+                <div className="col-12 mb-3 mb-md-4 profileImgUpload">
+                  <div className="lsUploadedImg">
+                    <img src={display_image?.original} alt="profile" />
+                    {/* <span className="uploadedLsPicture">
+                <XCircleFill />
+              </span> */}
+                  </div>
+                </div>
+              }
+              <div className="col-12 mb-3 mb-lg-4">
                 <label labelfor="human" className="form-label">
                   All {props.title}
                 </label>
@@ -79,7 +110,7 @@ const CreateMemoryModal = props => {
                     const selectedIndex = e.target.selectedIndex;
                     if (selectedIndex !== 0) {
                       const selectedData = props.data[selectedIndex - 1];
-                             props.handleClick(selectedData);
+                      props.handleClick(selectedData);
                     } else {
                       props.setSelectedData(null);
                     }
@@ -105,13 +136,12 @@ const CreateMemoryModal = props => {
                   )}
                 </select>
               </div>
-              <ImageUpload setImage={setImage} />
               <div className="col-12">
                 <button
                   className={`btnBase btnPrimary w-100 loginSubmitBtn mb-3 mb-lg-4 ${!title ||
-                      !description
-                      ? "btnDisabled"
-                      : ""
+                    !description || !memoryCreation
+                    ? "btnDisabled"
+                    : ""
                     }`}
                 >
                   Create Memory

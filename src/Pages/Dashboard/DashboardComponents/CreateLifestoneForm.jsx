@@ -24,7 +24,7 @@ const CreateLifestoneForm = ({onClose}) => {
   const [lsVeteran, setLsVeteran] = useState(false);
   const [countries, setCountries] = useState(null);
   const [myCountry, setMyCountry] = useState(null);
-  const [country_loc_id, setCountry_loc_id] = useState('1521');
+  const [country_loc_id, setCountry_loc_id] = useState(1521);
   const [getCountryErr, setGetCountryErr] = useState(null);
   const [locations, setLocations] = useState(null);
   const [subLocation, setSubLocation] = useState(null);
@@ -67,7 +67,9 @@ const CreateLifestoneForm = ({onClose}) => {
         },
       });
       setCountries(response.data.data);
+      setIsLocationLoading(false);
     } catch (err) {
+      setIsLocationLoading(false);
       if (!err.res) setGetCountryErr("Could not get countries list");
       else if (err.res?.status === 400)
         setGetCountryErr("Could not get countries list");
@@ -93,7 +95,7 @@ const CreateLifestoneForm = ({onClose}) => {
       name_of_cemetery,
       us_veteran,
       human_rank,
-      resting_place_loc_id,
+      resting_place_loc_id: resting_place_loc_id ?? locations[0].location_id 
     };
 
     const bodyPet = {
@@ -104,7 +106,7 @@ const CreateLifestoneForm = ({onClose}) => {
       gender,
       bio,
       breed,
-      resting_place_loc_id,
+      resting_place_loc_id: resting_place_loc_id ?? locations[0].location_id 
     };
     let End_Point;
     let payload;
@@ -118,11 +120,9 @@ const CreateLifestoneForm = ({onClose}) => {
     submitLifeStone(End_Point,payload,setLsFor,setLsVeteran,setCountries,setMyCountry,setCountry_loc_id,setGetCountryErr,setLocations,setSubLocation,setResting_place_loc_id,setName,setBreed,setDob,setDod,setGender,setBio,setObituary_cause,setPrefered_charities,setName_of_cemetery,setUs_veteran,setHuman_rank,onClose,token)
   };
 
-  // Life Cycles
-
-  useEffect(() => {
-    populateLocations(country_loc_id,setIsLocationLoading,setLocations,token);
-  }, []);
+  // useEffect(() => {
+  //   populateLocations(country_loc_id,setIsLocationLoading,setLocations,token);
+  // }, []);
 
   useEffect(() => {
     populateOptions();
@@ -197,6 +197,18 @@ const CreateLifestoneForm = ({onClose}) => {
     uploadImage(formData,token,setProfileImage);
   }
   useEffect(()=>{},[profileImage])
+  const handleCountryChange = (e)=>{
+    if(e.target.options[e.target.selectedIndex].id){
+      setCountry_loc_id(Number(e.target.options[e.target.selectedIndex].id));
+      setMyCountry(e.target.value);
+      populateLocations(e.target.options[e.target.selectedIndex].id,setIsLocationLoading,setLocations,token);
+    }else {
+      setLocations([]);
+    }
+  };
+  const handleCancelClick = ()=>{
+    populateLocations(country_loc_id,setIsLocationLoading,setLocations,token);
+  }
   // Jsx
   return (
     <div className="createLsWrapper">
@@ -230,10 +242,10 @@ const CreateLifestoneForm = ({onClose}) => {
               <input
                 id="clsPet"
                 type="radio"
-                defaultChecked
-                className="me-2"
-                name="family"
+                className="ms-3 me-2"
+                name="pet"
                 value="pet"
+                checked={lsFor == 'pet'}
                 style={{ cursor: "pointer" }}
               />
               <label htmlFor="clsPet" className="mb-1 paragraphStandard">
@@ -244,6 +256,7 @@ const CreateLifestoneForm = ({onClose}) => {
                 type="radio"
                 className="ms-3 me-2"
                 name="family"
+                checked={lsFor == 'person'}
                 value="person"
                 style={{ cursor: "pointer" }}
               />
@@ -257,7 +270,7 @@ const CreateLifestoneForm = ({onClose}) => {
             <div className="profileImgUpload">
               <div className="profileUploadImg">
                 <img
-                  src={profileImage ? profileImage?.original : (lsFor === "pet" ? lifestoneImg : sadGuy)}
+                  src={profileImage ? profileImage?.original : ( sadGuy)}
                   alt="profile"
                 />
                 <span className="uploadLsPicture">
@@ -280,7 +293,7 @@ const CreateLifestoneForm = ({onClose}) => {
           {/* name */}
           <div className="col-12 mb-3 mb-md-4">
             <label htmlFor="lsName" className="mb-1 paragraphStandard">
-              {lsFor === "pet" ? "Pet Name" : "Name"}
+              { "Name"}
             </label>
             <input
               id="lsName"
@@ -292,24 +305,6 @@ const CreateLifestoneForm = ({onClose}) => {
               onChange={(e) => setName(e.target.value)}
             />
           </div>
-          {/* breed */}
-          {lsFor === "pet" ? (
-            <div className="col-12 mb-3 mb-md-4">
-              <label htmlFor="petBreed" className="mb-1 paragraphStandard">
-                Pet Breed{" "}
-                <span className="primaryText">&#40;Optional&#41;</span>
-              </label>
-              <input
-                id="petName"
-                type="text"
-                className="form-control w-100 paragraphStandard"
-                name="breed"
-                placeholder="Golden Retriever"
-                value={breed}
-                onChange={(e) => setBreed(e.target.value)}
-              />
-            </div>
-          ) : null}
           {/* dob */}
           <div className="col-12 mb-3 mb-md-4">
             <label htmlFor="lsdob" className="mb-1 paragraphStandard">
@@ -474,6 +469,23 @@ const CreateLifestoneForm = ({onClose}) => {
               </div>
             </>
           ) : null}
+          {lsFor === "pet" ? (
+            <div className="col-12 mb-3 mb-md-4">
+              <label htmlFor="petBreed" className="mb-1 paragraphStandard">
+                Pet Breed{" "}
+                <span className="primaryText">&#40;Optional&#41;</span>
+              </label>
+              <input
+                id="petName"
+                type="text"
+                className="form-control w-100 paragraphStandard"
+                name="breed"
+                placeholder="Golden Retriever"
+                value={breed}
+                onChange={(e) => setBreed(e.target.value)}
+              />
+            </div>
+          ) : null}
           {/* resting place */}
           <div className="col-12 mb-3 mb-md-4">
             {/* <label htmlFor="lsRestingPlace" className="mb-1 paragraphStandard">Locate resting place</label> */}
@@ -488,11 +500,10 @@ const CreateLifestoneForm = ({onClose}) => {
               name="country"
               id="restplaceCountry"
               className="form-control findLocatoin"
-              onChange={(e) => {
-                setCountry_loc_id(e.target.options[e.target.selectedIndex].id);
-                setMyCountry(e.target.value);
+              onChange={(e) => {handleCountryChange(e);
               }}
             >
+              <option>Country of Restplace:</option>
               {countries != null ? (
                 countries.map((country, i) => (
                   <option
@@ -524,7 +535,9 @@ const CreateLifestoneForm = ({onClose}) => {
             >
               Location of Restplace:
             </label>
-            {isLocationLoading ? <div style={{textAlign:'center'}}><CircularProgress size={20}/></div> : <select
+            {isLocationLoading ? <div style={{textAlign:'center'}}><CircularProgress size={20}/></div> : 
+            <div style={{ position: 'relative' }}>
+            <select
               name="location"
               id="restplaceLocation"
               className="form-control findLocatoin"
@@ -556,7 +569,9 @@ const CreateLifestoneForm = ({onClose}) => {
                   </option>
                 </>
               )}
-            </select>}
+            </select>
+            {(locations !== null && locations.length > 0) &&  <XCircleFill style={{ position: 'absolute', right: '10px', top: '50%', transform: 'translateY(-50%)' }}  onClick={handleCancelClick}/>}
+            </div>}
 
 
             {/* <Dropdown

@@ -37,7 +37,7 @@ const SignIn = () => {
   // Auth
   let { setAuth } = useAuth();
 
-  const BASE_URL = "http://54.194.147.121:4040/";
+  // const BASE_URL ="https://api-beta.yourlifestone.com/";
 
   const navigate = useNavigate();
   const location = useLocation();
@@ -75,7 +75,7 @@ const SignIn = () => {
       setEmail("");
       setPassword("");
       setSuccess(res?.data.success);
-      navigate("/dashboard");
+      navigate("/");
     } catch (err) {
       console.log("ERROR", err.message);
       if (!err.res) setErrMsg(err.response?.data?.errors);

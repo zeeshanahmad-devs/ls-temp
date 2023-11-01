@@ -38,7 +38,7 @@ export default function UsersTable({rows}) {
           <TableRow>
             <StyledTableCell>Name</StyledTableCell>
             <StyledTableCell align="right">Level</StyledTableCell>
-            <StyledTableCell align="right">Actions</StyledTableCell>
+            {/* <StyledTableCell align="right">Actions</StyledTableCell> */}
           </TableRow>
         </TableHead>
         <TableBody>
@@ -48,13 +48,13 @@ export default function UsersTable({rows}) {
                 {row?.name}
               </StyledTableCell>
               <StyledTableCell align="right">{row?.level}</StyledTableCell>
-              <StyledTableCell align="right">
+              {/* <StyledTableCell align="right">
                 <div className='actionsButton'>
                 <EditIcon style={{cursor:'pointer', color:'#5bb4d6'}}/>
                 <div style={{width:'1px',background:'black'}}></div>
                 <DeleteIcon style={{cursor:'pointer', color:'#5bb4d6'}}/>
                 </div>
-              </StyledTableCell>
+              </StyledTableCell> */}
             </StyledTableRow>
           )) : <StyledTableCell align="right">No Data Found</StyledTableCell>}
         </TableBody>

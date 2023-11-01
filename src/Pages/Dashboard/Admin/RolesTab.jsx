@@ -27,16 +27,16 @@ function RolesTab() {
               <h4>
                 Roles List
               </h4>
-              <div>
+              {/* <div>
                 <Button variant="contained" onClick={handleCreateLifestone} style={{background:'#5bb4d6'}}>Add User</Button>
-              </div>
+              </div> */}
             </div>
             <div>
               {
                 isLoading ? <div style={{textAlign:'center'}}><CircularProgress/></div> : users && users !== null && users.length > 0 ?
                 <UsersTable rows={users}/>
                 : 
-                  <h2 className="secondaryHeading fw-bold">
+                  <h2 className="secondaryHeading fw-bold" style={{textAlign:'center'}}>
                     <span className="primaryText">No Data Found</span>
                   </h2>
               }

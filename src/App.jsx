@@ -29,6 +29,8 @@ import PetLIfestone from "./Pages/Dashboard/Users/PetLIfestone";
 import SuggestedLifestones from "./Pages/Dashboard/Users/SuggestedLifestones";
 import Missing from "./Pages/Missing";
 import Admin from "./Pages/Dashboard/Admin";
+import SearchListing from "./Pages/SearchListing";
+import DetailPage from "./Pages/DetailPage";
 
 function App() {
   const token = Cookies.get("Token");
@@ -42,6 +44,8 @@ function App() {
       <Route path="/" element={<RoutesLayout />}>
         {/* Public Routes */}
         <Route path="/" element={<HomeScreen />} />
+        <Route path="/list" element={<SearchListing />} />
+        <Route path="/detail/:type/:id" element={<DetailPage />} />
         <Route path="contact-us" element={<ContactUs />} />
         <Route path="about-us" element={<About />} />
         <Route path="comming-soon" element={<CommingSoon />} />

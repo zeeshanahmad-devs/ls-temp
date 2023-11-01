@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 // ICONS
 import { PlusCircleFill, XCircleFill } from 'react-bootstrap-icons';
-import { populateLocations, updateHumansapi, uploadImage } from '../../../api';
+import { fetchRelationships, populateLocations, updateHumansapi, uploadImage } from '../../../api';
 import sadGuy from "../../../Assets/img/sadGuy.jpg";
 import Cookies from 'js-cookie';
 import axios from "../../../Assets/Utils/api";
@@ -10,7 +10,7 @@ import ImageUpload from '../../../Components/UI/ImageUpload';
 
 const GET_COUNTRIES = "api/location/countries/";
 
-const UpdateLifestoneModal = ({modalHandler,show,data,setData}) => {
+const UpdateLifestoneModal = ({ modalHandler, show, data, setData }) => {
   const [lsFor, setLsFor] = useState("person");
   const [lsVeteran, setLsVeteran] = useState(false);
   const [countries, setCountries] = useState(null);
@@ -25,16 +25,22 @@ const UpdateLifestoneModal = ({modalHandler,show,data,setData}) => {
   const [isLocationLoading, setIsLocationLoading] = useState(false);
   const [profileImage, setProfileImage] = useState(null);
   const [profileImageSrc, setProfileImageSrc] = useState(null);
+  const [getRelationships, setRelationships] = useState(null);
+  const [loading, setLoading] = useState(false);
   const [image, setImage] = useState(null);
+  const [relation_id, setRelation_id] = useState(null);
+  const [errors, setErros] = useState(null);
+  const [display_image, setDisplayImage] = useState([]);
+  const [imagesUrl, setImageUrl] = useState([]);
+
   // Cookies
   const token = Cookies.get("Token");
   const handleCheckVeteran = (e) => {
     if (e.target.value === "yes") {
-      setData('us_veteran','yes')
+      setData('us_veteran', 'yes')
       setLsVeteran(true);
     } else setLsVeteran(false);
   };
-
   const populateOptions = async () => {
     setIsLocationLoading(true);
     try {
@@ -57,26 +63,37 @@ const UpdateLifestoneModal = ({modalHandler,show,data,setData}) => {
   // Life Cycles
 
   useEffect(() => {
-    populateLocations(country_loc_id, setIsLocationLoading, setLocations, token);
+    populateLocations(data?.resting_place_loc_id, setIsLocationLoading, setLocations, token);
   }, []);
 
   useEffect(() => {
     populateOptions();
+    fetchRelationships(setRelationships, setLoading, token)
   }, []);
-  const handleChange = (id,value)=>{
+  const handleChange = (id, value) => {
     setData({
       ...data,
-      [id]:value,
-  })
+      [id]: value,
+    })
   }
-  const handleImageUpload = (event) => {
-    const file = event.target.files[0];
-    setProfileImageSrc(event.target.result);
-    const formData = new FormData();
-    formData.append('image', file);
-    uploadImage(formData, token, setProfileImage);
+  // const handleImageUpload = (event) => {
+  //   const file = event.target.files[0];
+  //   setProfileImageSrc(event.target.result);
+  //   const formData = new FormData();
+  //   formData.append('image', file);
+  //   uploadImage(formData, token, setProfileImage);
+  // }
+
+  const handleImageUpload = (e) => {
+    const file = e.target.files
+    setProfileImage(file);
   }
   useEffect(() => { }, [profileImage]);
+
+  useEffect(() => {
+    const originalImageUrls = Object.values(data?.humanImages).map((item) => item[60].image_url)
+    setImageUrl(originalImageUrls);
+  }, [data?.humanImages])
 
   const handleSubmitLifestoneForm = (e) => {
     e.preventDefault();
@@ -93,10 +110,26 @@ const UpdateLifestoneModal = ({modalHandler,show,data,setData}) => {
       "name_of_cemetery": data?.name_of_cemetery,
       "us_veteran": data?.us_veteran,
       "human_rank": "Captain",
-      "resting_place_loc_id": data?.resting_place_loc_id
-    }
-    updateHumansapi(payload, token);
+      "resting_place_loc_id": data?.resting_place_loc_id,
+      relation_id,
+      "display_image[]": display_image,
+      'profile_image': profileImage[0]
+    };
+    updateHumansapi(payload, token, setErros);
   };
+  const handleCountryChange = (e) => {
+    if (e.target.options[e.target.selectedIndex].id) {
+      setCountry_loc_id(Number(e.target.options[e.target.selectedIndex].id));
+      setMyCountry(e.target.value);
+      populateLocations(e.target.options[e.target.selectedIndex].id, setIsLocationLoading, setLocations, token);
+    } else {
+      setLocations([]);
+    }
+  };
+  const handleCancelClick = () => {
+    handleChange("resting_place_loc_id", countries[0].location_id)
+    populateLocations(country_loc_id, setIsLocationLoading, setLocations, token);
+  }
   return (
     <div className={`lsModal ${show ? 'showLsModal' : ''}`}>
       <div className='lsModalContent'>
@@ -113,10 +146,16 @@ const UpdateLifestoneModal = ({modalHandler,show,data,setData}) => {
                 <div className="col-12 mb-3 mb-md-4">
                   <div className="profileImgUpload">
                     <div className="profileUploadImg">
-                      <img
-                        src={profileImage ? profileImage?.original : (sadGuy)}
+                      {/* <img
+                        // src={profileImage ? profileImage?.original : (sadGuy)}
                         alt="profile"
-                      />
+                      /> */}
+                      {data?.humanProfileImages && data.humanProfileImages[60]?.image_url !== null ? (
+                        <img src={data?.humanProfileImages[60]?.image_url} alt="profile" />
+                      ) : (
+                        <img src={sadGuy} alt="profile" />
+                      )}
+
                       <span className="uploadLsPicture">
                         <label className="uploadLsPicture" htmlFor="fileInput">
                           <PlusCircleFill />
@@ -146,7 +185,7 @@ const UpdateLifestoneModal = ({modalHandler,show,data,setData}) => {
                     name="name"
                     placeholder="Name"
                     value={data?.name}
-                    onChange={(e) => handleChange('name',e.target.value)}
+                    onChange={(e) => handleChange('name', e.target.value)}
                   />
                 </div>
                 <div className="col-12 mb-3 mb-md-4">
@@ -159,7 +198,7 @@ const UpdateLifestoneModal = ({modalHandler,show,data,setData}) => {
                     className="form-control w-100 paragraphStandard"
                     name="dob"
                     value={data?.dob}
-                    onChange={(e) => setData('dob',e.target.value)}
+                    onChange={(e) => handleChange('dob', e.target.value)}
                   />
                 </div>
                 {/* departure */}
@@ -174,7 +213,7 @@ const UpdateLifestoneModal = ({modalHandler,show,data,setData}) => {
                     className="form-control w-100 paragraphStandard"
                     name="dod"
                     value={data?.dod}
-                    onChange={(e) => setData('dod',e.target.value)}
+                    onChange={(e) => handleChange('dod', e.target.value)}
                   />
                 </div>
                 {/* gender */}
@@ -186,7 +225,7 @@ const UpdateLifestoneModal = ({modalHandler,show,data,setData}) => {
                     className="lsFormGender"
                     name="gender"
                     value={data?.gender}
-                    onChange={(e) => setData("gender",e.target.value)}
+                    onChange={(e) => handleChange("gender", e.target.value)}
                   >
                     <option></option>
                     <option>Male</option>
@@ -206,8 +245,45 @@ const UpdateLifestoneModal = ({modalHandler,show,data,setData}) => {
                     className="form-control"
                     placeholder="In the memory of..."
                     value={data?.bio}
-                    onChange={(e) => setData("bio",e.target.value)}
+                    onChange={(e) => handleChange("bio", e.target.value)}
                   ></textarea>
+                </div>
+                <div className="col-12 mb-3 mb-md-4">
+                  {/* <label htmlFor="lsRestingPlace" className="mb-1 paragraphStandard">Locate resting place</label> */}
+                  {/* <input id='lsRestingPlace' type='text' className="form-control w-100 paragraphStandard" name='lsRestingPlace' placeholder='https://www.google.com/maps/dir//408' /> */}
+                  <label
+                    htmlFor="relationship"
+                    className="mb-1 paragraphStandard"
+                  >
+                    RelationShip:
+                  </label>
+                  <select
+                    name="relationship"
+                    id="relationship"
+                    className="form-control findLocatoin"
+                    onChange={(e) => {
+                      setRelation_id(Number(e.target.options[e.target.selectedIndex].id))
+                    }}
+                  >
+                    <option value="">Select</option>
+                    {getRelationships != null ? (
+                      getRelationships.map((data, i) => (
+                        <option
+                          key={i}
+                          id={data.relationship_id}
+                          value={data.name}
+                        >
+                          {data.name}
+                        </option>
+                      ))
+                    ) : (
+                      <>
+                        <option id="" value="">
+                          No Data Found
+                        </option>
+                      </>
+                    )}
+                  </select>
                 </div>
                 {lsFor === "person" ? (
                   <>
@@ -224,7 +300,7 @@ const UpdateLifestoneModal = ({modalHandler,show,data,setData}) => {
                         className="form-control"
                         placeholder="In the memory of..."
                         value={data?.obituary_cause}
-                        onChange={(e) => setData("obituary_cause",e.target.value)}
+                        onChange={(e) => handleChange("obituary_cause", e.target.value)}
                       ></textarea>
                     </div>
                     {/* Charities */}
@@ -240,7 +316,7 @@ const UpdateLifestoneModal = ({modalHandler,show,data,setData}) => {
                         className="form-control"
                         placeholder="Edhi"
                         value={data?.prefered_charities}
-                        onChange={(e) => setData("prefered_charities",e.target.value)}
+                        onChange={(e) => handleChange("prefered_charities", e.target.value)}
                       ></textarea>
                     </div>
                     {/* Cemetery */}
@@ -254,7 +330,7 @@ const UpdateLifestoneModal = ({modalHandler,show,data,setData}) => {
                         className="form-control w-100 paragraphStandard"
                         name="name_of_cemetery"
                         value={data?.name_of_cemetery}
-                        onChange={(e) => setData("name_of_cemetery",e.target.value)}
+                        onChange={(e) => handleChange("name_of_cemetery", e.target.value)}
                       />
                     </div>
                     {/* Veteran */}
@@ -327,9 +403,7 @@ const UpdateLifestoneModal = ({modalHandler,show,data,setData}) => {
                     id="restplaceCountry"
                     className="form-control findLocatoin"
                     onChange={(e) => {
-                      setCountry_loc_id(e.target.options[e.target.selectedIndex].id);
-                      setData('country_loc_id',e.target.options[e.target.selectedIndex].id);
-                      setMyCountry(e.target.value);
+                      handleCountryChange(e)
                     }}
                   >
                     {countries != null ? (
@@ -363,50 +437,61 @@ const UpdateLifestoneModal = ({modalHandler,show,data,setData}) => {
                   >
                     Location of Restplace:
                   </label>
-                  {isLocationLoading ? <div style={{ textAlign: 'center' }}><CircularProgress size={20} /></div> : <select
-                    name="location"
-                    id="restplaceLocation"
-                    className="form-control findLocatoin"
-                    onChange={(e) => {
-                      const selectedOption = e.target.options[e.target.selectedIndex];
-                      const id = selectedOption.id;
-                      populateLocations(id, setIsLocationLoading, setLocations, token)
-                      setResting_place_loc_id(
-                        e.target.options[e.target.selectedIndex].id
-                      );
-                      setData("resting_place_loc_id",e.target.options[e.target.selectedIndex].id)
-                      setSubLocation(e.target.value);
-                    }}
-                  >
-                    {locations !== null && locations.length > 0 ? (
-                      locations.map((location, i) => (
-                        <option
-                          key={i}
-                          id={location.location_id}
-                          value={location.location_title}
-                        >
-                          {location.location_title}
+                  {isLocationLoading ? <div style={{ textAlign: 'center' }}><CircularProgress size={20} /></div> :
+                    <div style={{ position: 'relative' }}>
+                      <select
+                        name="location"
+                        id="restplaceLocation"
+                        className="form-control findLocatoin"
+                        onChange={(e) => {
+                          const selectedOption = e.target.options[e.target.selectedIndex];
+                          const id = selectedOption.id;
+                          populateLocations(id, setIsLocationLoading, setLocations, token)
+                          setResting_place_loc_id(
+                            e.target.options[e.target.selectedIndex].id
+                          );
+                          handleChange("resting_place_loc_id", e.target.options[e.target.selectedIndex].id)
+                          setSubLocation(e.target.value);
+                        }}
+                      >
+                        {locations !== null && locations.length > 0 ? (
+                          locations.map((location, i) => (
+                            <option
+                              key={i}
+                              id={location.location_id}
+                              value={location.location_title}
+                            >
+                              {location.location_title}
 
-                        </option>
-                      ))
-                    ) : (
-                      <>
-                        <option id="4" value="Garden Town">
-                          No Data Found
-                        </option>
-                      </>
-                    )}
-                  </select>}
+                            </option>
+                          ))
+                        ) : (
+                          <>
+                            <option id="4" value="Garden Town">
+                              No Data Found
+                            </option>
+                          </>
+                        )}
+                      </select>
+                      {(locations !== null && locations.length > 0) && <XCircleFill style={{ position: 'absolute', right: '10px', top: '50%', transform: 'translateY(-50%)' }} onClick={handleCancelClick} />}</div>}
                 </div>
-                <ImageUpload setImage={setImage} />
-                {
+                <ImageUpload setDisplayImage={setDisplayImage} />
+                {/* {
                   image !== null && image?.original &&
                   <div className="col-12 mb-3 mb-md-4 profileImgUpload">
                     <div className="lsUploadedImg">
                       <img src={image?.original} alt="profile" />
                     </div>
                   </div>
-                }
+                } */}
+                <div className="col-12 mb-3 mb-md-4 profileImgUpload">
+                  {
+                    imagesUrl && imagesUrl.map((url, index) => {
+                      return  <div className="lsUploadedImg"> <img src={url} key={index} alt=''/> </div>
+                    })
+                  }
+                </div>
+
                 <div className="col-12 mb-3 mb-md-4 lsPrivacySettings mt-4 mt-md-5">
                   <h5>Privacy Setting</h5>
                   <p className="paragraphStandard">
@@ -461,6 +546,7 @@ const UpdateLifestoneModal = ({modalHandler,show,data,setData}) => {
                     </label>
                   </div>
                 </div>
+                {errors && <div className="col-12 my-4" style={{ color: 'red' }}>{errors}</div>}
                 <div className="col-12">
                   <button className="btnBase btnPrimary w-100">
                     Update Lifestone

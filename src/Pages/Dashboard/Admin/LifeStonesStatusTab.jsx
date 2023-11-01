@@ -3,7 +3,7 @@ import { PlusCircleFill, XCircleFill } from 'react-bootstrap-icons'
 import CreateLifestoneModal from '../DashboardComponents/CreateLifestoneModal';
 import UpdateLifestoneModal from '../DashboardComponents/UpdateLifeStonesModal';
 import Cookies from 'js-cookie';
-import { deleteHumansapi, fetchHumans, fetchLifeStonesStatusUsers, updateHumansapi } from '../../../api';
+import { deleteHumansapi, fetchHumans, fetchLifeStonesStatusPets, fetchLifeStonesStatusUsers, updateHumansapi, changeStoneStatus } from '../../../api';
 import { CircularProgress, Dialog, DialogActions, DialogContent, DialogTitle } from '@mui/material';
 import { styled } from '@mui/material/styles';
 import Table from '@mui/material/Table';
@@ -36,7 +36,7 @@ const StyledTableRow = styled(TableRow)(({ theme }) => ({
   },
 }));
 
-function LifeStonesStatusTab({ title }) {
+const LifeStonesStatusTab = ({ title, type }) => {
   const [showModal, setShowModal] = useState(false);
   const [showEditModal, setShowEditModal] = useState(false);
   const [humanData, setHumanData] = useState(null);
@@ -44,6 +44,9 @@ function LifeStonesStatusTab({ title }) {
   const [selectedData, setSelectedData] = useState(null);
   const [open, setOpen] = useState(null);
   const [isButtonDisabled, setIsButtonDisabled] = useState(false);
+  const [selectedRow, setSelectedRow] = useState(null);
+  const [selectedAction, setSelectedAction] = useState(null)
+
   const token = Cookies.get("Token");
 
   const handleCreateLifestone = () => {
@@ -55,16 +58,27 @@ function LifeStonesStatusTab({ title }) {
   };
 
   useEffect(() => {
-    fetchLifeStonesStatusUsers(setHumanData, setIsloading, token, title);
-  }, []);
-  const handleClick = () => {
-    if (title == 'pending') {
-      return setOpen(true);
+    if (type == 'human') {
+      fetchLifeStonesStatusUsers(setHumanData, setIsloading, token, title);
+    } else {
+      fetchLifeStonesStatusPets(setHumanData, setIsloading, token, title);
     }
+  }, []);
+  const handleClick = (row, action) => {
+    setSelectedRow(row);
+    setSelectedAction(action)
+    return setOpen(true)
   }
-  const onApprove = ()=>{
-    setIsButtonDisabled(true);
-    setOpen(false);
+  const onApprove = (selectedRow, selectedAction) => {
+    const payload = {
+      "status": selectedAction
+    }
+    if (type === 'human') {
+      changeStoneStatus(selectedRow?.human_id, payload, setOpen, setIsButtonDisabled, token);
+    }
+    else {
+      changeStoneStatus(selectedRow?.pet_id, payload, setOpen, setIsButtonDisabled, token);
+    }
   }
   return (
     <div >
@@ -87,15 +101,20 @@ function LifeStonesStatusTab({ title }) {
                     <TableHead>
                       <TableRow>
                         <StyledTableCell>Name</StyledTableCell>
-                        <StyledTableCell align="left">Bio</StyledTableCell>
+                        <StyledTableCell align="left">Bio0000</StyledTableCell>
                         <StyledTableCell align="left">DOB</StyledTableCell>
                         <StyledTableCell align="left">DOD</StyledTableCell>
                         <StyledTableCell align="left">Gender</StyledTableCell>
-                        <StyledTableCell align="left">Cemetery</StyledTableCell>
-                        <StyledTableCell align="left">Obituary cause</StyledTableCell>
-                        <StyledTableCell align="left">Prefered charities</StyledTableCell>
-                        <StyledTableCell align="left">US veteran</StyledTableCell>
-                        <StyledTableCell align="right">Actions</StyledTableCell>
+                        {type === 'human' && <> <StyledTableCell align="left">Cemetery</StyledTableCell>
+                          <StyledTableCell align="left">Obituary cause</StyledTableCell>
+                          <StyledTableCell align="left">Prefered charities</StyledTableCell>
+                          <StyledTableCell align="left">US veteran</StyledTableCell></>
+                        }
+                        {
+                          type === 'pets' && <StyledTableCell align="left">Breed</StyledTableCell>
+                        }
+                        <StyledTableCell align="right">Stauts</StyledTableCell>
+                        <StyledTableCell align="center">Actions</StyledTableCell>
                       </TableRow>
                     </TableHead>
                     <TableBody>
@@ -106,14 +125,36 @@ function LifeStonesStatusTab({ title }) {
                           <StyledTableCell align="left">{row?.dob}</StyledTableCell>
                           <StyledTableCell align="left">{row?.dod}</StyledTableCell>
                           <StyledTableCell align="left">{row?.gender}</StyledTableCell>
-                          <StyledTableCell align="left">{row?.name_of_cemetery}</StyledTableCell>
-                          <StyledTableCell align="left">{row?.obituary_cause}</StyledTableCell>
-                          <StyledTableCell align="left">{row?.prefered_charities}</StyledTableCell>
-                          <StyledTableCell align="left">{row?.us_veteran}</StyledTableCell>
+                          {type === 'human' && <> <StyledTableCell align="left">{row?.name_of_cemetery}</StyledTableCell>
+                            <StyledTableCell align="left">{row?.obituary_cause}</StyledTableCell>
+                            <StyledTableCell align="left">{row?.prefered_charities}</StyledTableCell>
+                            <StyledTableCell align="left">{row?.us_veteran}</StyledTableCell></>}
+                          {
+                            type === 'pets' && <StyledTableCell align="left">{row?.breed}</StyledTableCell>
+                          }
+                          <StyledTableCell align="left">{row?.stone_status}</StyledTableCell>
                           <StyledTableCell align="left">
-                            <div className='actionsButton'>
-                              <Button variant='contained' disabled={( isButtonDisabled)} style={{ background: title == 'pending' ? '#5cb491' : '' }} onClick={handleClick}>{title == 'pending' ? 'Approve' : 'Completed'}</Button>
-                            </div>
+                            {
+                              title === 'in-review' &&
+                              (<div className='actionsButton'>
+                                <Button variant='contained' disabled={(isButtonDisabled)} style={{ background: title === 'pending' ? '#5cb491' : '' }} onClick={() => handleClick(row, "approved")}>Approve</Button>
+                                <Button variant='contained' disabled={(isButtonDisabled)} style={{ background: title === 'pending' ? '#5cb491' : '' }} onClick={() => handleClick(row, "rejected")}>Reject</Button>
+                              </div>)
+                            }
+                            {
+                              title === 'approved' && (
+                                <div className='actionsButton'>
+                                  <Button variant='contained' disabled={(isButtonDisabled)} onClick={() => handleClick(row, "rejected")}>Reject</Button>
+                                </div>
+                              )
+                            }
+                            {
+                              title === 'rejected' && (
+                                <div className='actionsButton'>
+                                  <Button variant='contained' disabled={(isButtonDisabled)} onClick={() => handleClick(row, "approved")}>Approve</Button>
+                                </div>
+                              )
+                            }
                           </StyledTableCell>
                         </StyledTableRow>
                       )) : <StyledTableCell align="left">No Data Found</StyledTableCell>}
@@ -121,7 +162,7 @@ function LifeStonesStatusTab({ title }) {
                   </Table>
                 </TableContainer>
                 :
-                <h2 className="secondaryHeading fw-bold">
+                <h2 className="secondaryHeading fw-bold" style={{ textAlign: 'center' }}>
                   <span className="primaryText">No Data Found</span>
                 </h2>
             }
@@ -157,17 +198,17 @@ function LifeStonesStatusTab({ title }) {
           </div>
         </div>
       </div> */}
-      <Dialog open={open} onClose={()=>setOpen(false)}>
-        <DialogTitle>Approve Status</DialogTitle>
+      <Dialog open={open} onClose={() => setOpen(false)}>
+        <DialogTitle> {selectedAction === 'approved' ? 'Approve' : 'Reject'} Status</DialogTitle>
         <DialogContent>
-          Are you sure you want to approve the status:
+          Are you sure you want to {selectedAction === 'approved' ? 'Approve' : 'Reject'} the status:
         </DialogContent>
         <DialogActions>
-          <Button onClick={()=>setOpen(false)} color="primary">
+          <Button onClick={() => setOpen(false)} color="primary">
             Cancel
           </Button>
-          <Button onClick={onApprove} color="primary">
-            Approve
+          <Button onClick={() => onApprove(selectedRow, selectedAction)} color="primary">
+            {selectedAction === 'approved' ? 'Approve' : 'Reject'}
           </Button>
         </DialogActions>
       </Dialog>
