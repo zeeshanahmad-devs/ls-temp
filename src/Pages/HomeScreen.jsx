@@ -21,7 +21,8 @@ import {
 import { Link } from "react-router-dom";
 
 import Cookies from "js-cookie";
-import SearchFilter from "./SearchFilter";
+// import SearchFilter from "./SearchFilter";
+import SearchFilter from "./Dashboard/DashboardComponents/SearchFilter";
 
 // COMPONENT FUNCTION
 const HomeScreen = () => {
@@ -113,10 +114,6 @@ const HomeScreen = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const handleSearch = () => {
-      const searchParams = `?name=${name}&type=${type}&dob=${dob}&dod=${dod}&countryRestPlace=${countryRestPlace}&restplace=${restplace}`;
-      return `/list${searchParams}`;
-  };
   return (
     <div>
       {/* Header */}

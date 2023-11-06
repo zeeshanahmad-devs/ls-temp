@@ -48,7 +48,7 @@ function FamilyTab({ memoryTitle }) {
     const [updatedData, setUpdatedData] = useState(null);
     const [open, setOpen] = useState(false);
     const [currentPage, setCurrentPage] = useState(0);
-    const itemsPerPage = 2;
+    const itemsPerPage = 5;
 
     const [familyMember, setFamilyMembers] = useState([]);
 

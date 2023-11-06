@@ -9,9 +9,11 @@ import SignInUpFooter from "../Layouts/Footer/SignInUpFooter";
 import NavBar from "../Layouts/Header/NavBar";
 import { useNavigate } from "react-router-dom";
 
-const EMAIL_REGEX =
-  /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*$/;
-const PWD_REGEX = /^[a-zA-Z0-9]+$/;
+// const EMAIL_REGEX =/^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*$/;
+// const PASSWORD_REGEX = /^[a-zA-Z0-9]+$/;
+const EMAIL_REGEX = /^[a-zA-Z0-9._%+-]+@[a-zA-Z.-]+\.[a-zA-Z]{2,}$/;
+const PASSWORD_REGEX = /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,}$/;
+const NAME_REGEX = /^[A-Za-z\s]+$/;
 const END_POINT = "api/users/";
 
 const Register = () => {
@@ -42,6 +44,8 @@ const Register = () => {
   const [success, setSuccess] = useState(false);
   const [successMsg, setSuccessMsg] = useState("Success");
 
+  const [validFname, setValidFname] = useState(false);
+  const [validLname, setValidLname] = useState(false);
   const navigate = useNavigate();
   // Handlers
   const handleChangeField = (setState) => (e) => setState(e.target.value);
@@ -49,7 +53,7 @@ const Register = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     const v1 = EMAIL_REGEX.test(email);
-    const v2 = PWD_REGEX.test(password);
+    const v2 = PASSWORD_REGEX.test(password);
 
     if (!v1 || !v2) {
       setErrMsg("Invalid Entry");
@@ -69,7 +73,7 @@ const Register = () => {
           "Content-Type": "application/json",
         },
       });
-      sessionStorage.setItem('email',email)
+      sessionStorage.setItem('email', email)
       navigate('/enter-code');
     } catch (err) {
       console.log("Error", err);
@@ -88,7 +92,7 @@ const Register = () => {
   }, [email]);
 
   useEffect(() => {
-    setPasswordValid(PWD_REGEX.test(password));
+    setPasswordValid(PASSWORD_REGEX.test(password));
     setConfirmPasswordValid(password === retypePassword);
   }, [password, retypePassword]);
 
@@ -99,6 +103,14 @@ const Register = () => {
   useEffect(() => {
     setSuccess(false);
   }, [firstName, lastName, email, password, retypePassword]);
+
+  useEffect(() => {
+    setValidFname(NAME_REGEX.test(firstName));
+  }, [firstName]);
+
+  useEffect(() => {
+    setValidLname(NAME_REGEX.test(lastName));
+  }, [lastName]);
 
   // Jsx
   return (
@@ -134,13 +146,20 @@ const Register = () => {
                     <input
                       type="text"
                       id="firstName"
-                      ref={emailRef}
                       name="firstName"
                       placeholder="First Name"
                       className="form-control"
                       value={firstName}
                       onChange={handleChangeField(setFirstName)}
                     />
+                    <p
+                      id="fname"
+                      className={
+                        ( !validFname && firstName ) ? "instructions" : "offscreen"
+                      }
+                    >
+                     First  Name should contain only alphabets and spaces
+                    </p>
                   </div>
                   <div className="col-12 col-md-6 mb-3 mb-lg-4">
                     <label labelfor="lastName" className="form-label">
@@ -155,6 +174,14 @@ const Register = () => {
                       placeholder="Last Name"
                       className="form-control"
                     />
+                    <p
+                      id="fname"
+                      className={
+                        ( !validLname && lastName) ? "instructions" : "offscreen"
+                      }
+                    >
+                     Last Name should contain only alphabets and spaces
+                    </p>
                   </div>
                   <div className="col-12 mb-3 mb-lg-4">
                     <label labelfor="loginEmail" className="form-label">
@@ -171,6 +198,7 @@ const Register = () => {
                       </span>
                     </label>
                     <input
+                      ref={emailRef}
                       type="email"
                       id="loginEmail"
                       name="email"
@@ -231,15 +259,16 @@ const Register = () => {
                       <FaInfoCircle />
                       8 to 24 characters.
                       <br />
-                      Must include uppercase and lowercase letters, a number and
-                      a special character.
+                      Must include uppercase and lowercase letters, a number 
+                      {/* and
+                      a special character. */}
                       <br />
-                      Allowed special characters:{" "}
+                      {/* Allowed special characters:{" "}
                       <span aria-label="exclamation mark">&#33;</span>{" "}
                       <span aria-label="at symbol">&#64;</span>{" "}
                       <span aria-label="hashtag">&#35;</span>{" "}
                       <span aria-label="dollar sign">&#36;</span>{" "}
-                      <span aria-label="percent">&#37;</span>
+                      <span aria-label="percent">&#37;</span> */}
                     </p>
                   </div>
                   <div className="col-12 mb-3 mb-lg-4">
@@ -280,8 +309,8 @@ const Register = () => {
                       id="confirmPassNote"
                       className={
                         !confirmPasswordValid &&
-                        retypePassword &&
-                        confirmPasswordFocus
+                          retypePassword &&
+                          confirmPasswordFocus
                           ? "instructions"
                           : "offscreen"
                       }
@@ -321,15 +350,14 @@ const Register = () => {
                   </div>
                   <div className="col-12">
                     <button
-                      className={`btnBase btnPrimary w-100 loginSubmitBtn mb-3 mb-lg-4 ${
-                        !email ||
+                      className={`btnBase btnPrimary w-100 loginSubmitBtn mb-3 mb-lg-4 ${!email ||
                         !password ||
                         !retypePassword ||
                         !firstName ||
                         !lastName
-                          ? "btnDisabled"
-                          : ""
-                      }`}
+                        ? "btnDisabled"
+                        : ""
+                        }`}
                     >
                       Sign Up
                     </button>

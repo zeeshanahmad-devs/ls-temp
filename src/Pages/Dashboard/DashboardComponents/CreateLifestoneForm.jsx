@@ -7,18 +7,19 @@ import lifestoneImg from "../../../Assets/img/tanDog.jpg";
 import Cookies from "js-cookie";
 import { PlusCircleFill, XCircleFill } from "react-bootstrap-icons";
 import { CircularProgress } from "@mui/material";
-import { populateLocations, submitLifeStone, uploadImage } from "../../../api";
+import { populateLocations, populateOptions, submitLifeStone, uploadImage } from "../../../api";
 import Button from "@mui/material/Button";
 import ArrowRight from "@mui/icons-material/ArrowRight";
 import { Dropdown, DropdownMenuItem, DropdownNestedMenuItem } from "../../../Components/UI/DropDown";
 import ImageUpload from "../../../Components/UI/ImageUpload";
+import { toast } from 'react-toastify';
 
 const GET_COUNTRIES = "api/location/countries/";
 const HUMAN = "api/human/";
 const PET = "api/pet/";
 
 // COMPONENT FUNCTION
-const CreateLifestoneForm = ({onClose}) => {
+const CreateLifestoneForm = ({ onClose }) => {
   // States
   const [lsFor, setLsFor] = useState("pet");
   const [lsVeteran, setLsVeteran] = useState(false);
@@ -40,7 +41,7 @@ const CreateLifestoneForm = ({onClose}) => {
   const [name_of_cemetery, setName_of_cemetery] = useState("");
   const [us_veteran, setUs_veteran] = useState("No");
   const [human_rank, setHuman_rank] = useState("");
-  const [isLocationLoading, setIsLocationLoading ] = useState(false);
+  const [isLocationLoading, setIsLocationLoading] = useState(false);
   const [subLocations, setSubLocations] = useState(null);
   const [profileImage, setProfileImage] = useState(null);
   const [profileImageSrc, setProfileImageSrc] = useState(null);
@@ -58,31 +59,28 @@ const CreateLifestoneForm = ({onClose}) => {
     } else setLsVeteran(false);
   };
 
-  const populateOptions = async () => {
-    setIsLocationLoading(true);
-    try {
-      const response = await axios.get(GET_COUNTRIES, {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      });
-      setCountries(response.data.data);
-      setIsLocationLoading(false);
-    } catch (err) {
-      setIsLocationLoading(false);
-      if (!err.res) setGetCountryErr("Could not get countries list");
-      else if (err.res?.status === 400)
-        setGetCountryErr("Could not get countries list");
-      else if (err.res?.status === 401)
-        setGetCountryErr("Could not get countries list");
-      else setGetCountryErr("Could not get countries list");
-      // countryErrRef.current.focus();
-    }
-  };
-
-
   const handleSubmitLifestoneForm = (e) => {
     e.preventDefault();
+    const isHuman = lsFor !== "pet";
+    const anyFieldEmpty = isHuman
+      ? !name || !country_loc_id || !dob || !dod || !gender || !bio || !resting_place_loc_id || !resting_place_loc_id?.length
+      : !name || !country_loc_id || !dob || !dod || !gender || !bio || !resting_place_loc_id || !breed || !resting_place_loc_id?.length;
+
+    if (anyFieldEmpty) {
+      toast.error("All fields are required", {
+        position: "top-right",
+        autoClose: 5000,
+        hideProgressBar: false,
+        newestOnTop: false,
+        closeOnClick: true,
+        rtl: false,
+        pauseOnFocusLoss: true,
+        draggable: true,
+        pauseOnHover: true,
+        theme: "light"
+      });
+      return;
+    }
     const bodyHuman = {
       name,
       country_loc_id,
@@ -95,7 +93,7 @@ const CreateLifestoneForm = ({onClose}) => {
       name_of_cemetery,
       us_veteran,
       human_rank,
-      resting_place_loc_id: resting_place_loc_id ?? locations[0].location_id 
+      resting_place_loc_id: resting_place_loc_id ?? locations[0].location_id
     };
 
     const bodyPet = {
@@ -106,7 +104,7 @@ const CreateLifestoneForm = ({onClose}) => {
       gender,
       bio,
       breed,
-      resting_place_loc_id: resting_place_loc_id ?? locations[0].location_id 
+      resting_place_loc_id: resting_place_loc_id ?? locations[0].location_id
     };
     let End_Point;
     let payload;
@@ -117,7 +115,7 @@ const CreateLifestoneForm = ({onClose}) => {
       End_Point = HUMAN;
       payload = bodyHuman;
     }
-    submitLifeStone(End_Point,payload,setLsFor,setLsVeteran,setCountries,setMyCountry,setCountry_loc_id,setGetCountryErr,setLocations,setSubLocation,setResting_place_loc_id,setName,setBreed,setDob,setDod,setGender,setBio,setObituary_cause,setPrefered_charities,setName_of_cemetery,setUs_veteran,setHuman_rank,onClose,token)
+    submitLifeStone(End_Point, payload, setLsFor, setLsVeteran, setCountries, setMyCountry, setCountry_loc_id, setGetCountryErr, setLocations, setSubLocation, setResting_place_loc_id, setName, setBreed, setDob, setDod, setGender, setBio, setObituary_cause, setPrefered_charities, setName_of_cemetery, setUs_veteran, setHuman_rank, onClose, token)
   };
 
   // useEffect(() => {
@@ -125,89 +123,89 @@ const CreateLifestoneForm = ({onClose}) => {
   // }, []);
 
   useEffect(() => {
-    populateOptions();
+    populateOptions(setIsLocationLoading,setCountries,setGetCountryErr,token);
   }, []);
 
-  const menuItems = ()=>{
+  const menuItems = () => {
     let items = [];
-      locations && locations?.length>0 &&
-      locations.map((location,ind)=>{
-          items.push(<DropdownNestedMenuItem
-            label={location.location_title}
-            key={ind}
-            rightIcon={null}
-            menu={[
-              <DropdownMenuItem
-                onClick={() => {
-                  console.log("clicked");
+    locations && locations?.length > 0 &&
+      locations.map((location, ind) => {
+        items.push(<DropdownNestedMenuItem
+          label={location.location_title}
+          key={ind}
+          rightIcon={null}
+          menu={[
+            <DropdownMenuItem
+              onClick={() => {
+                console.log("clicked");
+              }}
+            >
+              Document
+            </DropdownMenuItem>,
+            <DropdownMenuItem>
+              <Button
+                component="label"
+                sx={{
+                  color: "#000",
+                  textTransform: "none",
+                  fontSize: "1rem"
                 }}
+                variant="text"
               >
-                Document
-              </DropdownMenuItem>,
-              <DropdownMenuItem>
-                <Button
-                  component="label"
-                  sx={{
-                    color: "#000",
-                    textTransform: "none",
-                    fontSize: "1rem"
-                  }}
-                  variant="text"
-                >
-                  From Markdown file
-                  <input
-                    id="mdInput"
-                    type="file"
-                    accept={`.md`}
-                    hidden
-                    onChange={(e) => {}}
-                  />
-                </Button>
-              </DropdownMenuItem>,
-              <DropdownMenuItem>
-                <Button
-                  component="label"
-                  sx={{
-                    color: "#000",
-                    textTransform: "none",
-                    fontSize: "1rem"
-                  }}
-                  variant="text"
-                >
-                  From HTML file
-                  <input
-                    id="mdInput"
-                    type="file"
-                    accept={`.html`}
-                    hidden
-                    onChange={(e) => {}}
-                  />
-                </Button>
-              </DropdownMenuItem>
-            ]}
-          />)
+                From Markdown file
+                <input
+                  id="mdInput"
+                  type="file"
+                  accept={`.md`}
+                  hidden
+                  onChange={(e) => { }}
+                />
+              </Button>
+            </DropdownMenuItem>,
+            <DropdownMenuItem>
+              <Button
+                component="label"
+                sx={{
+                  color: "#000",
+                  textTransform: "none",
+                  fontSize: "1rem"
+                }}
+                variant="text"
+              >
+                From HTML file
+                <input
+                  id="mdInput"
+                  type="file"
+                  accept={`.html`}
+                  hidden
+                  onChange={(e) => { }}
+                />
+              </Button>
+            </DropdownMenuItem>
+          ]}
+        />)
       })
-      return items;
+    return items;
   }
   const handleImageUpload = (event) => {
     const file = event.target.files[0];
     setProfileImageSrc(event.target.result);
     const formData = new FormData();
     formData.append('image', file);
-    uploadImage(formData,token,setProfileImage);
+    uploadImage(formData, token, setProfileImage);
   }
-  useEffect(()=>{},[profileImage])
-  const handleCountryChange = (e)=>{
-    if(e.target.options[e.target.selectedIndex].id){
+  useEffect(() => { }, [profileImage])
+  const handleCountryChange = (e) => {
+    if (e.target.options[e.target.selectedIndex].id) {
       setCountry_loc_id(Number(e.target.options[e.target.selectedIndex].id));
       setMyCountry(e.target.value);
-      populateLocations(e.target.options[e.target.selectedIndex].id,setIsLocationLoading,setLocations,token);
-    }else {
+      populateLocations(e.target.options[e.target.selectedIndex].id, setIsLocationLoading, setLocations, token);
+    } else {
       setLocations([]);
     }
   };
-  const handleCancelClick = ()=>{
-    populateLocations(country_loc_id,setIsLocationLoading,setLocations,token);
+  const handleCancelClick = () => {
+    populateLocations(country_loc_id, setIsLocationLoading, setLocations, token);
   }
   // Jsx
   return (
@@ -270,19 +268,19 @@ const CreateLifestoneForm = ({onClose}) => {
             <div className="profileImgUpload">
               <div className="profileUploadImg">
                 <img
-                  src={profileImage ? profileImage?.original : ( sadGuy)}
+                  src={profileImage ? profileImage?.original : (sadGuy)}
                   alt="profile"
                 />
                 <span className="uploadLsPicture">
                   <label className="uploadLsPicture" htmlFor="fileInput">
-                        <PlusCircleFill />
+                    <PlusCircleFill />
                   </label>
                   <input
                     type="file"
                     id="fileInput"
-                    style={{display:'none'}}
+                    style={{ display: 'none' }}
                     onChange={handleImageUpload}
-          />
+                  />
                 </span>
               </div>
               <span className="ms-2 ms-sm-3 paragraphStandard">
@@ -293,7 +291,7 @@ const CreateLifestoneForm = ({onClose}) => {
           {/* name */}
           <div className="col-12 mb-3 mb-md-4">
             <label htmlFor="lsName" className="mb-1 paragraphStandard">
-              { "Name"}
+              {"Name"}
             </label>
             <input
               id="lsName"
@@ -500,7 +498,8 @@ const CreateLifestoneForm = ({onClose}) => {
               name="country"
               id="restplaceCountry"
               className="form-control findLocatoin"
-              onChange={(e) => {handleCountryChange(e);
+              onChange={(e) => {
+                handleCountryChange(e);
               }}
             >
               <option>Country of Restplace:</option>
@@ -535,43 +534,43 @@ const CreateLifestoneForm = ({onClose}) => {
             >
               Location of Restplace:
             </label>
-            {isLocationLoading ? <div style={{textAlign:'center'}}><CircularProgress size={20}/></div> : 
-            <div style={{ position: 'relative' }}>
-            <select
-              name="location"
-              id="restplaceLocation"
-              className="form-control findLocatoin"
-              onChange={(e) => {
-                const selectedOption = e.target.options[e.target.selectedIndex];
-                const id = selectedOption.id;
-                populateLocations(id,setIsLocationLoading,setLocations,token)
-                setResting_place_loc_id(
-                  e.target.options[e.target.selectedIndex].id
-                );
-                setSubLocation(e.target.value);
-              }}
-            >
-              {locations !== null && locations.length > 0 ? (
-                locations.map((location, i) => (
-                  <option
-                    key={i}
-                    id={location.location_id}
-                    value={location.location_title}
-                  >
-                    {location.location_title}
-                    
-                  </option>
-                ))
-              ) : (
-                <>
-                  <option id="4" value="Garden Town">
-                    No Data Found
-                  </option>
-                </>
-              )}
-            </select>
-            {(locations !== null && locations.length > 0) &&  <XCircleFill style={{ position: 'absolute', right: '10px', top: '50%', transform: 'translateY(-50%)' }}  onClick={handleCancelClick}/>}
-            </div>}
+            {isLocationLoading ? <div style={{ textAlign: 'center' }}><CircularProgress size={20} /></div> :
+              <div style={{ position: 'relative' }}>
+                <select
+                  name="location"
+                  id="restplaceLocation"
+                  className="form-control findLocatoin"
+                  onChange={(e) => {
+                    const selectedOption = e.target.options[e.target.selectedIndex];
+                    const id = selectedOption.id;
+                    populateLocations(id, setIsLocationLoading, setLocations, token)
+                    setResting_place_loc_id(
+                      e.target.options[e.target.selectedIndex].id
+                    );
+                    setSubLocation(e.target.value);
+                  }}
+                >
+                  {locations !== null && locations.length > 0 ? (
+                    locations.map((location, i) => (
+                      <option
+                        key={i}
+                        id={location.location_id}
+                        value={location.location_title}
+                      >
+                        {location.location_title}
+
+                      </option>
+                    ))
+                  ) : (
+                    <>
+                      <option id="4" value="Garden Town">
+                        No Data Found
+                      </option>
+                    </>
+                  )}
+                </select>
+                {(locations !== null && locations.length > 0) && <XCircleFill style={{ position: 'absolute', right: '10px', top: '50%', transform: 'translateY(-50%)' }} onClick={handleCancelClick} />}
+              </div>}
 
 
             {/* <Dropdown
@@ -591,18 +590,18 @@ const CreateLifestoneForm = ({onClose}) => {
               name="lsUploadImg"
             />
           </div> */}
-          <ImageUpload setImage={setImage}/>
+          <ImageUpload setImage={setImage} />
           {/* Image Uploaded */}
           {
-            image !== null && image?.original && 
+            image !== null && image?.original &&
             <div className="col-12 mb-3 mb-md-4 profileImgUpload">
-            <div className="lsUploadedImg">
-              <img src={image?.original} alt="profile" />
-              {/* <span className="uploadedLsPicture">
+              <div className="lsUploadedImg">
+                <img src={image?.original} alt="profile" />
+                {/* <span className="uploadedLsPicture">
                 <XCircleFill />
               </span> */}
+              </div>
             </div>
-          </div>
           }
           {/* Privary Setting */}
           <div className="col-12 mb-3 mb-md-4 lsPrivacySettings mt-4 mt-md-5">

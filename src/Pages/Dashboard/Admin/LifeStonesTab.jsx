@@ -15,6 +15,7 @@ import { Button } from '@mui/material';
 import EditIcon from '@mui/icons-material/Edit';
 import DeleteIcon from '@mui/icons-material/Delete';
 import CreateHumanStonesModal from '../DashboardComponents/CreateHumanStonesModal';
+import Pagination from './Pagination';
 
 const StyledTableCell = styled(TableCell)(({ theme }) => ({
   [`&.${tableCellClasses.head}`]: {
@@ -42,28 +43,35 @@ function LifeStonesTab() {
   const [isLoading, setIsloading] = useState(false);
   const [selectedData, setSelectedData] = useState(null);
   const [open, setOpen] = useState(false);
+  const [currentPage, setCurrentPage] = useState(0);
+  const itemsPerPage = 5;
   const token = Cookies.get("Token");
 
   const handleCreateLifestone = () => {
     setShowModal(!showModal);
   };
-  const show=()=>{setShowEditModal(!showEditModal);}
+  const show = () => { setShowEditModal(!showEditModal); }
 
   const handleUpdateLifestone = (data) => {
-    fetchSingleHumans(data?.human_id,setSelectedData, setIsloading, token,show)
+    fetchSingleHumans(data?.human_id, setSelectedData, setIsloading, token, show)
   };
 
   useEffect(() => {
     fetchHumans(setHumanData, setIsloading, token);
   }, []);
 
-  const onApprove = ()=>{
+  const onApprove = () => {
     const payload = {
-      type:'human',
-      is_public:1 
+      type: 'human',
+      is_public: 1
     }
-    updateProfilePublic(selectedData?.human_id,payload,token,setOpen)
+    updateProfilePublic(selectedData?.human_id, payload, token, setOpen)
   }
+  const handlePageClick = (data) => {
+    setCurrentPage(data.selected);
+  };
+  const offset = currentPage * itemsPerPage;
+  const currentItems = humanData?.slice(offset, offset + itemsPerPage);
   return (
     <div >
       <div className="bg-white m-5 overflow-hiddne">
@@ -80,53 +88,56 @@ function LifeStonesTab() {
           <div>
             {
               isLoading ? <div style={{ textAlign: 'center' }}> <CircularProgress /></div> : humanData && humanData != null && humanData.length > 0 ?
-                <TableContainer component={Paper} style={{ marginBottom: '20px' }}>
-                  <Table aria-label="customized table">
-                    <TableHead>
-                      <TableRow>
-                        <StyledTableCell>Name</StyledTableCell>
-                        <StyledTableCell align="left">Bio</StyledTableCell>
-                        <StyledTableCell align="left">DOB</StyledTableCell>
-                        <StyledTableCell align="left">DOD</StyledTableCell>
-                        <StyledTableCell align="left">Gender</StyledTableCell>
-                        <StyledTableCell align="left">Cemetery</StyledTableCell>
-                        <StyledTableCell align="left">Obituary cause</StyledTableCell>
-                        <StyledTableCell align="left">Prefered charities</StyledTableCell>
-                        <StyledTableCell align="left">US veteran</StyledTableCell>
-                        <StyledTableCell align="left">Status</StyledTableCell>
-                        <StyledTableCell align="right">Actions</StyledTableCell>
-                        <StyledTableCell align="left">Profile</StyledTableCell>
-                      </TableRow>
-                    </TableHead>
-                    <TableBody>
-                      {humanData && humanData.length > 0 ? humanData.map((row) => (
-                        <StyledTableRow key={row?.human_id}>
-                          <StyledTableCell align="left">{row?.name}</StyledTableCell>
-                          <StyledTableCell align="left" >{row?.bio}</StyledTableCell>
-                          <StyledTableCell align="left">{row?.dob}</StyledTableCell>
-                          <StyledTableCell align="left">{row?.dod}</StyledTableCell>
-                          <StyledTableCell align="left">{row?.gender}</StyledTableCell>
-                          <StyledTableCell align="left">{row?.name_of_cemetery}</StyledTableCell>
-                          <StyledTableCell align="left">{row?.obituary_cause}</StyledTableCell>
-                          <StyledTableCell align="left">{row?.prefered_charities}</StyledTableCell>
-                          <StyledTableCell align="left">{row?.us_veteran}</StyledTableCell>
-                          <StyledTableCell align="left">{row?.stone_status}</StyledTableCell>
-                          
-                          <StyledTableCell align="left">
-                            <div className='actionsButton'>
-                              <EditIcon style={{ cursor: 'pointer', color: '#5bb4d6' }} onClick={() => handleUpdateLifestone(row)} />
-                              <div style={{ width: '1px', background: 'black' }}></div>
-                              <DeleteIcon style={{ cursor: 'pointer', color: '#5bb4d6' }} onClick={() => deleteHumansapi(row?.human_id, token)} />
-                            </div>
-                          </StyledTableCell>
-                          <StyledTableCell align="left">
-                            {row?.is_public ? <div className='btnBase' style={{background:'#5cb491',textAlign:'center' }}> Public</div> : <Button variant="contained" style={{ background: '#5bb4d6' }} onClick={()=>{setOpen(true);setSelectedData(row)}}>Make Public</Button>}
-                          </StyledTableCell>
-                        </StyledTableRow>
-                      )) : <StyledTableCell align="left">No Data Found</StyledTableCell>}
-                    </TableBody>
-                  </Table>
-                </TableContainer>
+                <div>
+                  <TableContainer component={Paper} style={{ marginBottom: '20px' }}>
+                    <Table aria-label="customized table">
+                      <TableHead>
+                        <TableRow>
+                          <StyledTableCell>Name</StyledTableCell>
+                          <StyledTableCell align="left">Bio</StyledTableCell>
+                          <StyledTableCell align="left">DOB</StyledTableCell>
+                          <StyledTableCell align="left">DOD</StyledTableCell>
+                          <StyledTableCell align="left">Gender</StyledTableCell>
+                          <StyledTableCell align="left">Cemetery</StyledTableCell>
+                          <StyledTableCell align="left">Obituary cause</StyledTableCell>
+                          <StyledTableCell align="left">Prefered charities</StyledTableCell>
+                          <StyledTableCell align="left">US veteran</StyledTableCell>
+                          <StyledTableCell align="left">Status</StyledTableCell>
+                          <StyledTableCell align="right">Actions</StyledTableCell>
+                          <StyledTableCell align="left">Profile</StyledTableCell>
+                        </TableRow>
+                      </TableHead>
+                      <TableBody>
+                        {currentItems && currentItems.length > 0 ? currentItems.map((row) => (
+                          <StyledTableRow key={row?.human_id}>
+                            <StyledTableCell align="left">{row?.name}</StyledTableCell>
+                            <StyledTableCell align="left" >{row?.bio}</StyledTableCell>
+                            <StyledTableCell align="left">{row?.dob}</StyledTableCell>
+                            <StyledTableCell align="left">{row?.dod}</StyledTableCell>
+                            <StyledTableCell align="left">{row?.gender}</StyledTableCell>
+                            <StyledTableCell align="left">{row?.name_of_cemetery}</StyledTableCell>
+                            <StyledTableCell align="left">{row?.obituary_cause}</StyledTableCell>
+                            <StyledTableCell align="left">{row?.prefered_charities}</StyledTableCell>
+                            <StyledTableCell align="left">{row?.us_veteran}</StyledTableCell>
+                            <StyledTableCell align="left">{row?.stone_status}</StyledTableCell>
+
+                            <StyledTableCell align="left">
+                              <div className='actionsButton'>
+                                <EditIcon style={{ cursor: 'pointer', color: '#5bb4d6' }} onClick={() => handleUpdateLifestone(row)} />
+                                <div style={{ width: '1px', background: 'black' }}></div>
+                                <DeleteIcon style={{ cursor: 'pointer', color: '#5bb4d6' }} onClick={() => deleteHumansapi(row?.human_id, token)} />
+                              </div>
+                            </StyledTableCell>
+                            <StyledTableCell align="left">
+                              {row?.is_public ? <div className='btnBase' style={{ background: '#5cb491', textAlign: 'center' }}> Public</div> : <Button variant="contained" style={{ background: '#5bb4d6' }} onClick={() => { setOpen(true); setSelectedData(row) }}>Make Public</Button>}
+                            </StyledTableCell>
+                          </StyledTableRow>
+                        )) : <StyledTableCell align="left">No Data Found</StyledTableCell>}
+                      </TableBody>
+                    </Table>
+                  </TableContainer>
+                  <Pagination pageCount={Math.ceil(humanData?.length / itemsPerPage)} handlePageClick={handlePageClick} />
+                </div>
                 :
                 <h2 className="secondaryHeading fw-bold" style={{ textAlign: 'center' }}>
                   <span className="primaryText">No Data Found</span>
@@ -144,7 +155,7 @@ function LifeStonesTab() {
       {
         selectedData !== null && <UpdateLifestoneModal
           show={showEditModal}
-          modalHandler={()=>setShowEditModal(!showEditModal)}
+          modalHandler={() => setShowEditModal(!showEditModal)}
           data={selectedData}
           setData={setSelectedData}
           title="Edit a Lifestone"

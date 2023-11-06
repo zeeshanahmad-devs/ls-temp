@@ -286,7 +286,7 @@ export const fetchHumans = async (setHumanData,setLoading,token) => {
     }
   };
 
-  export const handlePasswordRecoveryApi = async (data,token,navigate,setErr) => {
+  export const handlePasswordRecoveryApi = async (data,token,navigate,setErr,setSuccess) => {
     // setLoading(true);
     try {
       const headers = {
@@ -297,6 +297,7 @@ export const fetchHumans = async (setHumanData,setLoading,token) => {
       })
       if(response){
         navigate('/enter-password');
+        setSuccess(true);
       }
     } catch (err) {
       setErr(err.response.data.errors)
@@ -336,6 +337,32 @@ export const fetchHumans = async (setHumanData,setLoading,token) => {
       setLoading(false);
     }
   };
+
+  export const fetchAllMemories = async (setData, setLoading, token) => {
+    setLoading(true);
+    try {
+        const responseHumans = await axios.get(`api/memories/?type=human`, {
+            headers: {
+                Authorization: `Bearer ${token}`,
+            },
+        });
+
+        const responsePets = await axios.get(`api/memories/?type=pets`, {
+            headers: {
+                Authorization: `Bearer ${token}`,
+            },
+        });
+
+        if (responseHumans && responsePets) {
+            setLoading(false);
+            const allMemories = [...responseHumans.data.data, ...responsePets.data.data];
+            setData(allMemories);
+        }
+    } catch (err) {
+        setLoading(false);
+    }
+};
+
   export const createMemoryApi = async (payload,token) => {
     // setLoading(true);
     try {
@@ -583,5 +610,26 @@ export const fetchHumans = async (setHumanData,setLoading,token) => {
     }
   };
 
+  export const populateOptions = async (setIsLocationLoading,setCountries,setGetCountryErr,token) => {
+    setIsLocationLoading(true);
+    try {
+        const response = await axios.get('api/location/countries/', {
+            headers: {
+                Authorization: `Bearer ${token}`,
+            },
+        });
+        setCountries(response.data.data);
+        setIsLocationLoading(false);
+    } catch (err) {
+        setIsLocationLoading(false);
+        if (!err.res) setGetCountryErr("Could not get countries list");
+        else if (err.res?.status === 400)
+            setGetCountryErr("Could not get countries list");
+        else if (err.res?.status === 401)
+            setGetCountryErr("Could not get countries list");
+        else setGetCountryErr("Could not get countries list");
+        // countryErrRef.current.focus();
+    }
+};
 
   

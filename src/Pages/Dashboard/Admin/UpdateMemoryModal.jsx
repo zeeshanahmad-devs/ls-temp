@@ -4,24 +4,48 @@ import ImageUpload from '../../../Components/UI/ImageUpload';
 import { updateMemoryApi } from '../../../api';
 import Cookies from 'js-cookie';
 import moment from 'moment/moment';
+import { toast } from 'react-toastify';
 
 const UpdateMemoryModal = props => {
     const token = Cookies.get("Token");
     const [image, setImage] = useState(null);
     const [display_image, setDisplayImage] = useState([]);
     const [imagesUrl, setImageUrl] = useState([]);
-    console.log("updatedData", props)
+
     const handleSubmit = async (e) => {
         e.preventDefault();
+        const { updatedData, title } = props;
+        const type = title === 'Human' ? 'human' : 'pets';
+        const lifestone_id = title === 'Human' ? updatedData?.humans?.human_id : updatedData?.pets?.pet_id;
+        const heading = updatedData?.heading;
+        const bio = updatedData?.bio;
+        const memoryImages = updatedData?.memoryImages;
+        if (!title || !lifestone_id || !heading || !bio || !memoryImages) {
+            toast.error("All fields are required", {
+                position: "top-right",
+                autoClose: 5000,
+                hideProgressBar: false,
+                newestOnTop: false,
+                closeOnClick: true,
+                rtl: false,
+                pauseOnFocusLoss: true,
+                draggable: true,
+                pauseOnHover: true,
+                theme: "light"
+            });
+            return;
+        }
+
+
         const body = {
             // "memory_id":props?.updatedData?.memory_id,
-            "type": props.title === 'Human' ? 'human' : 'pets',
-            "lifestone_id": props.title === 'Human' ? props.updatedData?.humans?.human_id : props.updatedData?.pets?.pet_id,
-            "title": props.updatedData?.heading,
-            "description": props.updatedData?.bio,
-            "display_image[]": props.updatedData?.memoryImages,
-            // "memory_creation": props.updatedData?.created_at
-        }
+            "type": type,
+            "lifestone_id": lifestone_id,
+            "title": heading,
+            "description": bio,
+            "display_image[]": memoryImages,
+            // "memory_creation": updatedData?.created_at (if available)
+        };
         updateMemoryApi(props?.updatedData?.memory_id, body, token)
     };
     const handleChange = (id, value) => {

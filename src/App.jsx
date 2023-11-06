@@ -31,6 +31,8 @@ import Missing from "./Pages/Missing";
 import Admin from "./Pages/Dashboard/Admin";
 import SearchListing from "./Pages/SearchListing";
 import DetailPage from "./Pages/DetailPage";
+import { ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 
 function App() {
   const token = Cookies.get("Token");
@@ -40,6 +42,8 @@ function App() {
   console.log("thumbnail ", Cookies.get("profilePicture"));
 
   return (
+    <>
+    <ToastContainer />
     <Routes>
       <Route path="/" element={<RoutesLayout />}>
         {/* Public Routes */}
@@ -77,6 +81,8 @@ function App() {
         <Route path="*" element={<Missing />} />
       </Route>
     </Routes>
+    </>
+    
   );
 }
 

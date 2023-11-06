@@ -3,6 +3,7 @@ import { XCircleFill } from 'react-bootstrap-icons';
 import ImageUpload from '../../../Components/UI/ImageUpload';
 import { createMemoryApi } from '../../../api';
 import Cookies from 'js-cookie';
+import { toast } from 'react-toastify';
 
 const CreateMemoryModal = props => {
   const token = Cookies.get("Token");
@@ -22,7 +23,28 @@ const CreateMemoryModal = props => {
       "title": title,
       "description": description,
       "memory_creation": memoryCreation,
-      "display_image[]":display_image,
+      "display_image[]": display_image,
+    }
+    if (
+      !title ||
+      !description ||
+      !memoryCreation ||
+      !display_image ||
+      (!props.selectedData?.human_id && !props.selectedData?.pet_id)
+    ) {
+      toast.error("All fields are required", {
+        position: "top-right",
+        autoClose: 5000,
+        hideProgressBar: false,
+        newestOnTop: false,
+        closeOnClick: true,
+        rtl: false,
+        pauseOnFocusLoss: true,
+        draggable: true,
+        pauseOnHover: true,
+        theme: "light"
+      });
+      return;
     }
     createMemoryApi(body, token)
   };
@@ -86,7 +108,7 @@ const CreateMemoryModal = props => {
                   className="form-control"
                 />
               </div>
-              <ImageUpload setDisplayImage={setDisplayImage} display_image={display_image}/>
+              <ImageUpload setDisplayImage={setDisplayImage} display_image={display_image} />
               {
                 display_image !== null && display_image?.original &&
                 <div className="col-12 mb-3 mb-md-4 profileImgUpload">

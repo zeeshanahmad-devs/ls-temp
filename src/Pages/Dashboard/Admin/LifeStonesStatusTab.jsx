@@ -16,6 +16,7 @@ import Paper from '@mui/material/Paper';
 import { Button } from '@mui/material';
 import EditIcon from '@mui/icons-material/Edit';
 import DeleteIcon from '@mui/icons-material/Delete';
+import Pagination from './Pagination';
 
 const StyledTableCell = styled(TableCell)(({ theme }) => ({
   [`&.${tableCellClasses.head}`]: {
@@ -46,7 +47,8 @@ const LifeStonesStatusTab = ({ title, type }) => {
   const [isButtonDisabled, setIsButtonDisabled] = useState(false);
   const [selectedRow, setSelectedRow] = useState(null);
   const [selectedAction, setSelectedAction] = useState(null)
-
+  const [currentPage, setCurrentPage] = useState(0);
+  const itemsPerPage = 5;
   const token = Cookies.get("Token");
 
   const handleCreateLifestone = () => {
@@ -80,6 +82,11 @@ const LifeStonesStatusTab = ({ title, type }) => {
       changeStoneStatus(selectedRow?.pet_id, payload, setOpen, setIsButtonDisabled, token);
     }
   }
+  const handlePageClick = (data) => {
+    setCurrentPage(data.selected);
+  };
+  const offset = currentPage * itemsPerPage;
+  const currentItems = humanData?.slice(offset, offset + itemsPerPage);
   return (
     <div >
       <div className="bg-white m-5 overflow-hiddne p-4">
@@ -96,71 +103,74 @@ const LifeStonesStatusTab = ({ title, type }) => {
           <div>
             {
               isLoading ? <div style={{ textAlign: 'center' }}> <CircularProgress /></div> : humanData && humanData != null && humanData.length > 0 ?
-                <TableContainer component={Paper} style={{ marginBottom: '20px' }}>
-                  <Table aria-label="customized table">
-                    <TableHead>
-                      <TableRow>
-                        <StyledTableCell>Name</StyledTableCell>
-                        <StyledTableCell align="left">Bio0000</StyledTableCell>
-                        <StyledTableCell align="left">DOB</StyledTableCell>
-                        <StyledTableCell align="left">DOD</StyledTableCell>
-                        <StyledTableCell align="left">Gender</StyledTableCell>
-                        {type === 'human' && <> <StyledTableCell align="left">Cemetery</StyledTableCell>
-                          <StyledTableCell align="left">Obituary cause</StyledTableCell>
-                          <StyledTableCell align="left">Prefered charities</StyledTableCell>
-                          <StyledTableCell align="left">US veteran</StyledTableCell></>
-                        }
-                        {
-                          type === 'pets' && <StyledTableCell align="left">Breed</StyledTableCell>
-                        }
-                        <StyledTableCell align="right">Stauts</StyledTableCell>
-                        <StyledTableCell align="center">Actions</StyledTableCell>
-                      </TableRow>
-                    </TableHead>
-                    <TableBody>
-                      {humanData && humanData.length > 0 ? humanData.map((row) => (
-                        <StyledTableRow key={row?.human_id}>
-                          <StyledTableCell align="left">{row?.name}</StyledTableCell>
-                          <StyledTableCell align="left" >{row?.bio}</StyledTableCell>
-                          <StyledTableCell align="left">{row?.dob}</StyledTableCell>
-                          <StyledTableCell align="left">{row?.dod}</StyledTableCell>
-                          <StyledTableCell align="left">{row?.gender}</StyledTableCell>
-                          {type === 'human' && <> <StyledTableCell align="left">{row?.name_of_cemetery}</StyledTableCell>
-                            <StyledTableCell align="left">{row?.obituary_cause}</StyledTableCell>
-                            <StyledTableCell align="left">{row?.prefered_charities}</StyledTableCell>
-                            <StyledTableCell align="left">{row?.us_veteran}</StyledTableCell></>}
-                          {
-                            type === 'pets' && <StyledTableCell align="left">{row?.breed}</StyledTableCell>
+                <div>
+                  <TableContainer component={Paper} style={{ marginBottom: '20px' }}>
+                    <Table aria-label="customized table">
+                      <TableHead>
+                        <TableRow>
+                          <StyledTableCell>Name</StyledTableCell>
+                          <StyledTableCell align="left">Bio</StyledTableCell>
+                          <StyledTableCell align="left">DOB</StyledTableCell>
+                          <StyledTableCell align="left">DOD</StyledTableCell>
+                          <StyledTableCell align="left">Gender</StyledTableCell>
+                          {type === 'human' && <> <StyledTableCell align="left">Cemetery</StyledTableCell>
+                            <StyledTableCell align="left">Obituary cause</StyledTableCell>
+                            <StyledTableCell align="left">Prefered charities</StyledTableCell>
+                            <StyledTableCell align="left">US veteran</StyledTableCell></>
                           }
-                          <StyledTableCell align="left">{row?.stone_status}</StyledTableCell>
-                          <StyledTableCell align="left">
+                          {
+                            type === 'pets' && <StyledTableCell align="left">Breed</StyledTableCell>
+                          }
+                          <StyledTableCell align="right">Stauts</StyledTableCell>
+                          <StyledTableCell align="center">Actions</StyledTableCell>
+                        </TableRow>
+                      </TableHead>
+                      <TableBody>
+                        {currentItems && currentItems.length > 0 ? currentItems.map((row) => (
+                          <StyledTableRow key={row?.human_id}>
+                            <StyledTableCell align="left">{row?.name}</StyledTableCell>
+                            <StyledTableCell align="left" >{row?.bio}</StyledTableCell>
+                            <StyledTableCell align="left">{row?.dob}</StyledTableCell>
+                            <StyledTableCell align="left">{row?.dod}</StyledTableCell>
+                            <StyledTableCell align="left">{row?.gender}</StyledTableCell>
+                            {type === 'human' && <> <StyledTableCell align="left">{row?.name_of_cemetery}</StyledTableCell>
+                              <StyledTableCell align="left">{row?.obituary_cause}</StyledTableCell>
+                              <StyledTableCell align="left">{row?.prefered_charities}</StyledTableCell>
+                              <StyledTableCell align="left">{row?.us_veteran}</StyledTableCell></>}
                             {
-                              title === 'in-review' &&
-                              (<div className='actionsButton'>
-                                <Button variant='contained' disabled={(isButtonDisabled)} style={{ background: title === 'pending' ? '#5cb491' : '' }} onClick={() => handleClick(row, "approved")}>Approve</Button>
-                                <Button variant='contained' disabled={(isButtonDisabled)} style={{ background: title === 'pending' ? '#5cb491' : '' }} onClick={() => handleClick(row, "rejected")}>Reject</Button>
-                              </div>)
+                              type === 'pets' && <StyledTableCell align="left">{row?.breed}</StyledTableCell>
                             }
-                            {
-                              title === 'approved' && (
-                                <div className='actionsButton'>
-                                  <Button variant='contained' disabled={(isButtonDisabled)} onClick={() => handleClick(row, "rejected")}>Reject</Button>
-                                </div>
-                              )
-                            }
-                            {
-                              title === 'rejected' && (
-                                <div className='actionsButton'>
-                                  <Button variant='contained' disabled={(isButtonDisabled)} onClick={() => handleClick(row, "approved")}>Approve</Button>
-                                </div>
-                              )
-                            }
-                          </StyledTableCell>
-                        </StyledTableRow>
-                      )) : <StyledTableCell align="left">No Data Found</StyledTableCell>}
-                    </TableBody>
-                  </Table>
-                </TableContainer>
+                            <StyledTableCell align="left">{row?.stone_status}</StyledTableCell>
+                            <StyledTableCell align="left">
+                              {
+                                title === 'in-review' &&
+                                (<div className='actionsButton'>
+                                  <Button variant='contained' disabled={(isButtonDisabled)} style={{ background: title === 'pending' ? '#5cb491' : '' }} onClick={() => handleClick(row, "approved")}>Approve</Button>
+                                  <Button variant='contained' disabled={(isButtonDisabled)} style={{ background: title === 'pending' ? '#5cb491' : '' }} onClick={() => handleClick(row, "rejected")}>Reject</Button>
+                                </div>)
+                              }
+                              {
+                                title === 'approved' && (
+                                  <div className='actionsButton'>
+                                    <Button variant='contained' disabled={(isButtonDisabled)} onClick={() => handleClick(row, "rejected")}>Reject</Button>
+                                  </div>
+                                )
+                              }
+                              {
+                                title === 'rejected' && (
+                                  <div className='actionsButton'>
+                                    <Button variant='contained' disabled={(isButtonDisabled)} onClick={() => handleClick(row, "approved")}>Approve</Button>
+                                  </div>
+                                )
+                              }
+                            </StyledTableCell>
+                          </StyledTableRow>
+                        )) : <StyledTableCell align="left">No Data Found</StyledTableCell>}
+                      </TableBody>
+                    </Table>
+                  </TableContainer>
+                  <Pagination pageCount={Math.ceil(humanData?.length / itemsPerPage)} handlePageClick={handlePageClick} />
+                </div>
                 :
                 <h2 className="secondaryHeading fw-bold" style={{ textAlign: 'center' }}>
                   <span className="primaryText">No Data Found</span>

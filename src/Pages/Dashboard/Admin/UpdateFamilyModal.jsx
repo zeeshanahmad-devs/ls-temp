@@ -4,6 +4,7 @@ import { populateLocations, fetchRelationships, updateFamilyMember } from '../..
 import axios from "../../../Assets/Utils/api";
 import Cookies from 'js-cookie';
 import { CircularProgress } from '@mui/material';
+import { toast } from 'react-toastify';
 
 const UpdateFamilyModal = props => {
 
@@ -26,7 +27,7 @@ const UpdateFamilyModal = props => {
     const [getRelationships, setRelationships] = useState(null);
     const [loading, setLoading] = useState(false);
     const [relation_id, setRelation_id] = useState(props?.updatedData?.relationship_id);
-    const [familyMemberId , setFamilyMemberId] = useState(props?.updatedData?.family_id)
+    const [familyMemberId, setFamilyMemberId] = useState(props?.updatedData?.family_id)
 
 
     const handleChangeField = (setState) => (e) => setState(e.target.value);
@@ -35,6 +36,21 @@ const UpdateFamilyModal = props => {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
+        if (!name || !country_loc_id || !dob || !dod || !gender || !bio || !relation_id || !familyMemberId) {
+            toast.error("All fields are required", {
+                position: "top-right",
+                autoClose: 5000,
+                hideProgressBar: false,
+                newestOnTop: false,
+                closeOnClick: true,
+                rtl: false,
+                pauseOnFocusLoss: true,
+                draggable: true,
+                pauseOnHover: true,
+                theme: "light"
+            });
+            return;
+        }
         const body = {
             "name": name,
             "country_loc_id": country_loc_id,
@@ -43,7 +59,7 @@ const UpdateFamilyModal = props => {
             "gender": gender,
             "bio": bio,
             "relation_id": relation_id,
-            "id":familyMemberId
+            "id": familyMemberId
         }
         updateFamilyMember(body, token);
     };
@@ -274,7 +290,7 @@ const UpdateFamilyModal = props => {
                                                     e.target.options[e.target.selectedIndex].id
                                                 );
                                                 setSubLocation(e.target.value);
-                                            }} 
+                                            }}
                                         >
                                             {locations !== null && locations.length > 0 ? (
                                                 locations.map((location, i) => (

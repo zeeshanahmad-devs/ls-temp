@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import Cookies from 'js-cookie';
-import { deleteMemoryApi, fetchHumans, fetchMemories, fetchPets, updateMemoryStatus, updateProfilePublic } from '../../../api';
+import { deleteMemoryApi, fetchAllMemories, fetchHumans, fetchMemories, fetchPets, updateMemoryStatus, updateProfilePublic } from '../../../api';
 import { CircularProgress, Dialog, DialogActions, DialogContent, DialogTitle } from '@mui/material';
 import { styled } from '@mui/material/styles';
 import Table from '@mui/material/Table';
@@ -52,29 +52,43 @@ function MemoryTab({ memoryTitle, selectedTab }) {
     const [selectedRow, setSelectedRow] = useState(null);
     const [selectedAction, setSelectedAction] = useState(null)
     const [statusOpen, setStatusOpen] = useState(false)
+    const [updateModalTitle, setUpdateModalTitle] = useState('Update Memory');
+    const [createModalTitle, setCreateModalTitle] = useState('Create Memory');
 
 
     const handleHumanClick = (data) => {
         setSelectedHumanData(data);
         // setOpenMemoryModal(!openMemoryModal);
+        setCreateModalTitle('Human');
+        setOpenMemoryModal(true);
     }
     const handlePetsClick = (data) => {
         setSelectedPetsData(data);
+        setCreateModalTitle('Pet');
+        setOpenMemoryModal(true);
     }
     const handleUpdateLifeMemories = (data) => {
         setShowEditModal(!showEditModal);
         setUpdatedData(data)
+        setUpdateModalTitle(data?.object_type === 'human' ? 'Human' : 'Pet' );
     };
 
+    // useEffect(() => {
+    //     if (memoryTitle === 'Human') {
+    //         fetchHumans(setHumanData, setIsloading, token);
+    //         fetchMemories(setMemories, setIsloading, token, 'human');
+    //     } else {
+    //         fetchPets(setHumanData, setIsloading, token);
+    //         fetchMemories(setMemories, setIsloading, token, 'pets');
+    //     }
+    // }, []);
+
     useEffect(() => {
-        if (memoryTitle === 'Human') {
-            fetchHumans(setHumanData, setIsloading, token);
-            fetchMemories(setMemories, setIsloading, token, 'human');
-        } else {
-            fetchPets(setHumanData, setIsloading, token);
-            fetchMemories(setMemories, setIsloading, token, 'pets');
-        }
+        fetchAllMemories(setMemories, setIsloading, token);
+        fetchHumans(setHumanData, setIsloading, token);
+        fetchPets(setPetsData, setIsloading, token);
     }, []);
+
     const handleDelete = (data) => {
         deleteMemoryApi(data?.memory_id, token)
     }
@@ -97,25 +111,32 @@ function MemoryTab({ memoryTitle, selectedTab }) {
         }
         updateMemoryStatus(selectedRow?.memory_id, payload, token)
     }
-    console.log("memories",memories,"selectedTab",selectedTab)
     return (
         <div >
             <div className="bg-white m-5 overflow-hiddne">
                 <div className="row g-3 px-5 justify-content-start align-items-center">
                     <div className='py-2 user-list-header' style={{ display: 'flex', alignItems: 'center' }}>
                         <h4>
-                            {/* {memoryTitle === 'Human' ? 'Human Memories' : 'Pets Memories'} */}
-                            {memoryTitle.toUpperCase() + " " + 'MEMORY'}
+                            {memoryTitle === 'Human' ? 'Memories' : memoryTitle.toUpperCase() + " " + 'MEMORIES'}
+                            {/* {memoryTitle.toUpperCase()} */}
                         </h4>
                         {/* LifeStone Users */}
                         <div
-                            onClick={() => setOpenMemoryModal(!openMemoryModal)}>
-                            <Button variant="contained" style={{ background: '#5bb4d6' }}>Add Memory</Button>
+                        // onClick={() => setOpenMemoryModal(!openMemoryModal)}
+                        >
+                            <Button onClick={handleHumanClick} variant="contained" style={{ background: '#5bb4d6' }}>Add Human Memory</Button>
+                            <Button
+                                variant="contained"
+                                style={{ background: '#5bb4d6' , marginLeft:'3px' }}
+                                onClick={handlePetsClick}
+                            >
+                                Add Pet Memory
+                            </Button>
                         </div>
                     </div>
                     <div>
                         {
-                            (isLoading ? <div style={{ textAlign: 'center' }}> <CircularProgress /></div> : (humanData && humanData.length > 0) ? (
+                            (isLoading ? <div style={{ textAlign: 'center' }}> <CircularProgress /></div> : (
                                 <TableContainer component={Paper} style={{ marginBottom: '20px' }}>
                                     <Table aria-label="customized table">
                                         <TableHead>
@@ -129,7 +150,7 @@ function MemoryTab({ memoryTitle, selectedTab }) {
                                                 <StyledTableCell align="right">Actions</StyledTableCell>
 
                                                 <StyledTableCell align="left">Profile</StyledTableCell>
-                                                <StyledTableCell align="center">Status Action</StyledTableCell>
+                                                {/* <StyledTableCell align="center">Status Action</StyledTableCell> */}
                                             </TableRow>
                                         </TableHead>
                                         <TableBody>
@@ -151,45 +172,24 @@ function MemoryTab({ memoryTitle, selectedTab }) {
                                                     <StyledTableCell align="left">
                                                         {row?.is_public ? <div className='btnBase' style={{ background: '#5cb491', textAlign: 'center', width: '45%' }}> Public</div> : <Button variant="contained" style={{ background: '#5bb4d6' }} onClick={() => { setOpen(true); setSelectedData(row) }}>Make Public</Button>}
                                                     </StyledTableCell>
-                                                    <StyledTableCell align="left">
-                                                        {
-                                                            memoryTitle === 'in-review' &&
-                                                            (<div className='actionsButton'>
-                                                                <Button variant='contained' onClick={() => handleClick(row, "approved")}>Approve</Button>
-                                                                <Button variant='contained' onClick={() => handleClick(row, "rejected")}>Reject</Button>
-                                                            </div>)
-                                                        }
-                                                        {
-                                                            memoryTitle === 'approved' && (
-                                                                <div className='actionsButton'>
-                                                                    <Button variant='contained' onClick={() => handleClick(row, "rejected")}>Reject</Button>
-                                                                </div>
-                                                            )
-                                                        }
-                                                        {
-                                                            memoryTitle === 'rejected' && (
-                                                                <div className='actionsButton'>
-                                                                    <Button variant='contained' onClick={() => handleClick(row, "approved")}>Approve</Button>
-                                                                </div>
-                                                            )
-                                                        }
-                                                    </StyledTableCell>
+
                                                 </StyledTableRow>
                                             )) : <StyledTableCell align="left">No Data Found</StyledTableCell>}
                                         </TableBody>
                                     </Table>
                                 </TableContainer>
-                            ) : (
-                                <h2 className="secondaryHeading fw-bold" style={{ textAlign: 'center' }}>
-                                    <span className="primaryText">No Data Found</span>
-                                </h2>
                             )
+                                // : (
+                                //     <h2 className="secondaryHeading fw-bold" style={{ textAlign: 'center' }}>
+                                //         <span className="primaryText">No Data Found</span>
+                                //     </h2>
+                                // )
                             )
                         }
                     </div>
                 </div>
             </div>
-            {
+            {/* {
                 (humanData || updatedData) &&
                 <CreateMemoryModal
                     show={openMemoryModal}
@@ -203,8 +203,26 @@ function MemoryTab({ memoryTitle, selectedTab }) {
                     updatedData={updatedData}
                     setUpdatedData={setUpdatedData}
                 />
-            }
-            {
+            } */}
+
+            {humanData && (
+                <CreateMemoryModal
+                    show={openMemoryModal}
+                    modalHandler={() => {
+                        setOpenMemoryModal(!openMemoryModal);
+                        setUpdatedData(null);
+                    }}
+                    title={createModalTitle}
+                    data={createModalTitle === 'Human' ? humanData : petsData}
+                    selectedData={createModalTitle === 'Human' ? selectedHumanData : selectedPetsData}
+                    setSelectedData={createModalTitle === 'Human' ? setSelectedHumanData : setSelectedPetsData}
+                    handleClick={createModalTitle === 'Human' ? handleHumanClick : handlePetsClick}
+                    updatedData={updatedData}
+                    setUpdatedData={setUpdatedData}
+                />
+            )}
+
+            {/* {
                 updatedData &&
                 <UpdateMemoryModal
                     show={showEditModal}
@@ -217,6 +235,20 @@ function MemoryTab({ memoryTitle, selectedTab }) {
                     updatedData={updatedData}
                     setUpdatedData={setUpdatedData}
                 />
+            } */}
+            {updatedData && (
+                <UpdateMemoryModal
+                    show={showEditModal}
+                    modalHandler={() => setShowEditModal(!showEditModal)}
+                    title={updateModalTitle}
+                    data={updateModalTitle === 'Human' ? humanData : petsData}
+                    selectedData={updateModalTitle === 'Human' ? selectedHumanData : selectedPetsData}
+                    setSelectedData={updateModalTitle === 'Human' ? setSelectedHumanData : setSelectedPetsData}
+                    handleClick={updateModalTitle === 'Human' ? handleHumanClick : handlePetsClick}
+                    updatedData={updatedData}
+                    setUpdatedData={setUpdatedData}
+                />
+            )
             }
             <Dialog open={open} onClose={() => setOpen(false)}>
                 <DialogTitle>Approve Status</DialogTitle>

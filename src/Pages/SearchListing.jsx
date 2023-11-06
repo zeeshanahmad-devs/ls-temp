@@ -9,7 +9,8 @@ import { Checkbox, CircularProgress } from '@mui/material';
 import LifeStonesCard from './Dashboard/DashboardComponents/LifeStonesCard';
 import headerBg from "../Assets/img/sunsetAndTree.jpg";
 import { Image } from 'react-bootstrap';
-import SearchFilter from './SearchFilter';
+// import SearchFilter from './SearchFilter';
+import SearchFilter from './Dashboard/DashboardComponents/SearchFilter';
 function SearchListing() {
 
     const [humanData, setHumanData] = useState(null);
@@ -19,6 +20,8 @@ function SearchListing() {
     const location = useLocation();
     const searchParams = new URLSearchParams(location.search);
 
+    let data = '';
+
     const name = searchParams.get('name');
     const type = searchParams.get('type');
     const dob = searchParams.get('dob');
@@ -27,16 +30,18 @@ function SearchListing() {
     const restplace = searchParams.get('restplace');
     const token = Cookies.get("Token");
 
-    let data = name || type || dob || dod || countryRestPlace || restplace || null;
+    if (name !== null || dob !== null || dod !== null || countryRestPlace !== null || restplace !== null) {
 
-    const payload = {
-        "type": data
+        data = name || dob || dod || countryRestPlace || restplace;
+    } else {
+        data = type;
     }
+
     useEffect(() => {
         fetchHumans(setHumanData, setIsloading, token);
-        search(setSearchData, payload, type, token,setIsloading);
+        search(setSearchData, data, type, token,setIsloading);
     }, [])
-console.log("serach ", searchData)
+
     return (
         <div>
             <div className="">
@@ -47,7 +52,7 @@ console.log("serach ", searchData)
                 style={{ backgroundImage: `url(${heroImage})`, height: '30vh', display: 'flex', justifyContent: 'center', alignItems: 'center' }}
             >
                 <div className="customContainer ">
-                    <SearchFilter/>
+                    <SearchFilter />
                 </div>
             </div>
             <div className='customContainer'>
@@ -82,7 +87,7 @@ console.log("serach ", searchData)
                             searchData && searchData != null && searchData.length > 0 ?
                                 isLoading ? <CircularProgress /> : searchData.map((human, index) => {
                                     return (
-                                        <Link to={`/detail/${type}/${type === 'human'? human?.human_id : human?.pet_id }`} className='text-decoration-none normalText dLsLinks' style={{ display: 'flex', justifyContent: 'center' }}>
+                                        <Link to={`/detail/${type}/${type === 'human' ? human?.human_id : human?.pet_id}`} className='text-decoration-none normalText dLsLinks' style={{ display: 'flex', justifyContent: 'center' }}>
                                             <div className='lifeStoneCardWrapper' style={{ height: 'auto', border: '1px solid #e7e4e4' }}>
                                                 <div className="lsCardBody" style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', margin: '0px' }}>
                                                     <div style={{ display: 'flex', gap: '5%', alignItems: 'flex-start' }}>

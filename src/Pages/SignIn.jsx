@@ -15,14 +15,16 @@ import { LiveHelp } from "@mui/icons-material";
 import { AiFillInfoCircle } from "react-icons/ai";
 
 const END_POINT = "api/login";
-const EMAIL_REGEX =
-  /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*$/;
+const EMAIL_REGEX = /^[a-zA-Z0-9._%+-]+@[a-zA-Z.-]+\.[a-zA-Z]{2,}$/;
+const PASSWORD_REGEX = /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,}$/;
+// /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*$/;
 
 // COMPONENT FUNCTION
 const SignIn = () => {
   // Refs
   const emailRef = useRef();
   const errRef = useRef();
+  const passwordRef = useRef();
 
   // States
   let [email, setEmail] = useState("");
@@ -30,7 +32,9 @@ const SignIn = () => {
   let [errMsg, setErrMsg] = useState("");
 
   let [validEmail, setValiedEmail] = useState(false);
+  let [validPassword, setValidPassword] = useState(true)
   let [emailFocus, setEmailFocus] = useState(false);
+  let [ passwordFocus , setPasswordFocus] = useState(false);
   let [dataRes, setDataRes] = useState(null);
   let [success, setSuccess] = useState(false);
 
@@ -93,6 +97,10 @@ const SignIn = () => {
   }, [success]);
 
   useEffect(() => {
+    passwordRef.current.focus();
+  }, [success]);
+
+  useEffect(() => {
     setErrMsg("");
   }, [email, password]);
 
@@ -101,6 +109,17 @@ const SignIn = () => {
     setValiedEmail(result);
   }, [email]);
 
+
+  const validatePassword = (password) => {
+    // const regex = /^(?=.*[A-Za-z\d])(?=.*[\W_]).{8,}$/;
+    return PASSWORD_REGEX.test(password);
+  };
+
+  const handlePasswordChange = (event) => {
+    const inputPassword = event.target.value;
+    setPassword(inputPassword);
+    setValidPassword(validatePassword(inputPassword));
+  };
   // JSx
   return (
     <div className="formsTopWrapper" style={{ height: "145vh" }}>
@@ -167,15 +186,30 @@ const SignIn = () => {
                       Password
                     </label>
                     <input
+                      ref={passwordRef}
                       type="password"
                       id="loginPassword"
                       name="password"
                       placeholder="●●●●●●●●"
                       className="form-control"
-                      onChange={(e) => setPassword(e.target.value)}
+                      onChange={handlePasswordChange}
                       value={password}
+                      onFocus={() => setPasswordFocus(true)}
+                      onBlur={() => setPasswordFocus(false)}
                       required
                     />
+                     <p
+                      id="uidnote"
+                      className={
+                       passwordFocus && !validPassword && password.length > 0
+                          ? "instructions"
+                          : "offscreen"
+                      }
+                    >
+                      <AiFillInfoCircle />
+                      Password must contain at least 8 characters, one number
+                      {/* , and one special character */}
+                    </p>
                   </div>
                   <div className="col-12 text-end mb-3">
                     <Link to="/recover-password" className="forgotPassword">
@@ -183,12 +217,11 @@ const SignIn = () => {
                     </Link>
                   </div>
                 </div>{" "}
-                Enter a valid email address
+                {/* Enter a valid email address */}
                 {/* Sign in button */}
                 <button
-                  className={`${
-                    email && password ? "" : "btnDisabled"
-                  } btnBase btnPrimary w-100 loginSubmitBtn mb-3 mb-lg-4`}
+                  className={`${email && password ? "" : "btnDisabled"
+                    } btnBase btnPrimary w-100 loginSubmitBtn mb-3 mb-lg-4`}
                 >
                   Sign In
                 </button>
@@ -215,12 +248,12 @@ const SignIn = () => {
             </div>
           </div>
         </div>
-      </div>
+      </div >
       {/* Footer */}
-      <div className="signInUpFooterWrapper">
+      <div div className="signInUpFooterWrapper" >
         <SignInUpFooter />
       </div>
-    </div>
+    </div >
   );
 };
 

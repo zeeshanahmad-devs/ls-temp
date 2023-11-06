@@ -7,7 +7,7 @@ import Cookies from 'js-cookie';
 import axios from "../../../Assets/Utils/api";
 import { CircularProgress } from '@mui/material';
 import ImageUpload from '../../../Components/UI/ImageUpload';
-
+import { toast } from 'react-toastify';
 const GET_COUNTRIES = "api/location/countries/";
 
 const UpdatePetsStoneModal = ({ modalHandler, show, data, setData }) => {
@@ -91,6 +91,30 @@ const UpdatePetsStoneModal = ({ modalHandler, show, data, setData }) => {
 
   const handleSubmitLifestoneForm = (e) => {
     e.preventDefault();
+    if (
+      !data?.pet_id ||
+      !data?.name ||
+      !data?.dob ||
+      !data?.dod ||
+      !data?.gender ||
+      !data?.bio ||
+      !data?.breed ||
+      !data?.resting_place_loc_id
+    ) {
+      toast.error("All fields are required", {
+        position: "top-right",
+        autoClose: 5000,
+        hideProgressBar: false,
+        newestOnTop: false,
+        closeOnClick: true,
+        rtl: false,
+        pauseOnFocusLoss: true,
+        draggable: true,
+        pauseOnHover: true,
+        theme: "light"
+      });
+      return;
+    }
     const payload = {
       "id": data?.pet_id,
       "name": data?.name,
@@ -449,10 +473,10 @@ const UpdatePetsStoneModal = ({ modalHandler, show, data, setData }) => {
                     </div>
                   </div>
                 } */}
-                  <div className="col-12 mb-3 mb-md-4 profileImgUpload">
+                <div className="col-12 mb-3 mb-md-4 profileImgUpload">
                   {
                     imagesUrl && imagesUrl.map((url, index) => {
-                      return <div className="lsUploadedImg"> <img src={url} key={index} alt=''/> </div>
+                      return <div className="lsUploadedImg"> <img src={url} key={index} alt='' /> </div>
                     })
                   }
                 </div>

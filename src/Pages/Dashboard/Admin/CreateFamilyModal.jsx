@@ -5,6 +5,7 @@ import { createMemoryApi, populateLocations, fetchRelationships, addFamilyMember
 import axios from "../../../Assets/Utils/api";
 import Cookies from 'js-cookie';
 import { CircularProgress } from '@mui/material';
+import { toast } from 'react-toastify';
 
 const CreateFamilyModal = props => {
 
@@ -35,16 +36,32 @@ const CreateFamilyModal = props => {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
+        const anyFieldEmpty = !name || !country_loc_id || !dob || !dod || !gender || !bio || !relation_id;
+        if (anyFieldEmpty) {
+            toast.error("All fields are required", {
+                position: "top-right",
+                autoClose: 5000,
+                hideProgressBar: false,
+                newestOnTop: false,
+                closeOnClick: true,
+                rtl: false,
+                pauseOnFocusLoss: true,
+                draggable: true,
+                pauseOnHover: true,
+                theme: "light"
+            });
+            return;
+        }
         const body = {
             "name": name,
             "country_loc_id": country_loc_id,
-            "dob":dob,
-            "dod":dod,
-            "gender":gender,
-            "bio":bio,
-            "relation_id":relation_id
+            "dob": dob,
+            "dod": dod,
+            "gender": gender,
+            "bio": bio,
+            "relation_id": relation_id
         }
-        addFamilyMember(body,token);
+        addFamilyMember(body, token);
     };
     const handleCountryChange = (e) => {
         if (e.target.options[e.target.selectedIndex].id) {
@@ -87,7 +104,7 @@ const CreateFamilyModal = props => {
         populateOptions();
         fetchRelationships(setRelationships, setLoading, token)
     }, []);
-    
+
     return (
         <div className={`lsModal ${props.show ? 'showLsModal' : ''}`} onClick={props.modalHandler}>
             <div className='lsModalContent' onClick={e => e.stopPropagation()}>
@@ -304,18 +321,14 @@ const CreateFamilyModal = props => {
 
 
                                 {/* <Dropdown
-          trigger={<div style={{background:'#D3D3D3', padding:'10px',cursor:'pointer'}}>Azad Kashmir</div>}
-          menu={menuItems()}
-        /> */}
+                                trigger={<div style={{background:'#D3D3D3', padding:'10px',cursor:'pointer'}}>Azad Kashmir</div>}
+                                menu={menuItems()}
+                                /> */}
                             </div>
                             {/* <ImageUpload setDisplayImage={setDisplayImage} /> */}
                             <div className="col-12">
                                 <button
-                                    className={`btnBase btnPrimary w-100 loginSubmitBtn mb-3 mb-lg-4 ${!name ||
-                                        !bio || !dob
-                                        ? "btnDisabled"
-                                        : ""
-                                        }`}
+                                    className={`btnBase btnPrimary w-100 loginSubmitBtn mb-3 mb-lg-4 $`}
                                 >
                                     Add Family Member
                                 </button>

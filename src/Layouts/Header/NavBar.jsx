@@ -104,7 +104,7 @@ const NavBar = ({ selectedNav }) => {
                     className={`menuItem ${selectedNav === "blogs" && "selectedNav"
                       }`}
                   >
-                    <Link to="http://54.194.147.121/">Blogs</Link>
+                    <Link to="/blogs">Blogs</Link>
                   </li>
                 </ul>
                 {

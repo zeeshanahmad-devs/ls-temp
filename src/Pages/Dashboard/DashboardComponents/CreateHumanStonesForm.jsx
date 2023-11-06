@@ -12,6 +12,7 @@ import Button from "@mui/material/Button";
 import ArrowRight from "@mui/icons-material/ArrowRight";
 import { Dropdown, DropdownMenuItem, DropdownNestedMenuItem } from "../../../Components/UI/DropDown";
 import ImageUpload from "../../../Components/UI/ImageUpload";
+import { toast } from 'react-toastify';
 
 const GET_COUNTRIES = "api/location/countries/";
 const HUMAN = "api/human/";
@@ -90,6 +91,28 @@ const CreateHumanStonesForm = ({ onClose }) => {
   }
   const handleSubmitLifestoneForm = (e) => {
     e.preventDefault();
+    const isHuman = lsFor !== "pet"; 
+
+
+    const anyFieldEmpty = isHuman
+      ? !name || !country_loc_id || !dob || !dod || !gender || !bio || !resting_place_loc_id || !resting_place_loc_id?.length
+      : !name || !country_loc_id || !dob || !dod || !gender || !bio || !resting_place_loc_id || !breed || !resting_place_loc_id?.length;
+
+      if (anyFieldEmpty) {
+        toast.error("All fields are required", {
+          position: "top-right",
+          autoClose: 5000,
+          hideProgressBar: false,
+          newestOnTop: false,
+          closeOnClick: true,
+          rtl: false,
+          pauseOnFocusLoss: true,
+          draggable: true,
+          pauseOnHover: true,
+          theme: "light"
+        });
+        return; 
+      }
     const bodyHuman = {
       name,
       country_loc_id,
@@ -104,8 +127,8 @@ const CreateHumanStonesForm = ({ onClose }) => {
       human_rank,
       resting_place_loc_id: resting_place_loc_id ?? locations[0].location_id ?? null,
       relation_id,
-      "display_image[]":display_image,
-      'profile_image':profile_image[0]
+      "display_image[]": display_image,
+      'profile_image': profile_image[0]
     };
     // console.log("bodyHuman",bodyHuman)
 
@@ -118,8 +141,8 @@ const CreateHumanStonesForm = ({ onClose }) => {
       bio,
       breed,
       resting_place_loc_id,
-      "display_image[]":display_image,
-      'profile_image':profile_image[0]
+      "display_image[]": display_image,
+      'profile_image': profile_image[0]
     };
     let End_Point;
     let payload;
@@ -130,7 +153,7 @@ const CreateHumanStonesForm = ({ onClose }) => {
       End_Point = HUMAN;
       payload = bodyHuman;
     }
-    submitLifeStone(End_Point,payload,setLsFor,setLsVeteran,setCountries,setMyCountry,setCountry_loc_id,setGetCountryErr,setLocations,setSubLocation,setResting_place_loc_id,setName,setBreed,setDob,setDod,setGender,setBio,setObituary_cause,setPrefered_charities,setName_of_cemetery,setUs_veteran,setHuman_rank,onClose,token)
+    submitLifeStone(End_Point, payload, setLsFor, setLsVeteran, setCountries, setMyCountry, setCountry_loc_id, setGetCountryErr, setLocations, setSubLocation, setResting_place_loc_id, setName, setBreed, setDob, setDod, setGender, setBio, setObituary_cause, setPrefered_charities, setName_of_cemetery, setUs_veteran, setHuman_rank, onClose, token)
   };
 
   // useEffect(() => {

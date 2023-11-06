@@ -25,6 +25,7 @@ import SupervisedUserCircleIcon from '@mui/icons-material/SupervisedUserCircle';
 import AssignmentIndIcon from '@mui/icons-material/AssignmentInd';
 import Dashboard from "./Dashboard";
 import FamilyTab from "./FamilyTab";
+import MemoryStatusTab from "./MemoryStatusTab";
 const users = [
   {
     'fname': 'Muhammad',
@@ -47,8 +48,10 @@ const users = [
 ]
 
 const Admin = () => {
-  const [selectedTab, setSelectedTab] = useState("dashboard");
-  const role = Cookies.get('role');
+  const [selectedTab, setSelectedTab] = useState("");
+  const [selectedSubTab, setSelectedSubTab] = useState('');
+
+
   const [isLifeStonesOpen, setIsLifeStonesOpen] = useState(false);
   const [isPetsTabOpen, setIsPetsTabOpen] = useState(false);
   const [isMemories, setIsMemories] = useState(false);
@@ -58,9 +61,13 @@ const Admin = () => {
   const [isLoading, setIsloading] = useState(false);
   const [memoryTitle, setMemoryTitle] = useState(null);
   const [openMemoryModal, setOpenMemoryModal] = useState(false);
+
   const token = Cookies.get("Token");
+  const role = Cookies.get('role');
   const navigate = useNavigate();
   const location = useLocation();
+
+
 
   useEffect(() => {
     const queryParams = new URLSearchParams(location.search);
@@ -70,9 +77,10 @@ const Admin = () => {
       if (tabParam === 'pending_human' || tabParam === 'approved_human' || tabParam === 'rejected_human' || tabParam === 'stones_human') {
         setIsLifeStonesOpen(true);
       }
-      else if (tabParam === 'human_memories' || tabParam === 'pets_memories' || tabParam === 'pending_memory' || tabParam === 'approved_memory' || tabParam === 'rejected_memory') {
+      else if (tabParam === 'all_memories' || tabParam === 'pending_memory' || tabParam === 'approved_memory' || tabParam === 'rejected_memory') {
         setIsMemories(true);
-      } else if (tabParam === 'pending_pets' || tabParam === 'approved_pets' || tabParam === 'rejected_pets' || tabParam === 'stones_pets') {
+      }
+      else if (tabParam === 'pending_pets' || tabParam === 'approved_pets' || tabParam === 'rejected_pets' || tabParam === 'stones_pets') {
         setIsPetsTabOpen(true);
       }
     }
@@ -80,8 +88,8 @@ const Admin = () => {
   }, [location]);
 
 
+  
   const tabs = [
-
     {
       'name': 'dashboard',
       'icon': <DashboardIcon />
@@ -93,46 +101,30 @@ const Admin = () => {
     {
       'name': 'Human',
       'icon': <Diversity2Icon />,
-      'subTabs': [
-        {
-          'name': 'pending_human',
-          'icon': <PendingActionsIcon />
-        },
-        {
-          'name': 'approved_human',
-          'icon': <BeenhereIcon />
-        },
-        {
-          'name': 'rejected_human',
-          'icon': <ThumbDownIcon />
-        },
-        {
-          'name': 'stones_human',
-          'icon': <PeopleIcon />
-        },
-      ],
+      'subTabs': (role === 'super_administrator' || role === 'administrator') ?
+        [
+          { 'name': 'pending_human', 'icon': <PendingActionsIcon /> },
+          { 'name': 'approved_human', 'icon': <BeenhereIcon /> },
+          { 'name': 'rejected_human', 'icon': <ThumbDownIcon /> },
+          { 'name': 'stones_human', 'icon': <PeopleIcon /> }
+        ] :
+        [
+          { 'name': 'stones_human', 'icon': <PeopleIcon /> }
+        ]
     },
     {
       'name': 'pets',
       'icon': <PetsIcon />,
-      'subTabs': [
-        {
-          'name': 'pending_pets',
-          'icon': <PendingActionsIcon />
-        },
-        {
-          'name': 'approved_pets',
-          'icon': <BeenhereIcon />
-        },
-        {
-          'name': 'rejected_pets',
-          'icon': <ThumbDownIcon />
-        },
-        {
-          'name': 'stones_pets',
-          'icon': <PetsIcon />
-        },
-      ],
+      'subTabs': (role === 'super_administrator' || role === 'administrator') ?
+        [
+          { 'name': 'pending_pets', 'icon': <PendingActionsIcon /> },
+          { 'name': 'approved_pets', 'icon': <BeenhereIcon /> },
+          { 'name': 'rejected_pets', 'icon': <ThumbDownIcon /> },
+          { 'name': 'stones_pets', 'icon': <PetsIcon /> },
+        ] :
+        [
+          { 'name': 'stones_pets', 'icon': <PetsIcon /> },
+        ]
     },
     {
       'name': 'users',
@@ -141,90 +133,50 @@ const Admin = () => {
     {
       'name': 'memories',
       'icon': <Diversity1Icon />,
-      'subTabs': [
-        {
-          'name': 'human_memories',
-          'icon': <PeopleIcon />
-        },
-        {
-          'name': 'pets_memories',
-          'icon': <PetsIcon />
-        },
-        {
-          'name': 'pending_memory',
-          'icon': <PendingActionsIcon />
-        },
-        {
-          'name': 'approved_memory',
-          'icon': <BeenhereIcon />
-        },
-        {
-          'name': 'rejected_memory',
-          'icon': <ThumbDownIcon />
-        },
-      ],
+      'subTabs': (role === 'super_administrator' || role === 'administrator') ?
+        [
+          { 'name': 'all_memories', 'icon': <PeopleIcon /> },
+          { 'name': 'pending_memory', 'icon': <PetsIcon /> },
+          { 'name': 'approved_memory', 'icon': <PetsIcon /> },
+          { 'name': 'rejected_memory', 'icon': <PetsIcon /> },
+        ] :
+        [
+          { 'name': 'all_memories', 'icon': <PeopleIcon /> },
+        ]
     },
     {
       'name': 'family',
       'icon': <Diversity1Icon />,
       'subTabs': [
-        {
-          'name': 'family_member',
-          'icon': <PeopleIcon />
-        },
-        // {
-        //   'name': 'pets_memories',
-        //   'icon': <PetsIcon />
-        // },
+        { 'name': 'family_member', 'icon': <PeopleIcon /> },
       ],
     },
   ].filter(Boolean);
+
   useEffect(() => {
     sessionStorage.setItem('users', JSON.stringify(users));
   }, []);
 
   const handleTabClick = (tabName) => {
-    setSelectedTab(tabName);
-    const queryParams = new URLSearchParams(location.search);
-    queryParams.set('tab', tabName);
-    navigate({ search: queryParams.toString() });
-    if (tabName === 'Human') {
+    
+    if (selectedTab === tabName) {
+      setSelectedSubTab('');
+    } else {
 
-      setIsPetsTabOpen(false);
-      setIsMemories(false);
-      setIsFamilyTab(false);
-      setIsLifeStonesOpen(true);
-
-    } else if (tabName === 'pets') {
-
-      setIsLifeStonesOpen(false);
-      setIsMemories(false);
-      setIsFamilyTab(false);
-      setIsPetsTabOpen(true);
-
-
-    } else if (tabName === 'memories') {
-      setIsPetsTabOpen(false);
-      setIsLifeStonesOpen(false);
-      setIsFamilyTab(false);
-      setIsMemories(true);
-
-      fetchHumans(setHumanData, setIsloading, token);
-      fetchPets(setPetsData, setIsloading, token)
-    }
-    else if (tabName === 'family') {
-      setIsPetsTabOpen(false);
-      setIsLifeStonesOpen(false);
-      setIsMemories(false);
-      setIsFamilyTab(true);
-    }
-    else {
-      setIsLifeStonesOpen(false);
-      setIsPetsTabOpen(false);
-      setIsMemories(false);
-      setIsFamilyTab(false);
+      setSelectedTab(tabName);
+      setSelectedSubTab('');
     }
   };
+  const handleSubTabClick = (subTabName) => {
+    
+    setSelectedSubTab(subTabName);
+    const queryParams = new URLSearchParams(location.search);
+    queryParams.set('tab', subTabName);
+    navigate({ search: queryParams.toString() });
+  };
+
+
+
   const getTitle = (title) => {
     if (title.includes('_')) {
       const parts = title.split('_');
@@ -250,7 +202,7 @@ const Admin = () => {
                   button
                   onClick={() => handleTabClick(tab.name)}
                   style={{ margin: '20px' }}
-                  selected={selectedTab === tab.name || (isLifeStonesOpen && tab.name === 'Human')}
+                  selected={selectedTab === tab.name}
                 >
                   <ListItemIcon>
                     {tab.icon}
@@ -258,94 +210,20 @@ const Admin = () => {
                   <ListItemText primary={getTitle(tab.name)} />
                 </ListItem>
               )}
-              {tab && tab.subTabs && isLifeStonesOpen && tab.name === 'Human' && (role === 'super_administrator' || role === 'administrator') && (
+              {tab && tab.subTabs && selectedTab === tab.name && (
                 <List>
                   {tab.subTabs.map((subTab, subInd) => (
                     <ListItem
                       button
                       key={subInd}
-                      onClick={() => {
-                        const queryParams = new URLSearchParams(location.search);
-                        queryParams.set('tab', subTab.name);
-                        navigate({ search: queryParams.toString() });
-                        setSelectedTab(subTab.name)
-                      }}
+                      onClick={() => handleSubTabClick(subTab.name)}
                       style={{ marginLeft: '40px' }}
-                      selected={selectedTab === subTab.name}
+                      selected={selectedSubTab === subTab.name}
                     >
                       <ListItemIcon>
                         {subTab.icon}
                       </ListItemIcon>
                       <ListItemText primary={getTitle(subTab.name)} />
-                    </ListItem>
-                  ))}
-                </List>
-              )}
-              {tab && tab.subTabs && isPetsTabOpen && tab.name === 'pets' && (role === 'super_administrator' || role === 'administrator') && (
-                <List>
-                  {tab.subTabs.map((subTab, subInd) => (
-                    <ListItem
-                      button
-                      key={subInd}
-                      onClick={() => {
-                        const queryParams = new URLSearchParams(location.search);
-                        queryParams.set('tab', subTab.name);
-                        navigate({ search: queryParams.toString() });
-                        setSelectedTab(subTab.name)
-                      }}
-                      style={{ marginLeft: '40px' }}
-                      selected={selectedTab === subTab.name}
-                    >
-                      <ListItemIcon>
-                        {subTab.icon}
-                      </ListItemIcon>
-                      <ListItemText primary={getTitle(subTab.name)} />
-                    </ListItem>
-                  ))}
-                </List>
-              )}
-              {tab && tab.subTabs && isMemories && tab.name === 'memories' && (
-                <List>
-                  {tab.subTabs.map((subTab, subInd) => (
-                    <ListItem
-                      button
-                      key={subInd}
-                      onClick={() => {
-                        const queryParams = new URLSearchParams(location.search);
-                        queryParams.set('tab', subTab.name);
-                        navigate({ search: queryParams.toString() });
-                        setSelectedTab(subTab.name)
-                      }}
-                      style={{ marginLeft: '40px' }}
-                      selected={selectedTab === subTab.name}
-                    >
-                      <ListItemIcon>
-                        {subTab.icon}
-                      </ListItemIcon>
-                      <ListItemText primary={subTab.name.split('_')[0].charAt(0).toUpperCase() + subTab.name.split('_')[0].slice(1)} />
-                    </ListItem>
-                  ))}
-                </List>
-              )}
-              {tab && tab.subTabs && isFamilyTab && tab.name === 'family' && (
-                <List>
-                  {tab.subTabs.map((subTab, subInd) => (
-                    <ListItem
-                      button
-                      key={subInd}
-                      onClick={() => {
-                        const queryParams = new URLSearchParams(location.search);
-                        queryParams.set('tab', subTab.name);
-                        navigate({ search: queryParams.toString() });
-                        setSelectedTab(subTab.name)
-                      }}
-                      style={{ marginLeft: '40px' }}
-                      selected={selectedTab === subTab.name}
-                    >
-                      <ListItemIcon>
-                        {subTab.icon}
-                      </ListItemIcon>
-                      <ListItemText primary={subTab.name.split('_')[0].charAt(0).toUpperCase() + subTab.name.split('_')[0].slice(1)} />
                     </ListItem>
                   ))}
                 </List>
@@ -383,20 +261,20 @@ const Admin = () => {
         {selectedTab === "stones_pets" && (
           <PetsTab />
         )}
-        {(selectedTab === "human_memories") && (
-          <MemoryTab memoryTitle={'Human'} selectedTab ={selectedTab} />
+        {(selectedTab === "all_memories") && (
+          <MemoryTab memoryTitle={'Human'} selectedTab={selectedTab} type={'memories'} />
         )}
-        {(selectedTab === "pets_memories") && (
+        {/* {(selectedTab === "pets_memories") && (
           <MemoryTab memoryTitle={'Pets'} selectedTab ={selectedTab}/>
-        )}
+        )} */}
         {selectedTab === "pending_memory" && (
-          <MemoryTab memoryTitle={'in-review'} selectedTab ={selectedTab} />
+          <MemoryStatusTab title={'in-review'} selectedTab={selectedTab} type={'memories'} />
         )}
         {selectedTab === "approved_memory" && (
-          <MemoryTab memoryTitle={'approved'} selectedTab ={selectedTab}/>
+          <MemoryStatusTab title={'approved'} selectedTab={selectedTab} type={'memories'} />
         )}
         {selectedTab === "rejected_memory" && (
-          <MemoryTab memoryTitle={'rejected'} selectedTab ={selectedTab} />
+          <MemoryStatusTab title={'rejected'} selectedTab={selectedTab} type={'memories'} />
         )}
         {selectedTab === "users" && (
           <Users />
@@ -405,15 +283,15 @@ const Admin = () => {
           <Dashboard />
         )}
         {selectedTab === "family_member" && (
-          <FamilyTab memoryTitle={'Family'} />
+          <FamilyTab memoryTitle={'Family'} type={'family'} />
         )}
-
         {/* <CreateMemoryModal
           show={openMemoryModal}
           modalHandler={() => setOpenMemoryModal(!openMemoryModal)}
           title={memoryTitle}
         /> */}
       </div>
+
     </div>
   );
 };
