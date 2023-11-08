@@ -362,6 +362,31 @@ export const fetchHumans = async (setHumanData,setLoading,token) => {
         setLoading(false);
     }
 };
+// Fetch memories status
+export const fetchMemoriesStatus = async (setData, setLoading, token) => {
+  setLoading(true);
+  try {
+      const responseHumans = await axios.get(`api/memories/?type=human&status={status}`, {
+          headers: {
+              Authorization: `Bearer ${token}`,
+          },
+      });
+
+      const responsePets = await axios.get(`api/memories/?type=pets&status={status}`, {
+          headers: {
+              Authorization: `Bearer ${token}`,
+          },
+      });
+
+      if (responseHumans && responsePets) {
+          setLoading(false);
+          const allMemories = [...responseHumans.data.data, ...responsePets.data.data];
+          setData(allMemories);
+      }
+  } catch (err) {
+      setLoading(false);
+  }
+};
 
   export const createMemoryApi = async (payload,token) => {
     // setLoading(true);
@@ -632,4 +657,19 @@ export const fetchHumans = async (setHumanData,setLoading,token) => {
     }
 };
 
-  
+export const fetchAllUsers = async (setUserData,setIsLoading,token) => {
+  setIsLoading(true)
+  try {
+    const response = await axios.get(`api/users`,{
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json",
+     },
+    });
+    if(response){
+      setIsLoading(false);
+      setUserData(response?.data?.data)
+    }
+  } catch (err) {
+  }
+};

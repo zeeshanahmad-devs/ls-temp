@@ -12,8 +12,10 @@ import DeleteIcon from '@mui/icons-material/Delete';
 import { Button, Dialog, DialogContent, DialogTitle, TextField } from '@mui/material';
 import CreateUsers from './CreateUsers';
 import EditUsers from './EditUser';
-import { addUserByAdminApi } from '../../../api';
+import { addUserByAdminApi, fetchAllUsers } from '../../../api';
 import Cookies from 'js-cookie';
+import { useEffect } from 'react';
+import Pagination from './Pagination';
 const StyledTableCell = styled(TableCell)(({ theme }) => ({
     [`&.${tableCellClasses.head}`]: {
         backgroundColor: '#5bb4d6',
@@ -46,12 +48,16 @@ function Users() {
         firstName: '',
         lastName: '',
         email: '',
-        role_id:'',
+        role_id: '',
         password: '',
-        retypePassword:'',
+        retypePassword: '',
     });
-    const [errors,setErrors] = useState(null);
 
+    const [userData, setUserData] = useState([]);
+    const [loading, setIsLoading] = useState(false);
+    const [errors, setErrors] = useState(null);
+    const [currentPage, setCurrentPage] = useState(0);
+    const itemsPerPage = 5;
     const token = Cookies.get("Token");
 
     const handleEditClick = (user, index) => {
@@ -84,11 +90,21 @@ function Users() {
             firstName: '',
             lastName: '',
             email: '',
-            role_id:'',
+            role_id: '',
             password: '',
-            retypePassword:'',
+            retypePassword: '',
         });
     };
+    useEffect(() => {
+        fetchAllUsers(setUserData, setIsLoading, token)
+    }, [token])
+
+    const handlePageClick = (data) => {
+        setCurrentPage(data.selected);
+      };
+      const offset = currentPage * itemsPerPage;
+      const currentItems = userData?.slice(offset, offset + itemsPerPage);
+
     return (
         <div className="bg-white m-5 overflow-hiddne">
             <div className="row g-3 px-5 justify-content-start align-items-center">
@@ -102,55 +118,62 @@ function Users() {
                 </div>
 
                 <div>
-                    {users && users != null && users.length > 0 ?
-                        <TableContainer component={Paper} style={{ marginBottom: '20px' }}>
-                            <Table aria-label="customized table">
-                                <TableHead>
-                                    <TableRow>
-                                        <StyledTableCell>First Name</StyledTableCell>
-                                        <StyledTableCell align="left">Last Name</StyledTableCell>
-                                        <StyledTableCell align="left">Email</StyledTableCell>
-                                        <StyledTableCell align="right">Actions</StyledTableCell>
-                                    </TableRow>
-                                </TableHead>
-                                <TableBody>
-                                    {users && users.length > 0 ? users.map((row, ind) => (
-                                        <StyledTableRow key={ind}>
-                                            <StyledTableCell align="left">{row?.fname}</StyledTableCell>
-                                            <StyledTableCell align="left" >{row?.lname}</StyledTableCell>
-                                            <StyledTableCell align="left">{row?.email}</StyledTableCell>
-                                            <StyledTableCell align="left">
-                                                <div className='actionsButton'>
-                                                    <EditIcon style={{ cursor: 'pointer', color: '#5bb4d6' }} onClick={() => handleEditClick(row, ind)} />
-                                                    <div style={{ width: '1px', background: 'black' }}></div>
-                                                    <DeleteIcon style={{ cursor: 'pointer', color: '#5bb4d6' }} onClick={() => deleteUser(ind)} />
-                                                </div>
-                                            </StyledTableCell>
-                                        </StyledTableRow>
-                                    )) : <StyledTableCell align="left">No Data Found</StyledTableCell>}
-                                </TableBody>
-                            </Table>
-                        </TableContainer>
+                    {userData ?
+                        <div>
+                            <TableContainer component={Paper} style={{ marginBottom: '20px' }}>
+                                <Table aria-label="customized table">
+                                    <TableHead>
+                                        <TableRow>
+                                            <StyledTableCell>First Name</StyledTableCell>
+                                            <StyledTableCell align="left">Last Name</StyledTableCell>
+                                            <StyledTableCell align="left">Email</StyledTableCell>
+                                            <StyledTableCell align="left">Is Verified</StyledTableCell>
+                                            <StyledTableCell align="left">Role</StyledTableCell>
+                                            {/* <StyledTableCell align="right">Actions</StyledTableCell> */}
+                                        </TableRow>
+                                    </TableHead>
+                                    <TableBody>
+                                        {currentItems.map((row, ind) => (
+                                            <StyledTableRow key={ind}>
+                                                <StyledTableCell align="left">{row?.fname}</StyledTableCell>
+                                                <StyledTableCell align="left" >{row?.lname}</StyledTableCell>
+                                                <StyledTableCell align="left">{row?.email}</StyledTableCell>
+                                                <StyledTableCell align="left">{row?.mobile_otp_verified === true ? 'Verified' : 'Not Verified'}</StyledTableCell>
+                                                <StyledTableCell align="left">{row?.user_role}</StyledTableCell>
+                                                {/* <StyledTableCell align="left">
+                                                    <div className='actionsButton'>
+                                                        <EditIcon style={{ cursor: 'pointer', color: '#5bb4d6' }} onClick={() => handleEditClick(row, ind)} />
+                                                        <div style={{ width: '1px', background: 'black' }}></div>
+                                                        <DeleteIcon style={{ cursor: 'pointer', color: '#5bb4d6' }} onClick={() => deleteUser(ind)} />
+                                                    </div>
+                                                </StyledTableCell> */}
+                                            </StyledTableRow>
+                                        ))}
+                                    </TableBody>
+                                </Table>
+                            </TableContainer>
+                            <Pagination pageCount={Math.ceil(userData?.length / itemsPerPage)} handlePageClick={handlePageClick} />
+                        </div>
                         :
-                        <h2 className="secondaryHeading fw-bold" style={{textAlign:'center'}}>
+                        <h2 className="secondaryHeading fw-bold" style={{ textAlign: 'center' }}>
                             <span className="primaryText">No Data Found</span>
                         </h2>
                     }
                 </div>
             </div>
             <CreateUsers
-            show={isAddingUser}
-            modalHandler={() => setIsAddingUser(false)}
-            addUser={addUser}
-            newUser={newUser}
-            setNewUser={setNewUser}
+                show={isAddingUser}
+                modalHandler={() => setIsAddingUser(false)}
+                addUser={addUser}
+                newUser={newUser}
+                setNewUser={setNewUser}
             />
             {editedUser && <EditUsers
-            show={isEditing}
-            modalHandler={() => setIsEditing(false)}
-            updateUser={updateUser}
-            editedUser={editedUser}
-            setEditedUser={setEditedUser}
+                show={isEditing}
+                modalHandler={() => setIsEditing(false)}
+                updateUser={updateUser}
+                editedUser={editedUser}
+                setEditedUser={setEditedUser}
             />}
         </div>
     )
