@@ -136,7 +136,7 @@ function MemoryTab({ memoryTitle, selectedTab }) {
                     </div>
                     <div>
                         {
-                            (isLoading ? <div style={{ textAlign: 'center' }}> <CircularProgress /></div> : (
+                            (isLoading ? <div style={{ textAlign: 'center' }}> <CircularProgress /></div> : memories && memories.length > 0 ? (
                                 <TableContainer component={Paper} style={{ marginBottom: '20px' }}>
                                     <Table aria-label="customized table">
                                         <TableHead>
@@ -179,11 +179,11 @@ function MemoryTab({ memoryTitle, selectedTab }) {
                                     </Table>
                                 </TableContainer>
                             )
-                                // : (
-                                //     <h2 className="secondaryHeading fw-bold" style={{ textAlign: 'center' }}>
-                                //         <span className="primaryText">No Data Found</span>
-                                //     </h2>
-                                // )
+                                : (
+                                    <h2 className="secondaryHeading fw-bold" style={{ textAlign: 'center' }}>
+                                        <span className="primaryText">No Data Found</span>
+                                    </h2>
+                                )
                             )
                         }
                     </div>

@@ -1,4 +1,4 @@
-import React, { useState,useEffect } from "react";
+import React, { useState, useEffect } from "react";
 // COMPONENTS
 import CreateLifestoneModal from "../DashboardComponents/CreateLifestoneModal";
 import DashboardNav from "../DashboardComponents/DashNav/DashboardNav";
@@ -14,7 +14,6 @@ import honorGuards from "../../../Assets/img/honorGuards.jpg";
 import lestWeForget from "../../../Assets/img/lestWeForget.jpg";
 import photoWall from "../../../Assets/img/photoWall.jpg";
 import solidersMemory from "../../../Assets/img/solidersMemory.jpg";
-import headerBg from "../../../Assets/img/sunsetAndTree.jpg";
 import tanDog from "../../../Assets/img/tanDog.jpg";
 // ICONS
 import { PlusCircleFill } from "react-bootstrap-icons";
@@ -33,9 +32,9 @@ const LifeStones = () => {
   };
 
   useEffect(() => {
-    fetchHumans(setHumanData,setIsloading,token);
+    fetchHumans(setHumanData, setIsloading, token);
   }, [])
-  
+
   // Jsx
   return (
     <div className="dashboardBody pb-md-5 pb-4">
@@ -59,26 +58,29 @@ const LifeStones = () => {
                 Your <span className="primaryText">LifeStones</span>
               </h2>
             </div>
-            <div className="col-12 col-md-6 col-lg-4 col-xl-3">
-              {
-                humanData && humanData !=null && humanData.length > 0 ?
-                isLoading ? <CircularProgress/> : humanData.map((human,index)=>{
-                    return (
-                      <LifeStonesCard
-                        key={index}
-                        headerBg={headerBg}
-                        lifestoneImg={null}
-                        title={human?.name}
-                        description={human?.bio}
-                        access="Public"
-                        lsLink="/pet-lifestone"
-                      />
-                    )
-                  }) : 
-                  <h2 className="secondaryHeading fw-bold" style={{textAlign:'center'}}>
-                    <span className="primaryText">No Data Found</span>
-                  </h2>
-              }
+            <div className="">
+              {/*col-12 col-md-6 col-lg-4 col-xl-3 */}
+              {humanData && humanData.length > 0 ? (
+                isLoading ? (
+                  <CircularProgress />
+                ) : (
+                  humanData.map((human, index) => (
+                    <LifeStonesCard
+                      key={index}
+                      headerImg={human?.humanProfileImages[60]?.image_url}
+                      lifestoneImg={null}
+                      title={human?.name}
+                      description={human?.bio}
+                      access="Public"
+                      lsLink="/person-lifestone"
+                    />
+                  ))
+                )
+              ) : (
+                <h2 className="secondaryHeading fw-bold" style={{ textAlign: 'center' }}>
+                  <span className="primaryText">No Data Found</span>
+                </h2>
+              )}
               {/* <LifeStonesCard
                 headerBg={headerBg}
                 lifestoneImg={tanDog}
@@ -88,7 +90,7 @@ const LifeStones = () => {
                 lsLink="/pet-lifestone"
               /> */}
             </div>
-            <div className="col-12 col-md-6 col-lg-4 col-xl-3">
+            <div className="">
               <div className="lifeStoneCardWrapper">
                 <div
                   className="addLifestoneBtn"

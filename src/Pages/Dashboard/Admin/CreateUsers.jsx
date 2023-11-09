@@ -120,7 +120,7 @@ function CreateUsers(props) {
                                                 getRelationships.map((data, i) => (
                                                     <option
                                                         key={i}
-                                                        id={data.level}
+                                                        id={data.id}
                                                         value={data.name}
                                                     >
                                                         {data.name}

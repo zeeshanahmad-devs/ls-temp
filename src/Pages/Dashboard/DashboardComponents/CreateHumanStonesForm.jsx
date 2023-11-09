@@ -95,8 +95,8 @@ const CreateHumanStonesForm = ({ onClose }) => {
 
 
     const anyFieldEmpty = isHuman
-      ? !name || !country_loc_id || !dob || !dod || !gender || !bio || !resting_place_loc_id || !resting_place_loc_id?.length
-      : !name || !country_loc_id || !dob || !dod || !gender || !bio || !resting_place_loc_id || !breed || !resting_place_loc_id?.length;
+      ? !name || !country_loc_id || !dob || !dod || !gender || !bio || !resting_place_loc_id || !relation_id || !display_image || !profile_image[0] || !resting_place_loc_id?.length
+      : !name || !country_loc_id || !dob || !dod || !gender || !bio || !resting_place_loc_id || !breed || !display_image || !profile_image[0] || !resting_place_loc_id?.length;
 
       if (anyFieldEmpty) {
         toast.error("All fields are required", {
@@ -301,8 +301,8 @@ const CreateHumanStonesForm = ({ onClose }) => {
                   src={profileImage ? profileImage?.original : ( sadGuy)}
                   alt="profile"
                 /> */}
-                {profile_image ? (
-                  <img src={profile_image.original} alt="profile" />
+                 {profile_image ? (
+                  <img src={profile_image[0].name} alt="profile" />
                 ) : (
                   <img src={sadGuy} alt="profile" />
                 )}

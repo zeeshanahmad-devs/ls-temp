@@ -7,7 +7,7 @@ import lifestoneImg from "../../../Assets/img/tanDog.jpg";
 import Cookies from "js-cookie";
 import { PlusCircleFill, XCircleFill } from "react-bootstrap-icons";
 import { CircularProgress } from "@mui/material";
-import { populateLocations, populateOptions, submitLifeStone, uploadImage } from "../../../api";
+import { fetchRelationships, populateLocations, populateOptions, submitLifeStone, uploadImage } from "../../../api";
 import Button from "@mui/material/Button";
 import ArrowRight from "@mui/icons-material/ArrowRight";
 import { Dropdown, DropdownMenuItem, DropdownNestedMenuItem } from "../../../Components/UI/DropDown";
@@ -43,9 +43,14 @@ const CreateLifestoneForm = ({ onClose }) => {
   const [human_rank, setHuman_rank] = useState("");
   const [isLocationLoading, setIsLocationLoading] = useState(false);
   const [subLocations, setSubLocations] = useState(null);
-  const [profileImage, setProfileImage] = useState(null);
+  // const [profileImage, setProfileImage] = useState(null);
   const [profileImageSrc, setProfileImageSrc] = useState(null);
-  const [image, setImage] = useState(null);
+  const [image, setDisplayImage] = useState([]);
+  const [relation_id, setRelation_id] = useState(null);
+  const [getRelationships, setRelationships] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const [profile_image, setProfileImage] = useState(null);
+
   // Cookies
   const token = Cookies.get("Token");
   // Handlers
@@ -63,8 +68,8 @@ const CreateLifestoneForm = ({ onClose }) => {
     e.preventDefault();
     const isHuman = lsFor !== "pet";
     const anyFieldEmpty = isHuman
-      ? !name || !country_loc_id || !dob || !dod || !gender || !bio || !resting_place_loc_id || !resting_place_loc_id?.length
-      : !name || !country_loc_id || !dob || !dod || !gender || !bio || !resting_place_loc_id || !breed || !resting_place_loc_id?.length;
+      ? !name || !country_loc_id || !dob || !dod || !gender || !bio || !relation_id || !resting_place_loc_id || !resting_place_loc_id?.length || !profile_image[0] || !image
+      : !name || !country_loc_id || !dob || !dod || !gender || !bio || !resting_place_loc_id || !breed || !resting_place_loc_id?.length || !profile_image[0] || !image;
 
     if (anyFieldEmpty) {
       toast.error("All fields are required", {
@@ -88,12 +93,15 @@ const CreateLifestoneForm = ({ onClose }) => {
       dod,
       gender,
       bio,
+      relation_id,
       obituary_cause,
       prefered_charities,
       name_of_cemetery,
       us_veteran,
       human_rank,
-      resting_place_loc_id: resting_place_loc_id ?? locations[0].location_id
+      resting_place_loc_id: resting_place_loc_id ?? locations[0].location_id,
+      "display_image[]": image,
+      'profile_image': profile_image[0]
     };
 
     const bodyPet = {
@@ -104,11 +112,13 @@ const CreateLifestoneForm = ({ onClose }) => {
       gender,
       bio,
       breed,
-      resting_place_loc_id: resting_place_loc_id ?? locations[0].location_id
+      resting_place_loc_id: resting_place_loc_id ?? locations[0].location_id,
+      "display_image[]": image,
+      'profile_image': profile_image[0]
     };
     let End_Point;
     let payload;
-    if (lsFor == "pet") {
+    if (lsFor === "pet") {
       End_Point = PET;
       payload = bodyPet;
     } else {
@@ -123,9 +133,11 @@ const CreateLifestoneForm = ({ onClose }) => {
   // }, []);
 
   useEffect(() => {
-    populateOptions(setIsLocationLoading,setCountries,setGetCountryErr,token);
+    populateOptions(setIsLocationLoading, setCountries, setGetCountryErr, token);
   }, []);
-
+  useEffect(() => {
+    fetchRelationships(setRelationships, setLoading, token)
+  }, []);
   const menuItems = () => {
     let items = [];
     locations && locations?.length > 0 &&
@@ -187,14 +199,19 @@ const CreateLifestoneForm = ({ onClose }) => {
       })
     return items;
   }
-  const handleImageUpload = (event) => {
-    const file = event.target.files[0];
-    setProfileImageSrc(event.target.result);
-    const formData = new FormData();
-    formData.append('image', file);
-    uploadImage(formData, token, setProfileImage);
+  // const handleImageUpload = (event) => {
+  //   const file = event.target.files[0];
+  //   setProfileImageSrc(event.target.result);
+  //   const formData = new FormData();
+  //   formData.append('image', file);
+  //   uploadImage(formData, token, setProfileImage);
+  // }
+  const handleImageUpload = (e) => {
+    const file = e.target.files
+    setProfileImage(file);
   }
-  useEffect(() => { }, [profileImage])
+
+  useEffect(() => { }, [profile_image])
   const handleCountryChange = (e) => {
     if (e.target.options[e.target.selectedIndex].id) {
       setCountry_loc_id(Number(e.target.options[e.target.selectedIndex].id));
@@ -207,6 +224,8 @@ const CreateLifestoneForm = ({ onClose }) => {
   const handleCancelClick = () => {
     populateLocations(country_loc_id, setIsLocationLoading, setLocations, token);
   }
+
+
   // Jsx
   return (
     <div className="createLsWrapper">
@@ -230,7 +249,7 @@ const CreateLifestoneForm = ({ onClose }) => {
                 ))
               : null}
           </select> */}
-          <h6 className="normalText">I am creating for</h6>
+          <h6 className="normalText">I am creating for11</h6>
           {/* Creating for */}
           <div className="col-12 mb-3 mb-md-4">
             <span
@@ -267,10 +286,15 @@ const CreateLifestoneForm = ({ onClose }) => {
           <div className="col-12 mb-3 mb-md-4">
             <div className="profileImgUpload">
               <div className="profileUploadImg">
-                <img
+                {/* <img
                   src={profileImage ? profileImage?.original : (sadGuy)}
                   alt="profile"
-                />
+                /> */}
+                {profile_image ? (
+                  <img src={profile_image[0].name} alt="profile" />
+                ) : (
+                  <img src={sadGuy} alt="profile" />
+                )}
                 <span className="uploadLsPicture">
                   <label className="uploadLsPicture" htmlFor="fileInput">
                     <PlusCircleFill />
@@ -366,6 +390,43 @@ const CreateLifestoneForm = ({ onClose }) => {
           </div>
           {lsFor === "person" ? (
             <>
+              <div className="col-12 mb-3 mb-md-4">
+                {/* <label htmlFor="lsRestingPlace" className="mb-1 paragraphStandard">Locate resting place</label> */}
+                {/* <input id='lsRestingPlace' type='text' className="form-control w-100 paragraphStandard" name='lsRestingPlace' placeholder='https://www.google.com/maps/dir//408' /> */}
+                <label
+                  htmlFor="relationship"
+                  className="mb-1 paragraphStandard"
+                >
+                  RelationShip:
+                </label>
+                <select
+                  name="relationship"
+                  id="relationship"
+                  className="form-control findLocatoin"
+                  onChange={(e) => {
+                    setRelation_id(e.target.options[e.target.selectedIndex].id)
+                  }}
+                >
+                  <option value="">Select</option>
+                  {getRelationships != null ? (
+                    getRelationships.map((data, i) => (
+                      <option
+                        key={i}
+                        id={data.relationship_id}
+                        value={data.name}
+                      >
+                        {data.name}
+                      </option>
+                    ))
+                  ) : (
+                    <>
+                      <option id="" value="">
+                        No Data Found
+                      </option>
+                    </>
+                  )}
+                </select>
+              </div>
               {/* Obituary */}
               <div className="col-12 mb-3 mb-md-4">
                 <label htmlFor="lsObituary" className="mb-1 paragraphStandard">
@@ -590,7 +651,7 @@ const CreateLifestoneForm = ({ onClose }) => {
               name="lsUploadImg"
             />
           </div> */}
-          <ImageUpload setImage={setImage} />
+          <ImageUpload setDisplayImage={setDisplayImage} display_image={image} />
           {/* Image Uploaded */}
           {
             image !== null && image?.original &&

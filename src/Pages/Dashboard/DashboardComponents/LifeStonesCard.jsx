@@ -1,11 +1,12 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import headerBg from "../../../Assets/img/sunsetAndTree.jpg";
 
-const LifeStonesCard = ({ headerBg, lifestoneImg, title, description, access, lsLink }) => {
+const LifeStonesCard = ({ headerImg, lifestoneImg, title, description, access, lsLink }) => {
   return (
     <Link to={lsLink} className='text-decoration-none normalText dLsLinks'>
-      <div className='lifeStoneCardWrapper'>
-        <div className='lsCardHeader' style={{ backgroundImage: `url(${headerBg})` }}>
+      <div className='lifeStoneCardWrapper' style={{marginBottom:'20px'}}>
+        <div className='lsCardHeader' style={{ backgroundImage: `url(${headerImg ? headerImg : headerBg})` }}>
           <p>&#x2022; {access}</p>
           <div className='pImgBox'>{
             lifestoneImg ? 

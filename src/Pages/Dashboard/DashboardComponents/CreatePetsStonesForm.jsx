@@ -63,8 +63,8 @@ const CreatePetsStoneForm = ({ onClose }) => {
     const isHuman = lsFor !== "pet"; 
 
     const anyFieldEmpty = isHuman
-      ? !name || !country_loc_id || !dob || !dod || !gender || !bio || !resting_place_loc_id || !resting_place_loc_id?.length
-      : !name || !country_loc_id || !dob || !dod || !gender || !bio || !resting_place_loc_id || !breed || !resting_place_loc_id?.length;
+      ? !name || !country_loc_id || !dob || !dod || !gender || !bio || !resting_place_loc_id || !image || ! profileImage[0] || !resting_place_loc_id?.length
+      : !name || !country_loc_id || !dob || !dod || !gender || !bio || !resting_place_loc_id || !breed || !image || ! profileImage[0] || !resting_place_loc_id?.length;
 
     if (anyFieldEmpty) {
       toast.error("All fields are required", {
@@ -263,10 +263,15 @@ const CreatePetsStoneForm = ({ onClose }) => {
           <div className="col-12 mb-3 mb-md-4">
             <div className="profileImgUpload">
               <div className="profileUploadImg">
-                <img
+                {/* <img
                   src={profileImage ? profileImage?.original : (sadGuy)}
                   alt="profile"
-                />
+                /> */}
+                 {profileImage ? (
+                  <img src={profileImage[0].name} alt="profile" />
+                ) : (
+                  <img src={sadGuy} alt="profile" />
+                )}
                 <span className="uploadLsPicture">
                   <label className="uploadLsPicture" htmlFor="fileInput">
                     <PlusCircleFill />
