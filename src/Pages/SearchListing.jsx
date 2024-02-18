@@ -1,168 +1,124 @@
-import React, { useEffect, useState } from 'react'
-import Footer from '../Layouts/Footer/Footer'
-import NavBar from '../Layouts/Header/NavBar'
-import heroImage from "../Assets/img/image4.png";
-import { Link, useLocation } from 'react-router-dom';
+import React, { useEffect, useState } from 'react';
 import Cookies from 'js-cookie';
-import { fetchHumans, search } from '../api';
-import { Checkbox, CircularProgress } from '@mui/material';
-import LifeStonesCard from './Dashboard/DashboardComponents/LifeStonesCard';
-import headerBg from "../Assets/img/sunsetAndTree.jpg";
-import { Image } from 'react-bootstrap';
-// import SearchFilter from './SearchFilter';
+import { useLocation, useNavigate } from 'react-router-dom';
+// MUI Imports
+import { LinearProgress } from '@mui/material';
+// Components
+import Footer from '../Layouts/Footer/Footer';
+import NavBar from '../Layouts/Header/NavBar';
+import heroImage from '../Assets/img/search2.png';
 import SearchFilter from './Dashboard/DashboardComponents/SearchFilter';
+// APIs
+import { fetchHumans, search } from '../api';
+// Assets
+import noImage from '../Assets/img/noImage.jpg';
+
 function SearchListing() {
+	const navigateTo = useNavigate();
+	const [humanData, setHumanData] = useState(null);
+	const [isLoading, setIsloading] = useState(false);
+	const [searchData, setSearchData] = useState([]);
 
-    const [humanData, setHumanData] = useState(null);
-    const [isLoading, setIsloading] = useState(false);
-    const [searchData, setSearchData] = useState([]);
+	const location = useLocation();
+	const searchParams = new URLSearchParams(location.search);
 
-    const location = useLocation();
-    const searchParams = new URLSearchParams(location.search);
+	let data = '';
 
-    let data = '';
+	const name = searchParams.get('name');
+	const type = searchParams.get('type');
+	const dob = searchParams.get('dob');
+	const dod = searchParams.get('dod');
+	const countryRestPlace = searchParams.get('countryRestPlace');
+	const restplace = searchParams.get('restplace');
+	const token = Cookies.get('Token');
 
-    const name = searchParams.get('name');
-    const type = searchParams.get('type');
-    const dob = searchParams.get('dob');
-    const dod = searchParams.get('dod');
-    const countryRestPlace = searchParams.get('countryRestPlace');
-    const restplace = searchParams.get('restplace');
-    const token = Cookies.get("Token");
+	if (name !== null || dob !== null || dod !== null || countryRestPlace !== null || restplace !== null) {
+		data = name || dob || dod || countryRestPlace || restplace;
+	} else {
+		data = type;
+	}
 
-    if (name !== null || dob !== null || dod !== null || countryRestPlace !== null || restplace !== null) {
+	useEffect(() => {
+		setIsloading(true);
+		setSearchData([]);
+		fetchHumans(setHumanData, setIsloading, token);
+		search(setSearchData, data, type, token, setIsloading);
+	}, [name, type, dob, dod, countryRestPlace, restplace]);
 
-        data = name || dob || dod || countryRestPlace || restplace;
-    } else {
-        data = type;
-    }
+	// -------------------- Page Content Flow --------------------
+	let pageContent = null;
 
-    useEffect(() => {
-        fetchHumans(setHumanData, setIsloading, token);
-        search(setSearchData, data, type, token,setIsloading);
-    }, [])
+	if (isLoading && searchData.length === 0) {
+		pageContent = <LinearProgress />;
+	} else if (searchData.length > 0) {
+		pageContent = (
+			<div className='row gx-3 gy-md-0 gy-3'>
+				{searchData.map((human, index) => {
+					let imageUrl =
+						human &&
+						human?.images &&
+						index !== undefined &&
+						human.images[index] &&
+						human.images[index][60] &&
+						human?.images[index][60]?.image_url;
+					return (
+						<div className='col-md-3 ' key={human?.humain}>
+							<div
+								class='card searchItemCard'
+								onClick={() =>
+									navigateTo(`/detail/${type}/${type === 'human' ? human?.human_id : human?.pet_id}`)
+								}>
+								<img src={imageUrl || noImage} class='card-img-top' alt={human?.name} />
+								<div class='card-body'>
+									<h5 class='card-title'>{human?.name}</h5>
+									<p className='cardFamilyName'>Family Name | Pets Name</p>
+									<p class='card-text'>{human?.bio}</p>
+									<p className='cardDate'>Date of Birth : {human?.dob ? human?.dob : 'N/A'}</p>
+									<p className='cardDate'>Date of Death :{human?.dod ? human?.dod : 'N/A'}</p>
+								</div>
+							</div>
+						</div>
+					);
+				})}
+			</div>
+		);
+	} else if (!isLoading) {
+		pageContent = (
+			<h2 className='secondaryHeading fw-bold' style={{ textAlign: 'center' }}>
+				<span className='primaryText'>No Data Found</span>
+			</h2>
+		);
+	}
 
-    return (
-        <div>
-            <div className="">
-                <NavBar selectedNav="home" />
-            </div>
-            <div
-                //   className="heroSectionWrapper"
-                style={{ backgroundImage: `url(${heroImage})`, height: '30vh', display: 'flex', justifyContent: 'center', alignItems: 'center' }}
-            >
-                <div className="customContainer ">
-                    <SearchFilter />
-                </div>
-            </div>
-            <div className='customContainer'>
+	return (
+		<div>
+			<div className=''>
+				<NavBar selectedNav='home' />
+			</div>
+			<div
+				style={{
+					backgroundImage: `url(${heroImage})`,
+					height: '50vh',
+					backgroundPosition: 'center',
+					display: 'flex',
+					backgroundSize: 'cover',
+					justifyContent: 'center',
+					alignItems: 'center',
+				}}>
+				<div className='col-12 text-center'>
+					<h1 className='primaryHeading headerImgTitle'>Memories</h1>
+				</div>
+			</div>
+			<div>
+				<div style={{ marginTop: '-90px' }}>
+					<SearchFilter />
+				</div>
+			</div>
 
-                {searchData && searchData.length > 0 && <div style={{ padding: '20px  0px ' }}>
-                    <p style={{ fontWeight: 'bold', margin: '0px', fontSize: '1.75rem' }}>Filter Results</p>
-                    <p>{searchData.length} Life stones Found</p>
-                </div>}
-                <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                    <div style={{ border: '1px solid #5cb491', width: '20%', height: '20%', padding: '20px 0px', borderRadius: '10px' }}>
-                        <div className="col-12 text-start mb-3">
-                            <Checkbox defaultChecked color="success" />
-                            <label
-                                labelfor="rememberMe"
-                                className="form-check-label "
-                            >
-                                Human
-                            </label>
-                        </div>
-                        <div className="col-12 text-start mb-3">
-                            <Checkbox color="success" />
-                            <label
-                                labelfor="rememberMe"
-                                className="form-check-label "
-                            >
-                                Pets
-                            </label>
-                        </div>
-                    </div>
-                    <div style={{ width: '75%' }}>
-                        {
-                            searchData && searchData != null && searchData.length > 0 ?
-                                isLoading ? <CircularProgress /> : searchData.map((human, index) => {
-                                    return (
-                                        <Link to={`/detail/${type}/${type === 'human' ? human?.human_id : human?.pet_id}`} className='text-decoration-none normalText dLsLinks' style={{ display: 'flex', justifyContent: 'center' }}>
-                                            <div className='lifeStoneCardWrapper' style={{ height: 'auto', border: '1px solid #e7e4e4' }}>
-                                                <div className="lsCardBody" style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', margin: '0px' }}>
-                                                    <div style={{ display: 'flex', gap: '5%', alignItems: 'flex-start' }}>
-                                                        {human && human?.images && index !== undefined && human.images[index] && human.images[index][60] && (
-                                                            <img src={human?.images[index][60]?.image_url} alt="image" style={{ height: '80px', width: '80px', borderRadius: '10px' }} />
-                                                        )}
-
-                                                        <div>
-                                                            <h3 style={{ margin: '0px' }}>{human?.name}</h3>
-                                                            <p style={{ margin: '0px' }}>{human?.bio}</p>
-                                                            <p style={{ margin: '0px' }}>{human?.name_of_cemetery}</p>
-                                                            {/* <p style={{margin:'0px'}}>{human?.obituary_cause}</p> */}
-                                                            {/* headerBg */}
-                                                        </div>
-                                                    </div>
-                                                    {/* <div style={{ display: 'flex', gap: '5px', alignItems: 'baseline' }}>
-                                                    <h3>Bio:</h3>
-                                                    <p>{human?.bio}</p>
-                                                </div> */}
-                                                    {/* <div style={{display:'flex',gap:'5px',alignItems:'baseline'}}>
-                                                    <h3>Gender:</h3>
-                                                    <p>{human?.gender}</p>
-                                                </div> */}
-                                                    {/* <div style={{ display: 'flex', gap: '5px', alignItems: 'baseline' }}>
-                                                    <h3>Name of cemetry:</h3>
-                                                    <p>{human?.name_of_cemetery}</p>
-                                                </div>
-                                                <div style={{ display: 'flex', gap: '5px', alignItems: 'baseline' }}>
-                                                    <h3>Obituary cause:</h3>
-                                                    <p>{human?.obituary_cause}</p>
-                                                </div> */}
-                                                    {/* <div style={{display:'flex',gap:'5px',alignItems:'baseline'}}>
-                                                    <h3>Prefered_charities:</h3>
-                                                    <p>{human?.prefered_charities}</p>
-                                                </div> */}
-                                                    {/* <h3>Name: {human?.name}</h3>
-                                                <p>Bio: {human?.bio}</p>
-                                                <p>Gender: {human?.gender}</p>
-                                                <p>Name of cemetry: {human?.name_of_cemetery}</p>
-                                                <p>Obituary cause: {human?.obituary_cause}</p>
-                                                <p>Prefered_charities: {human?.prefered_charities}</p> */}
-                                                </div>
-                                            </div>
-
-                                        </Link>
-                                    )
-                                }) :
-                                <h2 className="secondaryHeading fw-bold" style={{ textAlign: 'center' }}>
-                                    <span className="primaryText">No Data Found</span>
-                                </h2>
-                        }</div>
-                </div>
-            </div>
-            {/* <div className="subscribeWrapper">
-                <div className="customContainer overflow-hidden">
-                    <div className="row g-2 justify-content-center align-items-center ">
-                        <div className="col-12 col-lg-3 col-xl-2 text-center text-lg-start">
-                            <h2 className="secondaryHeading fw-bold">Subscribe</h2>
-                        </div>
-                        <div className="col-12 col-lg-6 col-xl-8">
-                            <input
-                                type="email"
-                                placeholder="Enter email here"
-                                className="subEmail"
-                            />
-                        </div>
-                        <div className="col-12 col-lg-3 col-xl-2 text-center text-lg-end mt-4 pt-2 pt-lg-0 mt-lg-0">
-                            <button className="subSignUpBtn">Sign Up</button>
-                        </div>
-                    </div>
-                </div>
-            </div> */}
-            <Footer />
-        </div>
-    )
+			<div className='customContainer mb-5'>{pageContent}</div>
+			<Footer />
+		</div>
+	);
 }
 
-export default SearchListing
+export default SearchListing;

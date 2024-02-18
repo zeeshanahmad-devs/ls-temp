@@ -1,9 +1,19 @@
-import React, { useEffect, useState } from 'react'
-import { PlusCircleFill, XCircleFill } from 'react-bootstrap-icons'
+import React, { useEffect, useState } from 'react';
+import { PlusCircleFill, XCircleFill } from 'react-bootstrap-icons';
 import CreateLifestoneModal from '../DashboardComponents/CreateLifestoneModal';
 import UpdateLifestoneModal from '../DashboardComponents/UpdateLifeStonesModal';
 import Cookies from 'js-cookie';
-import { deleteHumansapi, fetchHumans, fetchLifeStonesStatusPets, fetchLifeStonesStatusUsers, updateHumansapi, changeStoneStatus, updateMemoryStatus, fetchAllMemories, fetchMemories } from '../../../api';
+import {
+	deleteHumansapi,
+	fetchHumans,
+	fetchLifeStonesStatusPets,
+	fetchLifeStonesStatusUsers,
+	updateHumansapi,
+	changeStoneStatus,
+	updateMemoryStatus,
+	fetchAllMemories,
+	fetchMemories,
+} from '../../../api';
 import { CircularProgress, Dialog, DialogActions, DialogContent, DialogTitle } from '@mui/material';
 import { styled } from '@mui/material/styles';
 import Table from '@mui/material/Table';
@@ -19,152 +29,188 @@ import DeleteIcon from '@mui/icons-material/Delete';
 import moment from 'moment/moment';
 
 const StyledTableCell = styled(TableCell)(({ theme }) => ({
-  [`&.${tableCellClasses.head}`]: {
-    backgroundColor: '#5bb4d6',
-    color: theme.palette.common.white,
-  },
-  [`&.${tableCellClasses.body}`]: {
-    fontSize: 14,
-  },
+	[`&.${tableCellClasses.head}`]: {
+		backgroundColor: '#5bb4d6',
+		color: theme.palette.common.white,
+	},
+	[`&.${tableCellClasses.body}`]: {
+		fontSize: 14,
+	},
 }));
 const StyledTableRow = styled(TableRow)(({ theme }) => ({
-  '&:nth-of-type(odd)': {
-    backgroundColor: theme.palette.action.hover,
-  },
-  // hide last border
-  '&:last-child td, &:last-child th': {
-    border: 0,
-  },
+	'&:nth-of-type(odd)': {
+		backgroundColor: theme.palette.action.hover,
+	},
+	// hide last border
+	'&:last-child td, &:last-child th': {
+		border: 0,
+	},
 }));
 
 const MemoryStatusTab = ({ title, type }) => {
-  const [showModal, setShowModal] = useState(false);
-  const [showEditModal, setShowEditModal] = useState(false);
-  const [humanData, setHumanData] = useState(null);
-  const [isLoading, setIsloading] = useState(false);
-  const [selectedData, setSelectedData] = useState(null);
-  const [open, setOpen] = useState(null);
-  const [isButtonDisabled, setIsButtonDisabled] = useState(false);
-  const [selectedRow, setSelectedRow] = useState(null);
-  const [selectedAction, setSelectedAction] = useState(null)
-  const [memories, setMemories] = useState([]);
-  const [statusMemories, setStatusMemory] = useState([])
+	const [showModal, setShowModal] = useState(false);
+	const [showEditModal, setShowEditModal] = useState(false);
+	const [humanData, setHumanData] = useState(null);
+	const [isLoading, setIsloading] = useState(false);
+	const [selectedData, setSelectedData] = useState(null);
+	const [open, setOpen] = useState(null);
+	const [isButtonDisabled, setIsButtonDisabled] = useState(false);
+	const [selectedRow, setSelectedRow] = useState(null);
+	const [selectedAction, setSelectedAction] = useState(null);
+	const [memories, setMemories] = useState([]);
+	const [statusMemories, setStatusMemory] = useState([]);
 
-  const token = Cookies.get("Token");
+	const token = Cookies.get('Token');
 
-  const handleCreateLifestone = () => {
-    setShowModal(!showModal);
-  };
-  const handleUpdateLifestone = (data) => {
-    setShowEditModal(!showEditModal);
-    setSelectedData(data);
-  };
- 
+	const handleCreateLifestone = () => {
+		setShowModal(!showModal);
+	};
+	const handleUpdateLifestone = (data) => {
+		setShowEditModal(!showEditModal);
+		setSelectedData(data);
+	};
 
-  useEffect(() => {
-    // if (type == 'human') {
-    //   fetchLifeStonesStatusUsers(setHumanData, setIsloading, token, title);
-    // } else {
-    //   fetchLifeStonesStatusPets(setHumanData, setIsloading, token, title);
-    // }
-    fetchAllMemories(setMemories, setIsloading, token)
-    // fetchMemories(setStatusMemory,setIsloading,token,title)
-  }, []);
+	useEffect(() => {
+		// if (type == 'human') {
+		//   fetchLifeStonesStatusUsers(setHumanData, setIsloading, token, title);
+		// } else {
+		//   fetchLifeStonesStatusPets(setHumanData, setIsloading, token, title);
+		// }
+		fetchAllMemories(setMemories, setIsloading, token);
+		// fetchMemories(setStatusMemory,setIsloading,token,title)
+	}, []);
 
-  const handleClick = (row, action) => {
-    setSelectedRow(row);
-    setSelectedAction(action)
-    return setOpen(true)
-  }
-  // const onApprove = (selectedRow, selectedAction) => {
-  //   console.log("selectedRow",selectedRow,"selectedAction",selectedAction)
-  //   const payload = {
-  //     "status": selectedAction
-  //   }
-  //   if (type === 'human') {
-  //     changeStoneStatus(selectedRow?.human_id, payload, setOpen, setIsButtonDisabled, token);
-  //   }
-  //   else {
-  //     changeStoneStatus(selectedRow?.pet_id, payload, setOpen, setIsButtonDisabled, token);
-  //   }
-  // }
-  const onApprove = (selectedRow, selectedAction) => {
-    const payload = {
-        "status": selectedAction
-    }
-    // updateMemoryStatus(selectedRow?.memory_id, payload, token)
-}
-  return (
-    <div >
-      <div className="bg-white m-5 overflow-hiddne p-4">
-        <div className="row g-3 px-5 justify-content-start align-items-center">
-          <div className='py-2 user-list-header' style={{ display: 'flex', alignItems: 'center' }}>
-            <h4>
-              {title.charAt(0).toUpperCase() + title.slice(1)} Memmories
-            </h4>
-            {/* <div 
+	const handleClick = (row, action) => {
+		setSelectedRow(row);
+		setSelectedAction(action);
+		return setOpen(true);
+	};
+	// const onApprove = (selectedRow, selectedAction) => {
+	//   console.log("selectedRow",selectedRow,"selectedAction",selectedAction)
+	//   const payload = {
+	//     "status": selectedAction
+	//   }
+	//   if (type === 'human') {
+	//     changeStoneStatus(selectedRow?.human_id, payload, setOpen, setIsButtonDisabled, token);
+	//   }
+	//   else {
+	//     changeStoneStatus(selectedRow?.pet_id, payload, setOpen, setIsButtonDisabled, token);
+	//   }
+	// }
+	const onApprove = (selectedRow, selectedAction) => {
+		const payload = {
+			status: selectedAction,
+		};
+		// updateMemoryStatus(selectedRow?.memory_id, payload, token)
+	};
+	return (
+		<div>
+			<div className='bg-white m-5 overflow-hiddne p-4'>
+				<div className='row g-3 px-5 justify-content-start align-items-center'>
+					<div className='py-2 user-list-header' style={{ display: 'flex', alignItems: 'center' }}>
+						<h4>{title.charAt(0).toUpperCase() + title.slice(1)} Memmories</h4>
+						{/* <div 
                   onClick={handleCreateLifestone}>
                 <Button variant="contained" style={{background:'#5bb4d6'}}>Add LifeStone</Button>
               </div> */}
-          </div>
-          <div>
-            {
-              isLoading ? <div style={{ textAlign: 'center' }}> <CircularProgress /></div> : memories && memories != null && memories.length > 0 ?
-                <TableContainer component={Paper} style={{ marginBottom: '20px' }}>
-                  <Table aria-label="customized table">
-                    <TableHead>
-                      <TableRow>
-                        <StyledTableCell>Title</StyledTableCell>
-                        <StyledTableCell align="left">Bio</StyledTableCell>
-                        <StyledTableCell align="left">Stauts</StyledTableCell>
-                        <StyledTableCell align="left">Memory Creation Date</StyledTableCell>
-                        <StyledTableCell align="right">Actions</StyledTableCell>
-                      </TableRow>
-                    </TableHead>
-                    <TableBody>
-                      {memories && memories.length > 0 ? memories.map((row) => (
-                        <StyledTableRow key={row?.human_id}>
-                          <StyledTableCell align="left">{row?.heading}</StyledTableCell>
-                          <StyledTableCell align="left" >{row?.bio}</StyledTableCell>
-                          <StyledTableCell align="left">{row?.status}</StyledTableCell>
-                          <StyledTableCell align="left">{moment(row?.created_at).format('DD-MM-YYYY')}</StyledTableCell>
-                          <StyledTableCell align="left">
-                            {
-                              title === 'in-review' &&
-                              (<div className='actionsButton'>
-                                <Button variant='contained' disabled={(isButtonDisabled)} style={{ background: title === 'pending' ? '#5cb491' : '' }} onClick={() => handleClick(row, "approved")}>Approve</Button>
-                                <Button variant='contained' disabled={(isButtonDisabled)} style={{ background: title === 'pending' ? '#5cb491' : '' }} onClick={() => handleClick(row, "rejected")}>Reject</Button>
-                              </div>)
-                            }
-                            {
-                              title === 'approved' && (
-                                <div className='actionsButton'>
-                                  <Button variant='contained' disabled={(isButtonDisabled)} onClick={() => handleClick(row, "rejected")}>Reject</Button>
-                                </div>
-                              )
-                            }
-                            {
-                              title === 'rejected' && (
-                                <div className='actionsButton'>
-                                  <Button variant='contained' disabled={(isButtonDisabled)} onClick={() => handleClick(row, "approved")}>Approve</Button>
-                                </div>
-                              )
-                            }
-                          </StyledTableCell>
-                        </StyledTableRow>
-                      )) : <StyledTableCell align="left">No Data Found</StyledTableCell>}
-                    </TableBody>
-                  </Table>
-                </TableContainer>
-                :
-                <h2 className="secondaryHeading fw-bold" style={{ textAlign: 'center' }}>
-                  <span className="primaryText">No Data Found</span>
-                </h2>
-            }
-          </div>
-        </div>
-      </div>
-      {/* <CreateLifestoneModal
+					</div>
+					<div>
+						{isLoading ? (
+							<div style={{ textAlign: 'center' }}>
+								{' '}
+								<CircularProgress />
+							</div>
+						) : memories && memories != null && memories.length > 0 ? (
+							<TableContainer component={Paper} style={{ marginBottom: '20px' }}>
+								<Table aria-label='customized table'>
+									<TableHead>
+										<TableRow>
+											<StyledTableCell>Title</StyledTableCell>
+											<StyledTableCell align='left' sx={{ width: '15%', wordBreak: 'break-all' }}>
+												Bio
+											</StyledTableCell>
+											<StyledTableCell align='left'>Stauts</StyledTableCell>
+											<StyledTableCell align='left'>Memory Creation Date</StyledTableCell>
+											<StyledTableCell align='right'>Actions</StyledTableCell>
+										</TableRow>
+									</TableHead>
+									<TableBody>
+										{memories && memories.length > 0 ? (
+											memories.map((row) => (
+												<StyledTableRow key={row?.human_id}>
+													<StyledTableCell align='left'>{row?.heading}</StyledTableCell>
+													<StyledTableCell
+														align='left'
+														sx={{ width: '15%', wordBreak: 'break-all' }}>
+														{row?.bio}
+													</StyledTableCell>
+													<StyledTableCell align='left'>{row?.status}</StyledTableCell>
+													<StyledTableCell align='left'>
+														{moment(row?.created_at).format('DD-MM-YYYY')}
+													</StyledTableCell>
+													<StyledTableCell align='left'>
+														{title === 'in-review' && (
+															<div className='actionsButton'>
+																<Button
+																	variant='contained'
+																	disabled={isButtonDisabled}
+																	style={{
+																		background:
+																			title === 'pending' ? '#5cb491' : '',
+																	}}
+																	onClick={() => handleClick(row, 'approved')}>
+																	Approve
+																</Button>
+																<Button
+																	variant='contained'
+																	disabled={isButtonDisabled}
+																	style={{
+																		background:
+																			title === 'pending' ? '#5cb491' : '',
+																	}}
+																	onClick={() => handleClick(row, 'rejected')}>
+																	Reject
+																</Button>
+															</div>
+														)}
+														{title === 'approved' && (
+															<div className='actionsButton'>
+																<Button
+																	variant='contained'
+																	disabled={isButtonDisabled}
+																	onClick={() => handleClick(row, 'rejected')}>
+																	Reject
+																</Button>
+															</div>
+														)}
+														{title === 'rejected' && (
+															<div className='actionsButton'>
+																<Button
+																	variant='contained'
+																	disabled={isButtonDisabled}
+																	onClick={() => handleClick(row, 'approved')}>
+																	Approve
+																</Button>
+															</div>
+														)}
+													</StyledTableCell>
+												</StyledTableRow>
+											))
+										) : (
+											<StyledTableCell align='left'>No Data Found</StyledTableCell>
+										)}
+									</TableBody>
+								</Table>
+							</TableContainer>
+						) : (
+							<h2 className='secondaryHeading fw-bold' style={{ textAlign: 'center' }}>
+								<span className='primaryText'>No Data Found</span>
+							</h2>
+						)}
+					</div>
+				</div>
+			</div>
+			{/* <CreateLifestoneModal
         show={showModal}
         modalHandler={handleCreateLifestone}
         title="Create a Lifestone"
@@ -180,7 +226,7 @@ const MemoryStatusTab = ({ title, type }) => {
           modalFor="editLifestone"
         />
       } */}
-      {/* <div className={`lsModal ${open ? 'showLsModal' : ''}`} onClick={()=>setOpen(!open)}>
+			{/* <div className={`lsModal ${open ? 'showLsModal' : ''}`} onClick={()=>setOpen(!open)}>
         <div className='lsModalContent' onClick={e => e.stopPropagation()}>
           <div className='lsModalCloseBtn' onClick={()=>setOpen(!open)}>
             <XCircleFill />
@@ -193,22 +239,22 @@ const MemoryStatusTab = ({ title, type }) => {
           </div>
         </div>
       </div> */}
-      <Dialog open={open} onClose={() => setOpen(false)}>
-        <DialogTitle> {selectedAction === 'approved' ? 'Approve' : 'Reject'} Status</DialogTitle>
-        <DialogContent>
-          Are you sure you want to {selectedAction === 'approved' ? 'Approve' : 'Reject'} the status:
-        </DialogContent>
-        <DialogActions>
-          <Button onClick={() => setOpen(false)} color="primary">
-            Cancel
-          </Button>
-          <Button onClick={() => onApprove(selectedRow, selectedAction)} color="primary">
-            {selectedAction === 'approved' ? 'Approve' : 'Reject'}
-          </Button>
-        </DialogActions>
-      </Dialog>
-    </div>
-  )
-}
+			<Dialog open={open} onClose={() => setOpen(false)}>
+				<DialogTitle> {selectedAction === 'approved' ? 'Approve' : 'Reject'} Status</DialogTitle>
+				<DialogContent>
+					Are you sure you want to {selectedAction === 'approved' ? 'Approve' : 'Reject'} the status:
+				</DialogContent>
+				<DialogActions>
+					<Button onClick={() => setOpen(false)} color='primary'>
+						Cancel
+					</Button>
+					<Button onClick={() => onApprove(selectedRow, selectedAction)} color='primary'>
+						{selectedAction === 'approved' ? 'Approve' : 'Reject'}
+					</Button>
+				</DialogActions>
+			</Dialog>
+		</div>
+	);
+};
 
-export default MemoryStatusTab
+export default MemoryStatusTab;
