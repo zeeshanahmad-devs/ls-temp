@@ -672,3 +672,46 @@ export const fetchAllUsers = async (setUserData, setIsLoading, token) => {
 		}
 	} catch (err) {}
 };
+export const fetchAllNotifications = async (filter, setIsLoading, token) => {
+	let url;
+	if (filter !== 'unread') {
+		url = `api/notification/type/${filter}`;
+	} else {
+		url = `api/notification/bells`;
+	}
+
+	setIsLoading(true);
+	try {
+		const response = await axios.get(url, {
+			headers: {
+				Authorization: `Bearer ${token}`,
+			},
+		});
+		if (response.data.success) {
+			setIsLoading(false);
+			if (response.status === 200) {
+				return response?.data?.data;
+			}
+		}
+	} catch (err) {
+		console.log(`error: ${err}`);
+	}
+};
+export const markAsReadNotification = async (type, id, token) => {
+	try {
+		const response = await axios.put(
+			`api/notification/update/${type}/${id}`,
+			{},
+			{
+				headers: {
+					Authorization: `Bearer ${token}`,
+				},
+			}
+		);
+		if (response) {
+			return response?.data;
+		}
+	} catch (err) {
+		console.log(`error: ${err}`);
+	}
+};
