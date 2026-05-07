@@ -1,6 +1,8 @@
+import { toast } from 'react-toastify';
 import axios from '../Assets/Utils/api';
 import { GET_LOCATION } from '../utils';
 import { Snackbar } from '@mui/material';
+import Toast from '../utils/Toast';
 
 export const populateLocations = async (id = null, setIsLocationLoading, setLocations, token) => {
 	const countryID = id ?? 1521;
@@ -56,7 +58,9 @@ export const submitLifeStone = async (
 	setUs_veteran,
 	setHuman_rank,
 	onClose,
-	token
+	token,
+	setLoading,
+	fetchData
 ) => {
 	try {
 		let response = await axios.post(endPoint, payload, {
@@ -65,29 +69,36 @@ export const submitLifeStone = async (
 				'Content-Type': 'multipart/form-data',
 			},
 		});
-		setLsFor('pet');
-		setLsVeteran(null);
-		setCountries(null);
-		setMyCountry(null);
-		setCountry_loc_id(null);
-		setGetCountryErr(null);
-		setLocations(null);
-		setSubLocation(null);
-		setResting_place_loc_id(null);
-		setName('');
-		setBreed('');
-		setDob('');
-		setDod('');
-		setGender('');
-		setBio('');
-		setObituary_cause('');
-		setPrefered_charities('');
-		setName_of_cemetery('');
-		setUs_veteran('');
-		setHuman_rank('');
-		onClose();
-		window.location.reload();
-	} catch (err) {}
+		if (response) {
+			setLsFor('pet');
+			setLsVeteran(null);
+			setCountries(null);
+			setMyCountry(null);
+			setCountry_loc_id(null);
+			setGetCountryErr(null);
+			setLocations(null);
+			setSubLocation(null);
+			setResting_place_loc_id(null);
+			setName('');
+			setBreed('');
+			setDob('');
+			setDod('');
+			setGender('');
+			setBio('');
+			setObituary_cause('');
+			setPrefered_charities('');
+			setName_of_cemetery('');
+			setUs_veteran('');
+			setHuman_rank('');
+			onClose();
+			Toast('success', response.data.message);
+			setLoading(false);
+			fetchData();
+		}
+	} catch (err) {
+		Toast('error', 'Something went wrong');
+		setLoading(false);
+	}
 };
 export const fetchHumans = async (setHumanData, setLoading, token) => {
 	setLoading(true);
@@ -179,7 +190,7 @@ export const fetchLifeStonesStatusPets = async (setHumanData, setLoading, token,
 		}
 	} catch (err) {}
 };
-export const deleteHumansapi = async (id, token) => {
+export const deleteHumansapi = async (id, token, fetchData) => {
 	// setLoading(true);
 	try {
 		const response = await axios.delete(`api/humans/${id}`, {
@@ -190,10 +201,12 @@ export const deleteHumansapi = async (id, token) => {
 		if (response) {
 			// setLoading(false);
 			// setHumanData(response.data.data);
-
-			window.location.reload();
+			Toast('success', response.data.message);
+			fetchData();
 		}
-	} catch (err) {}
+	} catch (err) {
+		Toast('error', 'Something went wrong');
+	}
 };
 export const deletePetsapi = async (id, token) => {
 	// setLoading(true);
@@ -471,7 +484,7 @@ export const fetchRelationships = async (setData, setLoading, token) => {
 		setLoading(false);
 	}
 };
-export const addUserByAdminApi = async (payload, setErrors, token, close) => {
+export const addUserByAdminApi = async (payload, setErrors, token, close, setLoading, fetchData) => {
 	// setLoading(true);
 	try {
 		const response = await axios.post(`api/admin/users/`, payload, {
@@ -480,16 +493,18 @@ export const addUserByAdminApi = async (payload, setErrors, token, close) => {
 			},
 		});
 		if (response) {
-			// setLoading(false);
-			window.location.reload();
+			setLoading(false);
+			Toast('success', response.data.message);
+			fetchData();
 			close();
 		}
 	} catch (err) {
-		// setLoading(false);
+		Toast('error', 'Something went wrong');
+		setLoading(false);
 		setErrors(err.response.data.message);
 	}
 };
-export const updateProfilePublic = async (id, data, token, setOpen) => {
+export const updateProfilePublic = async (id, data, token, setOpen, setActionLoading, fetchData) => {
 	try {
 		const response = await axios.put(`/api/update/profile/${id}`, data, {
 			headers: {
@@ -497,13 +512,27 @@ export const updateProfilePublic = async (id, data, token, setOpen) => {
 			},
 		});
 		if (response) {
+			setActionLoading(false);
 			setOpen(false);
-			window.location.reload();
+			Toast('success', response.data.message);
+			fetchData();
 		}
-	} catch (err) {}
+	} catch (err) {
+		Toast('error', 'Something went wrong');
+		setActionLoading(false);
+	}
 };
 
-export const changeStoneStatus = async (type, id, data, setOpen, setIsButtonDisabled, token) => {
+export const changeStoneStatus = async (
+	type,
+	id,
+	data,
+	setOpen,
+	setIsButtonDisabled,
+	token,
+	setActionLoading,
+	fetchData
+) => {
 	try {
 		const response = await axios.put(`/api/admin/${type}/review/${id}`, data, {
 			headers: {
@@ -515,9 +544,14 @@ export const changeStoneStatus = async (type, id, data, setOpen, setIsButtonDisa
 		if (response) {
 			setOpen(false);
 			setIsButtonDisabled(false);
-			window.location.reload();
+			setActionLoading(false);
+			fetchData();
+			Toast('success', response.data.message);
 		}
-	} catch (err) {}
+	} catch (err) {
+		Toast('error', 'Something went wrong!');
+		setActionLoading(false);
+	}
 };
 
 export const fetchFamilyMembers = async (setFamilyMembers, token, setIsloading) => {

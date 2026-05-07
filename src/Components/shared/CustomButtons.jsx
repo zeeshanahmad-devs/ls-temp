@@ -1,5 +1,11 @@
 import { LoadingButton } from '@mui/lab';
-import { styled } from '@mui/material';
+import { Button, styled } from '@mui/material';
+
+export const RoundCornerButton = styled(Button)(({ theme }) => ({
+	minWidth: '100px',
+	borderRadius: '12px',
+	padding: '10px 20px',
+}));
 
 export const CustomLoadingButton = styled(LoadingButton)(({ theme, color }) => ({
 	minWidth: '150px',

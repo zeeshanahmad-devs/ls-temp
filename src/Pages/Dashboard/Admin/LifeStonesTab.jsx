@@ -16,6 +16,7 @@ import EditIcon from '@mui/icons-material/Edit';
 import DeleteIcon from '@mui/icons-material/Delete';
 import CreateHumanStonesModal from '../DashboardComponents/CreateHumanStonesModal';
 import Pagination from './Pagination';
+import { CustomLoadingButton, RoundCornerButton } from '../../../Components/shared/CustomButtons';
 
 const StyledTableCell = styled(TableCell)(({ theme }) => ({
 	[`&.${tableCellClasses.head}`]: {
@@ -43,6 +44,7 @@ function LifeStonesTab() {
 	const [isLoading, setIsloading] = useState(false);
 	const [selectedData, setSelectedData] = useState(null);
 	const [open, setOpen] = useState(false);
+	const [isActionLoading, setActionLoading] = useState(false);
 	const [currentPage, setCurrentPage] = useState(0);
 	const itemsPerPage = 5;
 	const token = Cookies.get('Token');
@@ -57,17 +59,20 @@ function LifeStonesTab() {
 	const handleUpdateLifestone = (data) => {
 		fetchSingleHumans(data?.human_id, setSelectedData, setIsloading, token, show);
 	};
-
-	useEffect(() => {
+	const fetchData = () => {
 		fetchHumans(setHumanData, setIsloading, token);
+	};
+	useEffect(() => {
+		fetchData();
 	}, []);
 
 	const onApprove = () => {
+		setActionLoading(true);
 		const payload = {
 			type: 'human',
 			is_public: 1,
 		};
-		updateProfilePublic(selectedData?.human_id, payload, token, setOpen);
+		updateProfilePublic(selectedData?.human_id, payload, token, setOpen, setActionLoading, fetchData);
 	};
 	const handlePageClick = (data) => {
 		setCurrentPage(data.selected);
@@ -156,7 +161,7 @@ function LifeStonesTab() {
 																<DeleteIcon
 																	style={{ cursor: 'pointer', color: '#5bb4d6' }}
 																	onClick={() =>
-																		deleteHumansapi(row?.human_id, token)
+																		deleteHumansapi(row?.human_id, token, fetchData)
 																	}
 																/>
 															</div>
@@ -207,6 +212,7 @@ function LifeStonesTab() {
 			</div>
 			<CreateHumanStonesModal
 				show={showModal}
+				fetchData={fetchData}
 				modalHandler={handleCreateLifestone}
 				title='Create a Lifestone'
 				modalFor='createLifestone'
@@ -225,12 +231,19 @@ function LifeStonesTab() {
 				<DialogTitle>Approve Status</DialogTitle>
 				<DialogContent>Are you sure you want to make this public?</DialogContent>
 				<DialogActions>
-					<Button onClick={onApprove} color='primary'>
-						Yes
-					</Button>
-					<Button onClick={() => setOpen(false)} color='primary'>
+					<RoundCornerButton onClick={() => setOpen(false)} color='inherit' variant='contained' disableRipple>
 						No
-					</Button>
+					</RoundCornerButton>
+					<CustomLoadingButton
+						loading={isActionLoading}
+						disabled={isActionLoading}
+						color='secondary'
+						variant='contained'
+						sx={{ minWidth: '100px' }}
+						onClick={onApprove}
+						disableRipple>
+						Yes
+					</CustomLoadingButton>
 				</DialogActions>
 			</Dialog>
 		</div>
