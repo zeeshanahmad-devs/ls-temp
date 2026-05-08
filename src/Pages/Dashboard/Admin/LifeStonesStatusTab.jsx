@@ -24,7 +24,6 @@ import { Button } from '@mui/material';
 import EditIcon from '@mui/icons-material/Edit';
 import DeleteIcon from '@mui/icons-material/Delete';
 import Pagination from './Pagination';
-import { CustomLoadingButton, RoundCornerButton } from '../../../Components/shared/CustomButtons';
 
 const StyledTableCell = styled(TableCell)(({ theme }) => ({
 	[`&.${tableCellClasses.head}`]: {
@@ -50,7 +49,6 @@ const LifeStonesStatusTab = ({ title, type }) => {
 	const [showEditModal, setShowEditModal] = useState(false);
 	const [humanData, setHumanData] = useState(null);
 	const [isLoading, setIsloading] = useState(false);
-	const [isActionLoading, setActionLoading] = useState(false);
 	const [selectedData, setSelectedData] = useState(null);
 	const [open, setOpen] = useState(null);
 	const [isButtonDisabled, setIsButtonDisabled] = useState(false);
@@ -67,50 +65,27 @@ const LifeStonesStatusTab = ({ title, type }) => {
 		setShowEditModal(!showEditModal);
 		setSelectedData(data);
 	};
-	const fetchData = () => {
-		if (type === 'human') {
+
+	useEffect(() => {
+		if (type == 'human') {
 			fetchLifeStonesStatusUsers(setHumanData, setIsloading, token, title);
 		} else {
 			fetchLifeStonesStatusPets(setHumanData, setIsloading, token, title);
 		}
-	};
-
-	useEffect(() => {
-		fetchData();
 	}, []);
-
 	const handleClick = (row, action) => {
 		setSelectedRow(row);
 		setSelectedAction(action);
 		return setOpen(true);
 	};
 	const onApprove = (selectedRow, selectedAction) => {
-		setActionLoading(true);
 		const payload = {
 			status: selectedAction,
 		};
 		if (type === 'human') {
-			changeStoneStatus(
-				'human',
-				selectedRow?.human_id,
-				payload,
-				setOpen,
-				setIsButtonDisabled,
-				token,
-				setActionLoading,
-				fetchData
-			);
+			changeStoneStatus('human', selectedRow?.human_id, payload, setOpen, setIsButtonDisabled, token);
 		} else {
-			changeStoneStatus(
-				'pet',
-				selectedRow?.pet_id,
-				payload,
-				setOpen,
-				setIsButtonDisabled,
-				token,
-				setActionLoading,
-				fetchData
-			);
+			changeStoneStatus('pet', selectedRow?.pet_id, payload, setOpen, setIsButtonDisabled, token);
 		}
 	};
 	const handlePageClick = (data) => {
@@ -306,19 +281,12 @@ const LifeStonesStatusTab = ({ title, type }) => {
 					Are you sure you want to {selectedAction === 'approved' ? 'Approve' : 'Reject'} the status:
 				</DialogContent>
 				<DialogActions>
-					<RoundCornerButton onClick={() => setOpen(false)} color='inherit' variant='contained' disableRipple>
+					<Button onClick={() => setOpen(false)} color='primary'>
 						Cancel
-					</RoundCornerButton>
-					<CustomLoadingButton
-						loading={isActionLoading}
-						disabled={isActionLoading}
-						color='secondary'
-						variant='contained'
-						sx={{ minWidth: '100px' }}
-						onClick={() => onApprove(selectedRow, selectedAction)}
-						disableRipple>
+					</Button>
+					<Button onClick={() => onApprove(selectedRow, selectedAction)} color='primary'>
 						{selectedAction === 'approved' ? 'Approve' : 'Reject'}
-					</CustomLoadingButton>
+					</Button>
 				</DialogActions>
 			</Dialog>
 		</div>

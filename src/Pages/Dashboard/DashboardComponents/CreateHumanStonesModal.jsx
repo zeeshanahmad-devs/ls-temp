@@ -5,35 +5,32 @@ import { XCircleFill } from 'react-bootstrap-icons';
 import CreateMemoryForm from './CreateMemoryForm';
 import CreateHumanStonesForm from './CreateHumanStonesForm';
 
-// COMPONENT FUNCTION
-const CreateHumanStonesModal = (props) => {
-	return (
-		<div className={`lsModal ${props.show ? 'showLsModal' : ''}`} onClick={props.modalHandler}>
-			<div className='lsModalContent' onClick={(e) => e.stopPropagation()}>
-				<div className='lsModalCloseBtn' onClick={props.modalHandler}>
-					<XCircleFill />
-				</div>
-				<div className='lsModalHeader'>
-					{props.modalFor === 'createMemory' ? (
-						<h4 className='lsModalTitle paragraphBold'>
-							Create a <span className='primaryText'>memory</span>
-						</h4>
-					) : (
-						<h4 className='lsModalTitle paragraphBold'>Create a Lifestone</h4>
-					)}
-				</div>
-				<div className='lsModalBody'>
-					{props.modalFor === 'createLifestone' ? (
-						<CreateHumanStonesForm onClose={props.modalHandler} fetchData={props.fetchData} />
-					) : (
-						<CreateMemoryForm />
-					)}
-				</div>
-				{/* <div className='lsModalFooter'>
-        </div> */}
-			</div>
-		</div>
-	);
-};
 
-export default CreateHumanStonesModal;
+// COMPONENT FUNCTION
+const CreateHumanStonesModal = props => {
+
+  return (
+    <div className={`lsModal ${props.show ? 'showLsModal' : ''}`} onClick={props.modalHandler}>
+      <div className='lsModalContent' onClick={e => e.stopPropagation()}>
+        <div className='lsModalCloseBtn' onClick={props.modalHandler}>
+          <XCircleFill />
+        </div>
+        <div className='lsModalHeader'>
+          {props.modalFor === "createMemory" ?
+            <h4 className='lsModalTitle paragraphBold'>Create a <span className='primaryText'>memory</span></h4> : <h4 className='lsModalTitle paragraphBold'>Create a Lifestone</h4>
+          }
+        </div>
+        <div className='lsModalBody'>
+          {
+            props.modalFor === "createLifestone" ?
+              <CreateHumanStonesForm onClose={props.modalHandler}/> : <CreateMemoryForm />
+          }
+        </div>
+        {/* <div className='lsModalFooter'>
+        </div> */}
+      </div>
+    </div>
+  )
+}
+
+export default CreateHumanStonesModal

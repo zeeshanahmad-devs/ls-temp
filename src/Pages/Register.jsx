@@ -9,8 +9,6 @@ import google from '../Assets/img/google.svg';
 import SignInUpFooter from '../Layouts/Footer/SignInUpFooter';
 import NavBar from '../Layouts/Header/NavBar';
 import { CustomLoadingButton } from '../Components/shared/CustomButtons';
-import { AiFillEyeInvisible } from 'react-icons/ai';
-import { AiFillEye } from 'react-icons/ai';
 
 // const EMAIL_REGEX =/^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*$/;
 // const PASSWORD_REGEX = /^[a-zA-Z0-9]+$/;
@@ -39,9 +37,6 @@ const Register = () => {
 	const [password, setPassword] = useState('');
 	const [passwordValid, setPasswordValid] = useState(false);
 	const [passwordFocus, setPasswordFocus] = useState(false);
-
-	let [showPassword, setShowPassword] = useState(false);
-	let [showRetypePassword, setShowRetypePassword] = useState(false);
 
 	const [retypePassword, setRetypePassword] = useState('');
 	const [confirmPasswordValid, setConfirmPasswordValid] = useState(false);
@@ -225,32 +220,18 @@ const Register = () => {
 												<FaTimes />
 											</span>
 										</label>
-										<div
-											className='input-group'
-											style={{
-												boxShadow: passwordFocus && '2px 5px 4px -6px #777',
-											}}>
-											<input
-												type={showPassword ? 'text' : 'password'}
-												id='loginPassword'
-												name='password'
-												value={password}
-												aria-invalid={passwordValid ? 'false' : 'true'}
-												aria-describedby='passNote'
-												onChange={handleChangeField(setPassword)}
-												onFocus={() => setPasswordFocus(true)}
-												onBlur={() => setPasswordFocus(false)}
-												placeholder='●●●●●●●●'
-												className='form-control'
-											/>
-											<span
-												role='button'
-												className='input-group-text border-0'
-												style={{ backgroundColor: 'white' }}
-												onClick={() => setShowPassword(!showPassword)}>
-												{showPassword ? <AiFillEyeInvisible /> : <AiFillEye />}
-											</span>
-										</div>
+										<input
+											type='password'
+											id='loginPassword'
+											name='password'
+											value={password}
+											aria-invalid={passwordValid ? 'false' : 'true'}
+											aria-describedby='passNote'
+											onChange={handleChangeField(setPassword)}
+											onFocus={() => setPasswordFocus(true)}
+											placeholder='●●●●●●●●'
+											className='form-control'
+										/>
 										<p
 											id='passNote'
 											className={
@@ -289,32 +270,18 @@ const Register = () => {
 												<FaTimes />
 											</span>
 										</label>
-										<div
-											className='input-group'
-											style={{
-												boxShadow: confirmPasswordFocus && '2px 5px 4px -6px #777',
-											}}>
-											<input
-												type={showRetypePassword ? 'text' : 'password'}
-												id='retypePassword'
-												name='retypePassword'
-												value={retypePassword}
-												onChange={handleChangeField(setRetypePassword)}
-												onFocus={() => setConfirmPasswordFocus(true)}
-												onBlur={() => setConfirmPasswordFocus(false)}
-												aria-invalid={confirmPasswordValid ? 'false' : 'true'}
-												aria-describedby='confirmPassNote'
-												placeholder='●●●●●●●●'
-												className='form-control'
-											/>
-											<span
-												role='button'
-												className='input-group-text border-0'
-												style={{ backgroundColor: 'white' }}
-												onClick={() => setShowRetypePassword(!showRetypePassword)}>
-												{showRetypePassword ? <AiFillEyeInvisible /> : <AiFillEye />}
-											</span>
-										</div>
+										<input
+											type='password'
+											id='retypePassword'
+											name='retypePassword'
+											value={retypePassword}
+											onChange={handleChangeField(setRetypePassword)}
+											onFocus={() => setConfirmPasswordFocus(true)}
+											aria-invalid={confirmPasswordValid ? 'false' : 'true'}
+											aria-describedby='confirmPassNote'
+											placeholder='●●●●●●●●'
+											className='form-control'
+										/>
 										<p
 											id='confirmPassNote'
 											className={

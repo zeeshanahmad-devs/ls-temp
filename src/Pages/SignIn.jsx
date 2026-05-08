@@ -13,8 +13,6 @@ import NavBar from '../Layouts/Header/NavBar';
 // ICONS
 import { LiveHelp } from '@mui/icons-material';
 import { AiFillInfoCircle } from 'react-icons/ai';
-import { AiFillEyeInvisible } from 'react-icons/ai';
-import { AiFillEye } from 'react-icons/ai';
 import { CustomLoadingButton } from '../Components/shared/CustomButtons';
 
 const END_POINT = 'api/login';
@@ -34,7 +32,6 @@ const SignIn = () => {
 	let [password, setPassword] = useState('');
 	let [errMsg, setErrMsg] = useState('');
 
-	let [showPassword, setShowPassword] = useState(false);
 	let [validEmail, setValiedEmail] = useState(false);
 	let [validPassword, setValidPassword] = useState(true);
 	let [emailFocus, setEmailFocus] = useState(false);
@@ -86,7 +83,7 @@ const SignIn = () => {
 			setEmail('');
 			setPassword('');
 			setSuccess(res?.data.success);
-			navigate('/dashboard');
+			navigate('/');
 		} catch (err) {
 			setLoading(false);
 			console.log('ERROR', err.message);
@@ -184,32 +181,19 @@ const SignIn = () => {
 										<label htmlFor='loginPassword' className='form-label'>
 											Password
 										</label>
-										<div
-											className='input-group'
-											style={{
-												boxShadow: passwordFocus && '2px 5px 4px -6px #777',
-											}}>
-											<input
-												ref={passwordRef}
-												type={showPassword ? 'text' : 'password'}
-												id='loginPassword'
-												name='password'
-												placeholder='●●●●●●●●'
-												className='form-control'
-												onChange={handlePasswordChange}
-												value={password}
-												onFocus={() => setPasswordFocus(true)}
-												onBlur={() => setPasswordFocus(false)}
-												required
-											/>
-											<span
-												role='button'
-												className='input-group-text border-0'
-												style={{ backgroundColor: 'white' }}
-												onClick={() => setShowPassword(!showPassword)}>
-												{showPassword ? <AiFillEyeInvisible /> : <AiFillEye />}
-											</span>
-										</div>
+										<input
+											ref={passwordRef}
+											type='password'
+											id='loginPassword'
+											name='password'
+											placeholder='●●●●●●●●'
+											className='form-control'
+											onChange={handlePasswordChange}
+											value={password}
+											onFocus={() => setPasswordFocus(true)}
+											onBlur={() => setPasswordFocus(false)}
+											required
+										/>
 										<p
 											id='uidnote'
 											className={
